@@ -294,7 +294,7 @@ if [ "$RESUME" != y ]; then
   python3 ungoogled-chromium/utils/domain_substitution.py apply -r ungoogled-chromium/domain_regex.list -f ${substitution_list_2} -c ${cache_file} src
 
   psa_dat="src/components/privacy_sandbox/privacy_sandbox_attestations/preload/privacy-sandbox-attestations.dat"
-  [[ -f ${psa_dat} ]] || : > ${psa_dat}
+  [[ -f ${psa_dat} || ! -d ${psa_dat%/*} ]] || : > ${psa_dat}
 
   ( cd src && git checkout HEAD -- \
       components/signin/public/base/signin_pref_names.h \
@@ -315,8 +315,10 @@ if [ "$RESUME" != y ]; then
       cat ../android_flags.gn ../android_flags.debug.gn > "${output_folder}"/args.gn
   fi
   printf '\ntarget_cpu="'"$ARCH"'"\n' >> "${output_folder}"/args.gn
-  # Trichrome doesn't forward version_name to base in bundle
-  printf '\nandroid_override_version_name="'"${chromium_version}"'"\n' >> "${output_folder}"/args.gn
+  # Trichrome doesn't forward version_name to base in bundle. Chromium 159 dropped this argument.
+  if grep -q 'android_override_version_name = ""' build/config/android/config.gni; then
+    printf '\nandroid_override_version_name="'"${chromium_version}"'"\n' >> "${output_folder}"/args.gn
+  fi
 
   buildtools/linux64/gn gen "${output_folder}" --fail-on-unused-args
   popd
