@@ -11,6 +11,10 @@ on:
         description: 'Build even if this version is published or failed before'
         type: boolean
         default: false
+      resume_run:
+        description: 'Run id of a failed build to go on from (kept for three days)'
+        type: string
+        default: ''
       publish:
         description: 'Publish the result'
         type: boolean
@@ -126,6 +130,7 @@ jobs:
     with:
       architecture: ${{ matrix.architecture }}
       ref: ${{ needs.port.outputs.sha || github.sha }}
+      resume_run: ${{ inputs.resume_run }}
 
   publish:
     needs: [plan, port, build]

@@ -12,6 +12,10 @@ on:
       ref:
         required: true
         type: string
+      resume_run:
+        description: 'Go on from the tree of this failed run, with the patches added since'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -29,18 +33,27 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           ref: ${{ inputs.ref }}
+          fetch-depth: ${{ inputs.resume_run && '0' || '1' }}
           persist-credentials: false
       - name: Prepare runner
         env:
           UGC_WORK: /mnt/ugc
         run: .github/scripts/hosted-prepare.sh
+      - name: Restore the failed build
+        if: inputs.resume_run
+        env:
+          UGC_WORK: /mnt/ugc
+          ARCH: ${{ inputs.architecture }}
+          SOURCE_RUN_ID: ${{ inputs.resume_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/hosted-import.sh
       - name: Fetch, patch and configure
         env:
           UGC_WORK: /mnt/ugc
           DEBIAN_FRONTEND: noninteractive
           CHROMIUM_SOURCE: https://github.com/chromium/chromium.git
         run: >
-          .github/scripts/hosted-build.sh --install-deps --prepare-only
+          .github/scripts/hosted-build.sh ${{ inputs.resume_run && '--catch-up' || '--install-deps' }} --prepare-only
           --arch "${{ inputs.architecture }}" --target chrome_apk_target
       - name: Pack build tree
         env:

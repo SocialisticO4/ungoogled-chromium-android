@@ -17,7 +17,7 @@ if [[ ${PIPESTATUS[0]} -ne 4 ]]; then
 fi
 
 OPTIONS=dlipra:t:
-LONGOPTS=debug,local-sdk,install-deps,prepare-only,resume,arch:,target:
+LONGOPTS=debug,local-sdk,install-deps,prepare-only,resume,catch-up,arch:,target:
 
 ! PARSED=$(getopt --options=$OPTIONS --longoptions=$LONGOPTS --name "$0" -- "$@")
 if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
@@ -25,7 +25,7 @@ if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
 fi
 eval set -- "$PARSED"
 
-ARCH=- TARGET=- DEBUG=n LOCAL_SDK=n INSTALL_DEPS=n PREPARE_ONLY=n RESUME=n
+ARCH=- TARGET=- DEBUG=n LOCAL_SDK=n INSTALL_DEPS=n PREPARE_ONLY=n RESUME=n CATCH_UP=n
 
 while true; do
     case "$1" in
@@ -47,6 +47,10 @@ while true; do
             ;;
         -r|--resume)
             RESUME=y
+            shift
+            ;;
+        --catch-up)
+            RESUME=y CATCH_UP=y
             shift
             ;;
         -a|--arch)
@@ -202,7 +206,29 @@ build_fingerprint() {
       android_flags.debug.gn 2>/dev/null | sha256sum | cut -d' ' -f1
 }
 
+# Bring a tree that was built with fewer patches up to date, so that a build that failed can go on after a fix.
+# Only patches added at the end of the series can be put on top; anything else needs a clean build.
+catch_up() {
+  local old added patch
+  old=$(awk '/^commit /{print $2; exit}' "$stamp_file")
+  git diff --quiet "$old" HEAD -- .build_config .gclient android_flags.gn android_flags.release.gn pruning_2.list domain_sub_2.list \
+    || { echo "FATAL: settings changed since $old, start a clean build"; return 1; }
+  [ -z "$(git diff --name-only --diff-filter=a "$old" HEAD -- patches ':!patches/series')" ] \
+    || { echo "FATAL: existing patches changed since $old, start a clean build"; return 1; }
+  clean() { sed 's/#.*//; s/[[:space:]]*$//; /^$/d'; }
+  added=$(diff <(git show "$old:patches/series" | clean) <(clean < patches/series) | grep '^[<>0-9]' || true)
+  if grep -q '^<' <<< "$added" || [ "$(grep -c '^[0-9]' <<< "$added")" -gt 1 ]; then
+    echo "FATAL: the patch series changed in the middle, start a clean build"; return 1
+  fi
+  for patch in $(sed -n 's/^> //p' <<< "$added"); do
+    echo "adding $patch"
+    patch -p1 --ignore-whitespace --forward --no-backup-if-mismatch -d src -i "$PWD/patches/$patch" || return 1
+  done
+  sed -i "s/^commit .*/commit     $(git rev-parse HEAD)/; s/^fingerprint .*/fingerprint $(build_fingerprint | sha256sum | cut -d' ' -f1)/" "$stamp_file"
+}
+
 if [ "$RESUME" = y ]; then
+    if [ "$CATCH_UP" = y ]; then catch_up; fi
     if [ ! -f "$stamp_file" ] || [ ! -f "src/out/Default/args.gn" ] || [ ! -d "src/third_party" ]; then
         echo "FATAL: --resume but the build tree is incomplete."
         echo "  stamp:      $([ -f "$stamp_file" ] && echo present || echo MISSING)"
@@ -356,6 +382,8 @@ fi
 ninja_build() {
   _dir="$1"
   shift
+  # On GitHub, keep going after an error: one run then shows every error instead of the first.
+  [ -z "${GITHUB_OUTPUT:-}" ] || set -- -k 0 "$@"
   if [ -z "${NINJA_TIMEOUT:-}" ]; then
     "$ninja_bin" ${NINJA_JOBS:+-j ${NINJA_JOBS}} -C "$_dir" "$@"
     return
@@ -368,6 +396,7 @@ ninja_build() {
     echo "status=running" >> "${GITHUB_OUTPUT:-/dev/null}"
     exit 0
   fi
+  [ "$_rc" = 0 ] || echo "status=failed" >> "${GITHUB_OUTPUT:-/dev/null}"
   return $_rc
 }
 apk_out_folder="apk_out"

@@ -37,14 +37,14 @@ runs:
       run: .github/scripts/hosted-build.sh --install-deps --resume --arch "$ARCH" --target chrome_apk_target
 
     - name: Pack build tree
-      if: steps.build.outputs.status == 'running'
+      if: ${{ !cancelled() && (steps.build.outputs.status == 'running' || steps.build.outputs.status == 'failed') }}
       shell: bash
       env:
         UGC_WORK: /mnt/ugc
       run: .github/scripts/hosted-export.sh
 
     - name: Save build tree
-      if: steps.build.outputs.status == 'running'
+      if: ${{ !cancelled() && (steps.build.outputs.status == 'running' || steps.build.outputs.status == 'failed') }}
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
         name: build-tree-${{ inputs.architecture }}
