@@ -11,9 +11,11 @@ date: Thu, 26 Nov 2026
   third_party/android_deps/autorolled/BUILD.gn       | 26 ----------
   4 files changed, 2 insertions(+), 86 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 0e5060d5767042d9a97c1ff159aa92aac06460f3..74913e0a2e0d6baeb0ea5622a4355136372a9395 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -2280,9 +2280,6 @@ if (_is_default_toolchain) {
+@@ -2278,9 +2278,6 @@ if (_is_default_toolchain) {
        deps += [
          "//chrome/browser/ui/android/app_rating:play_review_aar_for_clank_java",
        ]
@@ -23,6 +25,8 @@ date: Thu, 26 Nov 2026
      }
  
      if (dfmify_dev_ui) {
+diff --git a/chrome/browser/ui/android/app_rating/BUILD.gn b/chrome/browser/ui/android/app_rating/BUILD.gn
+index 3c689b28541564ebeeec7f8632f589068a43a806..e443d6695ab1cc630ac9c21a43df17035a9236f6 100644
 --- a/chrome/browser/ui/android/app_rating/BUILD.gn
 +++ b/chrome/browser/ui/android/app_rating/BUILD.gn
 @@ -58,8 +58,6 @@ android_library("impl_java") {
@@ -42,9 +46,11 @@ date: Thu, 26 Nov 2026
 -    deps += [ "//third_party/android_deps:com_google_android_play_review_java" ]
    }
  }
+diff --git a/chrome/browser/ui/android/app_rating/java/src/org/chromium/chrome/browser/ui/app_rating/AppRatingManagerImpl.java b/chrome/browser/ui/android/app_rating/java/src/org/chromium/chrome/browser/ui/app_rating/AppRatingManagerImpl.java
+index d7fff601384d8d5f1a952aa22fc300bb53cf99e4..d5f64824d7131e24397afade8704674983a4390c 100644
 --- a/chrome/browser/ui/android/app_rating/java/src/org/chromium/chrome/browser/ui/app_rating/AppRatingManagerImpl.java
 +++ b/chrome/browser/ui/android/app_rating/java/src/org/chromium/chrome/browser/ui/app_rating/AppRatingManagerImpl.java
-@@ -6,17 +6,6 @@ package org.chromium.chrome.browser.ui.a
+@@ -6,17 +6,6 @@ package org.chromium.chrome.browser.ui.app_rating;
  
  import android.app.Activity;
  
@@ -62,7 +68,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.ServiceImpl;
  
-@@ -24,50 +13,10 @@ import org.chromium.build.annotations.Se
+@@ -24,50 +13,10 @@ import org.chromium.build.annotations.ServiceImpl;
  @NullMarked
  @ServiceImpl(AppRatingManager.class)
  public class AppRatingManagerImpl implements AppRatingManager {
@@ -115,12 +121,15 @@ date: Thu, 26 Nov 2026
 +        onComplete.run();
      }
  }
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index acd41036edea55be370c83597aa108203db8377e..7b82c2a9a50bc9b39c414dee41315365991dabe7 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -190,16 +190,6 @@ if (!limit_android_deps) {
+@@ -189,16 +189,6 @@ if (!limit_android_deps) {
+     }
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  android_aar_prebuilt("com_google_android_play_review_java") {
 -    aar_path = "cipd/libs/com_google_android_play_review/review.aar"
 -    info_path = "committed/libs/com_google_android_play_review/com_google_android_play_review.info"
@@ -130,7 +139,6 @@ date: Thu, 26 Nov 2026
 -    ]
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    android_aar_prebuilt("com_google_ar_impress_java") {
      aar_path = "cipd/libs/com_google_ar_impress/impress.aar"
-     info_path =

@@ -7,9 +7,11 @@ Subject: [PATCH] disable fetching variations
  .../org/chromium/chrome/browser/init/AsyncInitTaskRunner.java   | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/init/AsyncInitTaskRunner.java b/chrome/android/java/src/org/chromium/chrome/browser/init/AsyncInitTaskRunner.java
+index b18283937751b7a1ff9aa10383ad65d7e743340f..a87eacbca1565a13857314214ba15a7f3e97cbe8 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/init/AsyncInitTaskRunner.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/init/AsyncInitTaskRunner.java
-@@ -38,7 +38,7 @@ public abstract class AsyncInitTaskRunne
+@@ -38,7 +38,7 @@ public abstract class AsyncInitTaskRunner {
  
      @VisibleForTesting
      boolean shouldFetchVariationsSeedDuringFirstRun() {

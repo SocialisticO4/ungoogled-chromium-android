@@ -8,9 +8,11 @@ Subject: [PATCH] enable strict site isolation by default on Android
  chrome/common/chrome_features.cc |    8 +-------
  2 files changed, 1 insertion(+), 17 deletions(-)
 
+diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
+index 248e245a8e48ec4307aaa7a2fe95360436c79cf2..89e1b6026b5e0fd4cfdfdca500b5563ce66d9bd3 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -6040,16 +6040,6 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -5993,16 +5993,6 @@ const FeatureEntry kFeatureEntries[] = {
       FEATURE_VALUE_TYPE(features::kNotificationsIgnoreRequireInteraction)},
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -27,9 +29,11 @@ Subject: [PATCH] enable strict site isolation by default on Android
  
      {kEnterpriseIsolatedModeInternalName,
       flag_descriptions::kEnterpriseIsolatedModeName,
+diff --git a/chrome/common/chrome_features.cc b/chrome/common/chrome_features.cc
+index 64c9f36154dd376606b630d006b33b43f4152072..e97b79d62e5ed102aa6b8d408c3d05cf74e447d9 100644
 --- a/chrome/common/chrome_features.cc
 +++ b/chrome/common/chrome_features.cc
-@@ -1735,13 +1735,7 @@ BASE_FEATURE(kExtensionServiceWorkerPrio
+@@ -1722,13 +1722,7 @@ BASE_FEATURE(kExtensionServiceWorkerPriorityVoter,
  //
  // TODO(alexmos): Move this and the other site isolation features below to
  // browser_features, as they are only used on the browser side.

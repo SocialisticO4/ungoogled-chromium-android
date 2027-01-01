@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc b/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc
+index 41ab54f842f0d47840ad75018de47e13eca94987..86b7fe118a62ab605eca64cf3a909ff6b2275203 100644
 --- a/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc
 +++ b/chrome/browser/enterprise/connectors/analysis/content_analysis_delegate.cc
-@@ -396,6 +396,7 @@ bool ContentAnalysisDelegate::IsEnabled(
+@@ -396,6 +396,7 @@ bool ContentAnalysisDelegate::IsEnabled(Profile* profile,
                                          GURL url,
                                          Data* data,
                                          AnalysisConnector connector) {
@@ -10,7 +12,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
    auto* service = ConnectorsServiceFactory::GetForBrowserContext(profile);
    // If the corresponding Connector policy isn't set, don't perform scans.
    if (!service || !service->IsConnectorEnabled(connector)) {
-@@ -415,6 +416,9 @@ bool ContentAnalysisDelegate::IsEnabled(
+@@ -415,6 +416,9 @@ bool ContentAnalysisDelegate::IsEnabled(Profile* profile,
    }
  
    return true;
@@ -20,7 +22,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  
  // static
-@@ -1022,7 +1026,11 @@ void ContentAnalysisDelegate::FillAllRes
+@@ -1022,7 +1026,11 @@ void ContentAnalysisDelegate::FillAllResultsWith(bool status) {
  }
  
  BinaryUploadService* ContentAnalysisDelegate::GetBinaryUploadService() {
@@ -32,9 +34,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  
  safe_browsing::SafeBrowsingNavigationObserverManager*
+diff --git a/chrome/browser/enterprise/connectors/analysis/files_request_handler.cc b/chrome/browser/enterprise/connectors/analysis/files_request_handler.cc
+index e445917daaeb3c957ff90d88d2f0bd348fc4aebd..3401f7433f21a0f6ca83ed3b46397abb36a540d1 100644
 --- a/chrome/browser/enterprise/connectors/analysis/files_request_handler.cc
 +++ b/chrome/browser/enterprise/connectors/analysis/files_request_handler.cc
-@@ -258,6 +258,7 @@ std::unique_ptr<FileAnalysisRequestBase>
+@@ -258,6 +258,7 @@ std::unique_ptr<FileAnalysisRequestBase> FilesRequestHandler::CreateFileRequest(
      base::OnceCallback<void(const BinaryUploadRequest&)>
          request_start_callback) {
    CHECK_LT(index, paths_.size(), base::NotFatalUntil::M161);
@@ -42,7 +46,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
    base::FilePath path = paths_[index];
    return std::make_unique<safe_browsing::FileAnalysisRequest>(
        settings, path, path.BaseName(),
-@@ -266,6 +267,9 @@ std::unique_ptr<FileAnalysisRequestBase>
+@@ -266,6 +267,9 @@ std::unique_ptr<FileAnalysisRequestBase> FilesRequestHandler::CreateFileRequest(
        std::move(request_start_callback),
        /* is_obfuscated */ false,
        /* force_sync_hash_computation */ false);

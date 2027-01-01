@@ -1,16 +1,20 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
---- a/chrome/browser/safe_browsing/chrome_safe_browsing_blocking_page_factory.cc
-+++ b/chrome/browser/safe_browsing/chrome_safe_browsing_blocking_page_factory.cc
+diff --git a/chrome/browser/safe_browsing/interstitials/chrome_safe_browsing_blocking_page_factory.cc b/chrome/browser/safe_browsing/interstitials/chrome_safe_browsing_blocking_page_factory.cc
+index c3aca4852663473c9d3701c19e2f7e17e495b312..967a364ba28bcd5356eddbfebb9b1987ab513bd3 100644
+--- a/chrome/browser/safe_browsing/interstitials/chrome_safe_browsing_blocking_page_factory.cc
++++ b/chrome/browser/safe_browsing/interstitials/chrome_safe_browsing_blocking_page_factory.cc
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
  
 +#pragma clang diagnostic ignored "-Wshadow"
 +
- #include "chrome/browser/safe_browsing/chrome_safe_browsing_blocking_page_factory.h"
+ #include "chrome/browser/safe_browsing/interstitials/chrome_safe_browsing_blocking_page_factory.h"
  
  #include "chrome/browser/browser_process.h"
+diff --git a/components/translate/core/browser/translate_ranker_impl.cc b/components/translate/core/browser/translate_ranker_impl.cc
+index 97a5bada425e91438247e6215cf3144844da835d..19260f61cc7bc5770bf949633d065912f08d99ff 100644
 --- a/components/translate/core/browser/translate_ranker_impl.cc
 +++ b/components/translate/core/browser/translate_ranker_impl.cc
 @@ -2,6 +2,8 @@

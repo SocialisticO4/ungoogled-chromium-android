@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 6a3db5324762009deaf56813e6fd84b99299a845..519cbb49d8f2399db053dbe595ae0ccfbe3aa035 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
 @@ -233,7 +233,6 @@ if (!limit_android_deps) {

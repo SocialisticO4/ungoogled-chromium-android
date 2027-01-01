@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/GmsUpdateLauncher.java b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/GmsUpdateLauncher.java
+index 7898a8c71b0b973bc44045ff0a853f1da6d4116e..159256f0cbe7c23dfd13e1b71a5f37696ded891c 100644
 --- a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/GmsUpdateLauncher.java
 +++ b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/GmsUpdateLauncher.java
 @@ -9,8 +9,6 @@ import android.content.Context;
@@ -43,9 +45,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -        }
      }
  }
+diff --git a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerAndroidBackendUtil.java b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerAndroidBackendUtil.java
+index 34f6adebbb0358cbf7a2c2eb35bb2f7cacc3e05e..59b2e9a743567be37632b8542695cf82f00a22b3 100644
 --- a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerAndroidBackendUtil.java
 +++ b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerAndroidBackendUtil.java
-@@ -5,10 +5,6 @@ package org.chromium.chrome.browser.pass
+@@ -5,10 +5,6 @@ package org.chromium.chrome.browser.password_manager;
  
  import android.app.PendingIntent;
  
@@ -56,9 +60,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.chromium.base.Log;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
-@@ -28,9 +24,6 @@ class PasswordManagerAndroidBackendUtil
-         if (exception instanceof PasswordStoreAndroidBackend.BackendException) {
-             return ((PasswordStoreAndroidBackend.BackendException) exception).errorCode;
+@@ -28,9 +24,6 @@ class PasswordManagerAndroidBackendUtil {
+         if (exception instanceof PasswordStoreAndroidBackend.BackendException backendException) {
+             return backendException.errorCode;
          }
 -        if (exception instanceof ApiException) {
 -            return AndroidBackendErrorType.EXTERNAL_ERROR;
@@ -66,7 +70,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
          return AndroidBackendErrorType.UNCATEGORIZED;
      }
  
-@@ -38,41 +31,14 @@ class PasswordManagerAndroidBackendUtil
+@@ -38,40 +31,14 @@ class PasswordManagerAndroidBackendUtil {
          if (exception instanceof PasswordCheckupClientHelper.PasswordManagerUnavailableException) {
              return CredentialManagerError.PASSWORD_MANAGER_NOT_AVAILABLE;
          }
@@ -77,18 +81,17 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      static int getApiErrorCode(Exception exception) {
--        if (exception instanceof ApiException) {
--            return ((ApiException) exception).getStatusCode();
+-        if (exception instanceof ApiException apiException) {
+-            return apiException.getStatusCode();
 -        }
 -        return 0; // '0' means SUCCESS.
 +        return /* CommonStatusCodes.ERROR */ 13;
      }
  
      static @Nullable Integer getConnectionResultCode(Exception exception) {
--        if (!(exception instanceof ApiException)) return null;
+-        if (!(exception instanceof ApiException apiException)) return null;
 -
--        ConnectionResult connectionResult =
--                ((ApiException) exception).getStatus().getConnectionResult();
+-        ConnectionResult connectionResult = apiException.getStatus().getConnectionResult();
 -        if (connectionResult == null) return null;
 -
 -        return connectionResult.getErrorCode();
@@ -110,9 +113,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
 +        return null;
      }
  }
+diff --git a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerHelper.java b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerHelper.java
+index 121b46b9afdb74a682b96b0cac3ec076cbf4f63a..01dd50971246bd4f65262431e7963d3f7abd9a26 100644
 --- a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerHelper.java
 +++ b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordManagerHelper.java
-@@ -16,8 +16,6 @@ import androidx.annotation.IntDef;
+@@ -21,8 +21,6 @@ import androidx.annotation.RequiresApi;
  import androidx.annotation.VisibleForTesting;
  import androidx.fragment.app.FragmentActivity;
  
@@ -121,7 +126,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.jni_zero.JniType;
  import org.jni_zero.NativeMethods;
  
-@@ -491,13 +489,6 @@ public class PasswordManagerHelper {
+@@ -503,13 +501,6 @@ public class PasswordManagerHelper {
          // If the exception is not a Chrome-defined one, it means that the call failed at the
          // API call level. It could have either failed with a known ApiException or because of a
          // different error (e.g. a different exception thrown by the implementation of the API).
@@ -135,6 +140,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
          RecordHistogram.recordEnumeratedHistogram(
                  kGetIntentErrorHistogram,
+diff --git a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordSyncControllerDelegateBridgeImpl.java b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordSyncControllerDelegateBridgeImpl.java
+index 8e2ae023c44fc18bd5746040bcb7104e23ff82d1..39c2c1dac127c350bc1a0279418b5be16d3f7692 100644
 --- a/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordSyncControllerDelegateBridgeImpl.java
 +++ b/chrome/browser/password_manager/android/java/src/org/chromium/chrome/browser/password_manager/PasswordSyncControllerDelegateBridgeImpl.java
 @@ -4,8 +4,6 @@
@@ -146,21 +153,23 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.jni_zero.CalledByNative;
  import org.jni_zero.JniType;
  import org.jni_zero.NativeMethods;
-@@ -79,11 +77,6 @@ class PasswordSyncControllerDelegateBrid
-             error = ((PasswordStoreAndroidBackend.BackendException) exception).errorCode;
+@@ -79,11 +77,6 @@ class PasswordSyncControllerDelegateBridgeImpl {
+             error = backendException.errorCode;
          }
  
--        if (exception instanceof ApiException) {
+-        if (exception instanceof ApiException apiException) {
 -            error = AndroidBackendErrorType.EXTERNAL_ERROR;
--            apiErrorCode = ((ApiException) exception).getStatusCode();
+-            apiErrorCode = apiException.getStatusCode();
 -        }
 -
          PasswordSyncControllerDelegateBridgeImplJni.get()
                  .onCredentialManagerError(mNativeDelegateBridgeImpl, error, apiErrorCode);
      }
+diff --git a/chrome/browser/webauthn/android/java/src/org/chromium/chrome/browser/webauthn/CableAuthenticatorModuleProvider.java b/chrome/browser/webauthn/android/java/src/org/chromium/chrome/browser/webauthn/CableAuthenticatorModuleProvider.java
+index be26db55df728375869bedf055f936f8c1e75fb0..28fc5a9b5c6e3bc2af6f742afd51465fd346496f 100644
 --- a/chrome/browser/webauthn/android/java/src/org/chromium/chrome/browser/webauthn/CableAuthenticatorModuleProvider.java
 +++ b/chrome/browser/webauthn/android/java/src/org/chromium/chrome/browser/webauthn/CableAuthenticatorModuleProvider.java
-@@ -9,8 +9,6 @@ import android.bluetooth.BluetoothAdapte
+@@ -9,8 +9,6 @@ import android.bluetooth.BluetoothAdapter;
  import android.content.Context;
  import android.os.Parcel;
  
@@ -169,7 +178,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.jni_zero.CalledByNative;
  import org.jni_zero.NativeMethods;
  
-@@ -23,7 +21,6 @@ import org.chromium.build.annotations.Nu
+@@ -23,7 +21,6 @@ import org.chromium.build.annotations.Nullable;
  import org.chromium.components.policy.EnterpriseInfo;
  import org.chromium.components.browser_ui.notifications.NotificationProxyUtils;
  import org.chromium.components.externalauth.ExternalAuthUtils;
@@ -177,7 +186,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  /**
   * Provides linking information to the native side.
-@@ -83,37 +80,7 @@ public class CableAuthenticatorModulePro
+@@ -83,37 +80,7 @@ public class CableAuthenticatorModuleProvider {
              ok = false;
          }
  
@@ -216,9 +225,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      @NativeMethods
+diff --git a/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsCreationDelegate.java b/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsCreationDelegate.java
+index 25da5db125778eb672bddcc8f0f32b14f22548cc..1c5b6419f847ab9e138f56c06402f63082a92e50 100644
 --- a/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsCreationDelegate.java
 +++ b/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsCreationDelegate.java
-@@ -20,10 +20,6 @@ import androidx.credentials.exceptions.C
+@@ -20,10 +20,6 @@ import androidx.credentials.exceptions.CreateCredentialInterruptedException;
  import androidx.credentials.exceptions.CreateCredentialUnknownException;
  import androidx.credentials.provider.PendingIntentHandler;
  
@@ -229,7 +240,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.json.JSONException;
  import org.json.JSONObject;
  
-@@ -53,173 +49,7 @@ public class DigitalCredentialsCreationD
+@@ -53,173 +49,7 @@ public class DigitalCredentialsCreationDelegate {
      @OptIn(markerClass = ExperimentalDigitalCredentialApi.class)
      public Promise<DigitalCredential> create(
              WindowAndroid windowAndroid, String origin, String request) {
@@ -404,9 +415,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      private static @Nullable DigitalCredential parseResponse(String responseJson) {
+diff --git a/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsPresentationDelegate.java b/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsPresentationDelegate.java
+index c62272fb2c781df8aacd66966479e8ec44a15029..b4b34b9de26acef0c411bcc7b4572887dc3dca1f 100644
 --- a/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsPresentationDelegate.java
 +++ b/chrome/browser/webid/android/java/src/org/chromium/chrome/browser/webid/DigitalCredentialsPresentationDelegate.java
-@@ -7,25 +7,15 @@ package org.chromium.chrome.browser.webi
+@@ -7,25 +7,15 @@ package org.chromium.chrome.browser.webid;
  import android.app.Activity;
  import android.content.Intent;
  import android.os.Bundle;
@@ -432,7 +445,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  import org.json.JSONException;
  import org.json.JSONObject;
-@@ -38,7 +28,6 @@ import org.chromium.build.annotations.Nu
+@@ -38,7 +28,6 @@ import org.chromium.build.annotations.Nullable;
  import org.chromium.chrome.browser.webid.IdentityCredentialsDelegate.DigitalCredential;
  import org.chromium.ui.base.WindowAndroid;
  
@@ -440,7 +453,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  @NullMarked
  public class DigitalCredentialsPresentationDelegate {
-@@ -51,8 +40,6 @@ public class DigitalCredentialsPresentat
+@@ -51,8 +40,6 @@ public class DigitalCredentialsPresentationDelegate {
      public static final String BUNDLE_KEY_PROVIDER_DATA =
              "androidx.identitycredentials.BUNDLE_KEY_PROVIDER_DATA";
  
@@ -449,7 +462,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
      @VisibleForTesting
      public static final String EXTRA_PASS_IT_BY_RESULT_RECEIVER =
-@@ -67,150 +54,11 @@ public class DigitalCredentialsPresentat
+@@ -67,150 +54,11 @@ public class DigitalCredentialsPresentationDelegate {
      private static final String TYPE_INTERRUPTED =
              "android.credentials.GetCredentialException.TYPE_INTERRUPTED";
  
@@ -601,9 +614,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      @VisibleForTesting
+diff --git a/components/one_time_tokens/android/backend/common/java/src/org/chromium/components/one_time_tokens/backend/OneTimeTokensMetricsRecorder.java b/components/one_time_tokens/android/backend/common/java/src/org/chromium/components/one_time_tokens/backend/OneTimeTokensMetricsRecorder.java
+index 20889ef49e420bbd5622891cd84d82639288c99f..b4f696c9ba9959aa16100137eccfd85e5b4d180d 100644
 --- a/components/one_time_tokens/android/backend/common/java/src/org/chromium/components/one_time_tokens/backend/OneTimeTokensMetricsRecorder.java
 +++ b/components/one_time_tokens/android/backend/common/java/src/org/chromium/components/one_time_tokens/backend/OneTimeTokensMetricsRecorder.java
-@@ -6,9 +6,6 @@ package org.chromium.components.one_time
+@@ -6,9 +6,6 @@ package org.chromium.components.one_time_tokens.backend;
  
  import android.os.SystemClock;
  
@@ -613,7 +628,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.chromium.base.metrics.RecordHistogram;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
-@@ -62,18 +59,5 @@ public class OneTimeTokensMetricsRecorde
+@@ -62,18 +59,5 @@ public class OneTimeTokensMetricsRecorder {
      }
  
      private void reportErrorMetrics(Exception exception) {
@@ -632,6 +647,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -        RecordHistogram.recordSparseHistogram(getHistogramName(API_ERROR_METRIC_NAME), errorCode);
      }
  }
+diff --git a/components/one_time_tokens/android/backend/sms/java/src/org/chromium/components/one_time_tokens/backend/sms/AndroidSmsOtpFetchReceiverBridge.java b/components/one_time_tokens/android/backend/sms/java/src/org/chromium/components/one_time_tokens/backend/sms/AndroidSmsOtpFetchReceiverBridge.java
+index 3842d951a516a39e444a34442c1bdd404af1ea4d..c90ea14066ba4ba8e3799966e5713c044381724a 100644
 --- a/components/one_time_tokens/android/backend/sms/java/src/org/chromium/components/one_time_tokens/backend/sms/AndroidSmsOtpFetchReceiverBridge.java
 +++ b/components/one_time_tokens/android/backend/sms/java/src/org/chromium/components/one_time_tokens/backend/sms/AndroidSmsOtpFetchReceiverBridge.java
 @@ -4,9 +4,6 @@
@@ -659,6 +676,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
          AndroidSmsOtpFetchReceiverBridgeJni.get()
                  .onOtpValueRetrievalError(mNativeReceiverBridge, errorCode);
      }
+diff --git a/components/webauthn/android/BUILD.gn b/components/webauthn/android/BUILD.gn
+index 3c0d55f9a6271aaba9fa3c93f8aa6d4fec587927..c79748fe90f30464147d07bda5eec2c92e3c5146 100644
 --- a/components/webauthn/android/BUILD.gn
 +++ b/components/webauthn/android/BUILD.gn
 @@ -41,8 +41,6 @@ android_library("java") {
@@ -670,6 +689,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
      "java/src/org/chromium/components/webauthn/Fido2CredentialRequest.java",
      "java/src/org/chromium/components/webauthn/FidoIntentSender.java",
      "java/src/org/chromium/components/webauthn/GetMatchingCredentialIdsDelegate.java",
+diff --git a/components/webauthn/android/java/src/org/chromium/components/webauthn/Fido2CredentialRequest.java b/components/webauthn/android/java/src/org/chromium/components/webauthn/Fido2CredentialRequest.java
+index ee0d918bf243432406c6c36afe70ecde9d0c7186..91e0d441d05b66e5fa2fa4ce53a5a0eb734b7122 100644
 --- a/components/webauthn/android/java/src/org/chromium/components/webauthn/Fido2CredentialRequest.java
 +++ b/components/webauthn/android/java/src/org/chromium/components/webauthn/Fido2CredentialRequest.java
 @@ -28,8 +28,6 @@ import androidx.annotation.IntDef;
@@ -681,7 +702,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.jni_zero.JNINamespace;
  import org.jni_zero.NativeMethods;
  
-@@ -51,7 +49,6 @@ import org.chromium.blink.mojom.Resident
+@@ -51,7 +49,6 @@ import org.chromium.blink.mojom.ResidentKeyRequirement;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.components.password_manager.BrowserAssistedLoginType;
@@ -689,7 +710,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.chromium.components.webauthn.cred_man.CredManHelper;
  import org.chromium.components.webauthn.cred_man.CredManSupportProvider;
  import org.chromium.content_public.browser.ClientDataJson;
-@@ -170,12 +167,7 @@ public class Fido2CredentialRequest impl
+@@ -181,12 +178,7 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
       */
      public Fido2CredentialRequest(AuthenticationContextProvider authenticationContextProvider) {
          mAuthenticationContextProvider = authenticationContextProvider;
@@ -703,7 +724,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
          mPlayServicesAvailable = playServicesAvailable;
          mCredManHelper =
                  new CredManHelper(mAuthenticationContextProvider, this, mPlayServicesAvailable);
-@@ -377,29 +369,6 @@ public class Fido2CredentialRequest impl
+@@ -387,29 +379,6 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
                              /* credentialRequestResult= */ null);
                      return;
                  }
@@ -733,7 +754,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
                  return;
              }
              int result =
-@@ -456,27 +425,6 @@ public class Fido2CredentialRequest impl
+@@ -466,27 +435,6 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
                      /* credentialRequestResult= */ null);
              return;
          }
@@ -761,7 +782,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      @SuppressWarnings("NewApi")
-@@ -956,32 +904,6 @@ public class Fido2CredentialRequest impl
+@@ -966,32 +914,6 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
              callback.onIsUserVerifyingPlatformAuthenticatorAvailableResponse(false);
              return;
          }
@@ -794,7 +815,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      public void handleReportRequest(PublicKeyCredentialReportOptions options, Origin origin) {
-@@ -1325,16 +1247,6 @@ public class Fido2CredentialRequest impl
+@@ -1335,16 +1257,6 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
          if (options.mediation == Mediation.CONDITIONAL) {
              mCancellableUiState = CancellableUiState.REQUEST_SENT_TO_PLATFORM;
          }
@@ -811,7 +832,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      private void handleNonCredentialReturn(GetCredentialOptions options, Integer reason) {
-@@ -1377,29 +1289,6 @@ public class Fido2CredentialRequest impl
+@@ -1387,29 +1299,6 @@ public class Fido2CredentialRequest implements WebauthnBrowserBridge.Provider {
          assert mCancellableUiState == CancellableUiState.NONE
                  || mCancellableUiState == CancellableUiState.REQUEST_SENT_TO_PLATFORM
                  || mCancellableUiState == CancellableUiState.WAITING_FOR_SELECTION;
@@ -840,7 +861,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -                        (e) -> onBinderCallException(e, Fido2ApiRequestType.GET_ASSERTION_HYBRID));
      }
  
-     // Handles a PendingIntent from the GMSCore FIDO library.
+     private static final String REGISTER_PENDING_INTENT_HISTOGRAM =
+diff --git a/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java b/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java
+index ba3b9dc8fa47684233c33a7114645c19da3d83ca..4a8c3af4b81f8331e5e466b4a18fd7606765e2a4 100644
 --- a/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java
 +++ b/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreGetCredentialsHelper.java
 @@ -10,7 +10,6 @@ import android.os.SystemClock;
@@ -851,7 +874,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  import org.chromium.base.ResettersForTesting;
  import org.chromium.base.metrics.RecordHistogram;
-@@ -92,6 +91,9 @@ public class GmsCoreGetCredentialsHelper
+@@ -92,6 +91,9 @@ public class GmsCoreGetCredentialsHelper {
      public interface GetCredentialsCallback {
          void onCredentialsReceived(List<WebauthnCredentialDetails> credentials);
      }
@@ -861,7 +884,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
      public static GmsCoreGetCredentialsHelper getInstance() {
          if (sInstance == null) {
-@@ -121,72 +123,7 @@ public class GmsCoreGetCredentialsHelper
+@@ -121,72 +123,7 @@ public class GmsCoreGetCredentialsHelper {
              GetCredentialsCallback successCallback,
              OnFailureListener failureCallback) {
          log(TAG, "getCredentials with reason: %s", getReasonName(reason));
@@ -935,19 +958,22 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      private void recordSuccessMetrics(
+diff --git a/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreUtils.java b/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreUtils.java
+index b1227a4c812463d98511b26d390b58569df99c9e..aa165686a3edbd57144c524288acf2966c18bf80 100644
 --- a/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreUtils.java
 +++ b/components/webauthn/android/java/src/org/chromium/components/webauthn/GmsCoreUtils.java
-@@ -4,9 +4,6 @@
+@@ -4,10 +4,6 @@
  
  package org.chromium.components.webauthn;
  
+-import com.google.android.gms.tasks.OnCompleteListener;
 -import com.google.android.gms.tasks.OnFailureListener;
 -import com.google.android.gms.tasks.OnSuccessListener;
 -
  import org.chromium.base.PackageUtils;
  import org.chromium.base.ResettersForTesting;
  import org.chromium.base.task.PostTask;
-@@ -15,28 +12,13 @@ import org.chromium.build.annotations.Nu
+@@ -16,28 +12,13 @@ import org.chromium.build.annotations.NullMarked;
  
  @NullMarked
  public class GmsCoreUtils {
@@ -978,7 +1004,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      /**
-@@ -45,28 +27,22 @@ public class GmsCoreUtils {
+@@ -46,28 +27,22 @@ public class GmsCoreUtils {
       * version.
       */
      public static boolean isGetMatchingCredentialIdsSupported() {
@@ -1011,7 +1037,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      /**
-@@ -74,30 +50,10 @@ public class GmsCoreUtils {
+@@ -75,45 +50,10 @@ public class GmsCoreUtils {
       * inner callback's invocation to the UI thread to avoid contention over state. Intent callbacks
       * can be run on a different thread from the one on which they were originally invoked.
       */
@@ -1041,10 +1067,27 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -                    });
 -        };
 -    }
+-
+-    /**
+-     * Returns a CompleteListener callback that wraps another CompleteListener callback, but posts
+-     * the inner callback's invocation to the UI thread to avoid contention over state. Task
+-     * completion callbacks can be run on a different thread from the one that started the task.
+-     */
+-    public static <T> OnCompleteListener<T> wrapCompleteCallback(OnCompleteListener<T> callback) {
+-        return (task) -> {
+-            PostTask.runOrPostTask(
+-                    TaskTraits.UI_USER_VISIBLE,
+-                    () -> {
+-                        callback.onComplete(task);
+-                    });
+-        };
+-    }
  }
+diff --git a/components/webauthn/android/java/src/org/chromium/components/webauthn/IdentityCredentialsHelper.java b/components/webauthn/android/java/src/org/chromium/components/webauthn/IdentityCredentialsHelper.java
+index db2759e7259f5efb2b592884d2972f6a8cd181b2..3a3065a013e2b1b4d41a03397ef5bd5a5fbd1d2c 100644
 --- a/components/webauthn/android/java/src/org/chromium/components/webauthn/IdentityCredentialsHelper.java
 +++ b/components/webauthn/android/java/src/org/chromium/components/webauthn/IdentityCredentialsHelper.java
-@@ -13,12 +13,6 @@ import android.os.Bundle;
+@@ -13,19 +13,12 @@ import android.os.Bundle;
  
  import androidx.annotation.VisibleForTesting;
  
@@ -1054,18 +1097,54 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -import com.google.android.gms.identitycredentials.IdentityCredentialManager;
 -import com.google.android.gms.identitycredentials.SignalCredentialStateRequest;
 -
- import org.jni_zero.JNINamespace;
- 
  import org.chromium.blink.mojom.AuthenticatorStatus;
-@@ -57,70 +51,15 @@ public class IdentityCredentialsHelper {
+ import org.chromium.blink.mojom.MakeCredentialAuthenticatorResponse;
+ import org.chromium.blink.mojom.PublicKeyCredentialCreationOptions;
+ import org.chromium.blink.mojom.PublicKeyCredentialReportOptions;
+ import org.chromium.build.annotations.NullMarked;
+ import org.chromium.build.annotations.Nullable;
+-import org.chromium.components.webauthn.AndroidApiCallMetrics.ApiCallEvent;
+ import org.chromium.components.webauthn.cred_man.CredManHelper;
+ 
+ /** Handles requests dispatched to the identity_credentials GmsCore module. */
+@@ -33,10 +26,6 @@ import org.chromium.components.webauthn.cred_man.CredManHelper;
+ public class IdentityCredentialsHelper {
+     private static final String TAG = "IdentityCredentialsHelper";
+     private static final String CRED_MAN_PREFIX = "androidx.credentials.";
+-    private static final String CREATE_CREDENTIAL_HISTOGRAM =
+-            "WebAuthentication.Android.IdentityCredentialsApiCall.CreateCredential";
+-    private static final String SIGNAL_CREDENTIAL_STATE_HISTOGRAM =
+-            "WebAuthentication.Android.IdentityCredentialsApiCall.SignalCredentialState";
+ 
+     private final AuthenticationContextProvider mAuthenticationContextProvider;
+ 
+@@ -44,12 +33,6 @@ public class IdentityCredentialsHelper {
+         mAuthenticationContextProvider = authenticationContextProvider;
+     }
+ 
+-    @VisibleForTesting
+-    IdentityCredentialClient getClient() {
+-        return IdentityCredentialManager.Companion.getClient(
+-                assertNonNull(mAuthenticationContextProvider.getContext()));
+-    }
+-
+     // Dispatches a WebAuthn conditionalCreate request.
+     public void handleConditionalCreateRequest(
+             PublicKeyCredentialCreationOptions options,
+@@ -59,78 +42,15 @@ public class IdentityCredentialsHelper {
          log(TAG, "handleConditionalCreateRequest");
          WebauthnRequestCallback callback =
                  assertNonNull(mAuthenticationContextProvider.getRequestCallback());
+-        AndroidApiCallMetrics.@Nullable OneShotRecorder recorder = null;
 -        try {
--            IdentityCredentialClient client =
--                    IdentityCredentialManager.Companion.getClient(
--                            assertNonNull(mAuthenticationContextProvider.getContext()));
--            client.createCredential(buildConditionalCreateRequest(options, origin, clientDataHash))
+-            IdentityCredentialClient client = getClient();
+-            CreateCredentialRequest request =
+-                    buildConditionalCreateRequest(options, origin, clientDataHash);
+-            recorder = AndroidApiCallMetrics.startCall(CREATE_CREDENTIAL_HISTOGRAM);
+-            AndroidApiCallMetrics.attachToTask(
+-                            client.createCredential(request),
+-                            recorder,
+-                            /* nullResultIsFailure= */ true)
 -                    .addOnSuccessListener(
 -                            GmsCoreUtils.wrapSuccessCallback(
 -                                    (handle) ->
@@ -1074,6 +1153,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -                    .addOnFailureListener(
 -                            GmsCoreUtils.wrapFailureCallback(this::onConditionalCreateFailure));
 -        } catch (Exception e) {
+-            if (recorder != null) {
+-                recorder.finish(ApiCallEvent.FAILED);
+-            }
 -            logError(TAG, "CreateCredential failed ", e);
 -            callback.onComplete(
 -                    WebauthnRequestResponse.forFailedMakeCredential(
@@ -1137,16 +1219,18 @@ author: bearinmindcat <bearincrypto@gmail.com>
      }
  
      private void onConditionalCreateFailure(Exception e) {
-@@ -154,70 +93,5 @@ public class IdentityCredentialsHelper {
+@@ -164,75 +84,5 @@ public class IdentityCredentialsHelper {
      // Dispatches a Report request.
      public void handleReportRequest(
              PublicKeyCredentialReportOptions options, @Nullable String origin) {
 -        log(TAG, "handleReportRequest");
+-        AndroidApiCallMetrics.@Nullable OneShotRecorder recorder = null;
 -        try {
--            IdentityCredentialClient client =
--                    IdentityCredentialManager.Companion.getClient(
--                            assertNonNull(mAuthenticationContextProvider.getContext()));
--            client.signalCredentialState(buildSignalCredentialStateRequest(options, origin))
+-            IdentityCredentialClient client = getClient();
+-            SignalCredentialStateRequest request =
+-                    buildSignalCredentialStateRequest(options, origin);
+-            recorder = AndroidApiCallMetrics.startCall(SIGNAL_CREDENTIAL_STATE_HISTOGRAM);
+-            AndroidApiCallMetrics.attachToTask(client.signalCredentialState(request), recorder)
 -                    .addOnSuccessListener(
 -                            GmsCoreUtils.wrapSuccessCallback(
 -                                    (handle) ->
@@ -1155,6 +1239,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -                            GmsCoreUtils.wrapFailureCallback(
 -                                    (e) -> logError(TAG, "Signal API Report request failed ", e)));
 -        } catch (Exception e) {
+-            if (recorder != null) {
+-                recorder.finish(ApiCallEvent.FAILED);
+-            }
 -            logError(TAG, "handleReportRequest failed ", e);
 -            return;
 -        }
@@ -1208,6 +1295,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -                null);
      }
  }
+diff --git a/components/webauthn/android/java/src/org/chromium/components/webauthn/WebauthnModeProvider.java b/components/webauthn/android/java/src/org/chromium/components/webauthn/WebauthnModeProvider.java
+index ebd56e247db59d1d898323a0e5263154c82eb6c6..45e6106ec73e82736347602a2a3df61ca46e8926 100644
 --- a/components/webauthn/android/java/src/org/chromium/components/webauthn/WebauthnModeProvider.java
 +++ b/components/webauthn/android/java/src/org/chromium/components/webauthn/WebauthnModeProvider.java
 @@ -9,7 +9,6 @@ import org.jni_zero.NativeMethods;
@@ -1218,13 +1307,10 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.chromium.components.webauthn.cred_man.AppCredManRequestDecorator;
  import org.chromium.components.webauthn.cred_man.BrowserCredManRequestDecorator;
  import org.chromium.components.webauthn.cred_man.CredManRequestDecorator;
-@@ -48,20 +47,6 @@ public class WebauthnModeProvider {
-         } else {
-             assert false : "WebauthnMode not set! See this class's JavaDoc.";
-         }
--        return null;
--    }
--
+@@ -51,20 +50,6 @@ public class WebauthnModeProvider {
+         return null;
+     }
+ 
 -    public @Nullable Fido2ApiCallParams getFido2ApiCallParams(@Nullable WebContents webContents) {
 -        int mode = getWebauthnMode(webContents);
 -        if (mode == WebauthnMode.APP) {
@@ -1236,6 +1322,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -        } else {
 -            assert false : "WebauthnMode not set! See this class's JavaDoc.";
 -        }
-         return null;
-     }
- 
+-        return null;
+-    }
+-
+     public @WebauthnMode int getWebauthnMode(@Nullable WebContents webContents) {
+         if (mGlobalMode != WebauthnMode.NONE) return mGlobalMode;
+         return WebauthnModeProviderJni.get().getWebauthnModeForWebContents(webContents);

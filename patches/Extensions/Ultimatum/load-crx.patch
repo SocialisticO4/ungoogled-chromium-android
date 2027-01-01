@@ -5,9 +5,11 @@ Subject: [PATCH] ultimatum: webextensions on Android,draft
 author: bearinmindcat <bearincrypto@gmail.com>
 date: Thu, 1 Oct 2026
 ---
+diff --git a/chrome/browser/download/download_crx_util.cc b/chrome/browser/download/download_crx_util.cc
+index d6c2c8d29f2014c3deff7d7833348d2e20d3e9e8..042124896eb4d9013fa7b69dccda0f3ef2d17e48 100644
 --- a/chrome/browser/download/download_crx_util.cc
 +++ b/chrome/browser/download/download_crx_util.cc
-@@ -90,9 +90,7 @@ std::unique_ptr<ExtensionInstallPrompt>
+@@ -90,9 +90,7 @@ std::unique_ptr<ExtensionInstallPrompt> CreateExtensionInstallPrompt(
  }  // namespace
  
  bool OffStoreInstallAllowedByPrefs(Profile* profile, const DownloadItem& item) {
@@ -18,7 +20,7 @@ date: Thu, 1 Oct 2026
  }
  
  // Tests can call this method to inject a mock ExtensionInstallPrompt
-@@ -121,10 +119,7 @@ scoped_refptr<extensions::CrxInstaller>
+@@ -121,10 +119,7 @@ scoped_refptr<extensions::CrxInstaller> CreateCrxInstaller(
  }
  
  bool IsTrustedExtensionDownload(Profile* profile, const DownloadItem& item) {
@@ -30,9 +32,11 @@ date: Thu, 1 Oct 2026
  }
  
  std::unique_ptr<base::AutoReset<bool>> OverrideOffstoreInstallAllowedForTesting(
+diff --git a/chrome/browser/extensions/api/developer_private/developer_private_functions.cc b/chrome/browser/extensions/api/developer_private/developer_private_functions.cc
+index 163b6cc69e7c32501cd40a15f29bfef07e48a0e5..9d7ed7e521102871a88eb58f4182555792f33c1c 100644
 --- a/chrome/browser/extensions/api/developer_private/developer_private_functions.cc
 +++ b/chrome/browser/extensions/api/developer_private/developer_private_functions.cc
-@@ -1058,6 +1058,81 @@ void DeveloperPrivateLoadUnpackedFunctio
+@@ -1058,6 +1058,81 @@ void DeveloperPrivateLoadUnpackedFunction::Finish(
    Release();  // Balanced in Run().
  }
  
@@ -114,9 +118,11 @@ date: Thu, 1 Oct 2026
  DeveloperPrivateInstallDroppedFileFunction::
      DeveloperPrivateInstallDroppedFileFunction() = default;
  DeveloperPrivateInstallDroppedFileFunction::
+diff --git a/chrome/browser/extensions/api/developer_private/developer_private_functions.h b/chrome/browser/extensions/api/developer_private/developer_private_functions.h
+index a8d9dbd8745eaf6675a69a8caf210c24d5346494..4238f9ba1eea7c6b1caa7db95ad273a9d60155b1 100644
 --- a/chrome/browser/extensions/api/developer_private/developer_private_functions.h
 +++ b/chrome/browser/extensions/api/developer_private/developer_private_functions.h
-@@ -373,6 +373,32 @@ class DeveloperPrivateLoadUnpackedFuncti
+@@ -373,6 +373,32 @@ class DeveloperPrivateLoadUnpackedFunction
    std::optional<ui::SelectedFileInfo> selected_file_for_testing_;
  };
  
@@ -149,9 +155,11 @@ date: Thu, 1 Oct 2026
  class DeveloperPrivateInstallDroppedFileFunction
      : public DeveloperPrivateAPIFunction {
   public:
+diff --git a/chrome/browser/resources/extensions/service.ts b/chrome/browser/resources/extensions/service.ts
+index b70ac01c6aa25b7586b36f419592d3e551e29571..007bd991c0643e88df32db837b770b2975bb1948 100644
 --- a/chrome/browser/resources/extensions/service.ts
 +++ b/chrome/browser/resources/extensions/service.ts
-@@ -398,6 +398,23 @@ export class Service implements ServiceI
+@@ -398,6 +398,23 @@ export class Service implements ServiceInterface {
      return this.loadUnpackedHelper_();
    }
  
@@ -175,6 +183,8 @@ date: Thu, 1 Oct 2026
    retryLoadUnpacked(retryGuid?: string): Promise<boolean> {
      // Attempt to load an unpacked extension, optionally as another attempt at
      // a previously-specified load.
+diff --git a/chrome/browser/resources/extensions/toolbar.html.ts b/chrome/browser/resources/extensions/toolbar.html.ts
+index 2625cca4da818c029edb59e209cd5d9af05548a1..f3e53358de1f5681204944e24e9bd5135827718e 100644
 --- a/chrome/browser/resources/extensions/toolbar.html.ts
 +++ b/chrome/browser/resources/extensions/toolbar.html.ts
 @@ -34,6 +34,12 @@ ${this.showPackDialog_ ? html`
@@ -190,6 +200,8 @@ date: Thu, 1 Oct 2026
      <cr-button ?hidden="${!this.canLoadUnpacked_()}" id="loadUnpacked"
          @click="${this.onLoadUnpackedClick_}">
        $i18n{toolbarLoadUnpacked}
+diff --git a/chrome/browser/resources/extensions/toolbar.ts b/chrome/browser/resources/extensions/toolbar.ts
+index 178a09a2e5a81510b548a2d01930d3b3d473a4f0..2f3fd4ef23a5bfc41129c321d794e64e1d1af0ac 100644
 --- a/chrome/browser/resources/extensions/toolbar.ts
 +++ b/chrome/browser/resources/extensions/toolbar.ts
 @@ -29,6 +29,8 @@ export interface ToolbarDelegate {
@@ -212,10 +224,15 @@ date: Thu, 1 Oct 2026
    updateAllExtensions(_extensions: chrome.developerPrivate.ExtensionInfo[]) {
      return Promise.resolve();
    }
-@@ -184,6 +190,21 @@ export class ExtensionsToolbarElement ex
-         .then((success) => {
-           if (success) {
-             const toastManager = getToastManager();
+@@ -194,6 +200,21 @@ export class ExtensionsToolbarElement extends ExtensionsToolbarElementBase {
+     chrome.metricsPrivate.recordUserAction('Options_LoadUnpackedExtension');
+   }
+ 
++  protected onLoadCRXClick_() {
++    this.delegate.loadCRX()
++        .then((success) => {
++          if (success) {
++            const toastManager = getToastManager();
 +            toastManager.duration = TOAST_DURATION_MS;
 +            toastManager.show(this.i18n('toolbarLoadUnpackedDone'));
 +          }
@@ -226,14 +243,11 @@ date: Thu, 1 Oct 2026
 +    chrome.metricsPrivate.recordUserAction('Options_LoadUnpackedExtension');
 +  }
 +
-+  protected onLoadCRXClick_() {
-+    this.delegate.loadCRX()
-+        .then((success) => {
-+          if (success) {
-+            const toastManager = getToastManager();
-             toastManager.duration = TOAST_DURATION_MS;
-             toastManager.show(this.i18n('toolbarLoadUnpackedDone'));
-           }
+   protected onPackClick_() {
+     chrome.metricsPrivate.recordUserAction('Options_PackExtension');
+     this.showPackDialog_ = true;
+diff --git a/chrome/common/extensions/api/developer_private.webidl b/chrome/common/extensions/api/developer_private.webidl
+index d9b76df4959c1a27c5db2849df024e602f39dcdb..8e29279062d4af3ab04527d416690b7123c6e755 100644
 --- a/chrome/common/extensions/api/developer_private.webidl
 +++ b/chrome/common/extensions/api/developer_private.webidl
 @@ -670,6 +670,11 @@ interface DeveloperPrivate {
@@ -248,19 +262,23 @@ date: Thu, 1 Oct 2026
    // Installs the file that was dragged and dropped onto the associated
    // page.
    static Promise<undefined> installDroppedFile();
+diff --git a/extensions/browser/extension_function_histogram_value.h b/extensions/browser/extension_function_histogram_value.h
+index 147494cb6ffb75b8ced4799bf202f10967e53296..cbc896205f74c3a5514dea07301b5af2a3605314 100644
 --- a/extensions/browser/extension_function_histogram_value.h
 +++ b/extensions/browser/extension_function_histogram_value.h
-@@ -2056,6 +2056,7 @@ enum HistogramValue {
-   AUTOFILLPRIVATE_PRELOADDETAILSFORUPSERTPASS = 1991,
+@@ -2057,6 +2057,7 @@ enum HistogramValue {
    EXPERIMENTALAIDATA_GETAPCSNAPSHOT = 1992,
    EXPERIMENTALAIDATA_GETTEXTSURROUNDINGSELECTION = 1993,
+   CONTEXTUALTASKSPRIVATE_REGISTERAIMTHREADFORPROMO = 1994,
 +  DEVELOPERPRIVATE_LOADCRX = 1976,
    // Last entry: Add new entries above, then run:
    // tools/metrics/histograms/update_extension_histograms.py
    ENUM_BOUNDARY
+diff --git a/extensions/browser/extension_util.cc b/extensions/browser/extension_util.cc
+index 64270d6b84be3f448ceac9e4b674d17b2d1c2526..83425a0abb2d4ccd64459ea214a51cdf9768650c 100644
 --- a/extensions/browser/extension_util.cc
 +++ b/extensions/browser/extension_util.cc
-@@ -614,10 +614,6 @@ bool ShouldDownloadAsRegularFile() {
+@@ -659,10 +659,6 @@ bool ShouldDownloadAsRegularFile() {
  }
  
  bool IsExtensionDownload(const download::DownloadItem& download_item) {
@@ -271,6 +289,8 @@ date: Thu, 1 Oct 2026
  
    if (download_item.GetMimeType() == Extension::kMimeType) {
      return !ShouldDownloadAsRegularFile();
+diff --git a/tools/typescript/definitions/developer_private.d.ts b/tools/typescript/definitions/developer_private.d.ts
+index 7e7fbc9ea96a5732eaa9e0c2f37dc921ecb02c31..8180228be356e41c432240961e667ab90612350b 100644
 --- a/tools/typescript/definitions/developer_private.d.ts
 +++ b/tools/typescript/definitions/developer_private.d.ts
 @@ -457,6 +457,8 @@ declare global {

@@ -2,6 +2,8 @@
  components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDBridge.java |    5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDBridge.java b/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDBridge.java
+index 370ae28ef8e02d00d536918aeb3cb23af2dc3f6b..aab4bda83c864f65506b76312832090858bf2b19 100644
 --- a/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDBridge.java
 +++ b/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDBridge.java
 @@ -130,7 +130,10 @@ public class InstanceIDBridge {

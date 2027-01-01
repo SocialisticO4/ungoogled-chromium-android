@@ -1,0 +1,208 @@
+name: Update
+
+# Every six hours: is there a newer ungoogled-chromium? If so, move our Android changes to it, build, sign, publish.
+
+on:
+  schedule:
+    - cron: '17 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build even if this version is published or failed before'
+        type: boolean
+        default: false
+      publish:
+        description: 'Publish the result'
+        type: boolean
+        default: true
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    # A build needs the larger free runners and storage that only public repositories get.
+    if: ${{ !github.event.repository.private && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      port: ${{ steps.plan.outputs.port }}
+      build: ${{ steps.plan.outputs.build }}
+      new_chromium: ${{ steps.plan.outputs.new_chromium }}
+      new_revision: ${{ steps.plan.outputs.new_revision }}
+      key_port: ${{ steps.plan.outputs.key_port }}
+      key_build: ${{ steps.plan.outputs.key_build }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - run: python3 -m unittest discover -s tools
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          ISSUE_BODY=$(tools/attention.sh body)
+          export ISSUE_BODY
+          tools/plan.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+  port:
+    needs: plan
+    if: needs.plan.outputs.port == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+      key_build: ${{ steps.commit.outputs.key_build }}
+    env:
+      CHROMIUM: ${{ needs.plan.outputs.new_chromium }}
+      REVISION: ${{ needs.plan.outputs.new_revision }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Fetch both versions
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/local/.ghcup /usr/share/swift /usr/lib/dotnet /opt/hostedtoolcache
+          . ./.build_config
+          old="$chromium_version"
+          uc=https://github.com/ungoogled-software/ungoogled-chromium.git
+          mkdir -p "$RUNNER_TEMP/p" && cd "$RUNNER_TEMP/p"
+          git clone -q --depth 1 -b "$ungoogled_chromium_version-$ungoogled_chromium_revision" "$uc" uc-old
+          git clone -q --depth 1 -b "$CHROMIUM-$REVISION" "$uc" uc-new
+          git init -q src
+          for v in "$old" "$CHROMIUM"; do
+            git -C src fetch -q --depth 1 --no-tags https://github.com/chromium/chromium.git "+refs/tags/$v:refs/tags/$v"
+          done
+          echo "OLD=$old" >> "$GITHUB_ENV"
+          df -h /
+      - name: Move our changes
+        run: |
+          p="$RUNNER_TEMP/p"
+          python3 tools/port.py start --src "$p/src" --uc-old "$p/uc-old" --uc-new "$p/uc-new" --old "$OLD" --new "$CHROMIUM" | tee port.log
+          python3 tools/port.py export --src "$p/src"
+          rm port.log
+      - name: Commit
+        id: commit
+        run: |
+          tag=$(tools/bump.py "$CHROMIUM" "$REVISION")
+          git config user.name 'SocialisticO4'
+          git config user.email '146003771+SocialisticO4@users.noreply.github.com'
+          git add -A patches .build_config CHANGELOG.md
+          git commit -q -m "Update to $tag"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          tools/plan.py
+      - name: Report
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ needs.plan.outputs.key_port }}
+        run: |
+          why=$(grep -A12 '^CONFLICT' port.log 2>/dev/null | head -12 | tr '\n' ' ' || true)
+          tools/attention.sh fail "$KEY" "the Android changes could not be moved to $CHROMIUM-$REVISION by themselves. ${why:-See the log.}"
+
+  build:
+    needs: [plan, port]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.port.result == 'success' || needs.plan.outputs.build == 'true') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        architecture: [arm64, arm]
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/build-steps.yml
+    with:
+      architecture: ${{ matrix.architecture }}
+      ref: ${{ needs.port.outputs.sha || github.sha }}
+
+  publish:
+    needs: [plan, port, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name == 'schedule' || inputs.publish) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: release
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ needs.port.outputs.sha || github.sha }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: unsigned-*
+          path: unsigned
+          merge-multiple: true
+      - name: Sign and check
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          . ./.build_config
+          export VERSION="$chromium_version"
+          echo "TAG=$chromium_version-$ungoogled_chromium_android_revision" >> "$GITHUB_ENV"
+          mkdir out
+          for a in arm64 arm; do tools/sign.sh "unsigned/ChromePublic_$a.apk" "out/ChromePublic_$a.apk"; done
+          (cd out && sha256sum ChromePublic_*.apk | tee SHA256SUMS.txt)
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-path: out/*.apk
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          published=$(git fetch -q origin "$GITHUB_REF_NAME" && git show FETCH_HEAD:latest.json 2>/dev/null | jq -r .tag || true)
+          if [ "$published" = "$TAG" ]; then
+            echo "::warning::$TAG is already published and stays as it is. Raise ungoogled_chromium_android_revision to publish a new build."
+            exit 0
+          fi
+          # A release that latest.json does not name is left over from a run that stopped half way.
+          gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes 2>/dev/null || true
+          tools/latest.py "$TAG" out > latest.json.new
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$sha" --title "$TAG" --latest --notes-file - <<EOF
+          Ungoogled Chromium for Android $TAG.
+
+          \`ChromePublic_arm64.apk\` is for almost every phone; \`ChromePublic_arm.apk\` is for older 32-bit ones. Needs Android 10 or later.
+
+          Signing certificate (SHA-256): \`$(cat signer.sha256)\`
+          Built from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$sha, see [the build log]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).
+          EOF
+          git config user.name 'SocialisticO4'
+          git config user.email '146003771+SocialisticO4@users.noreply.github.com'
+          git fetch -q origin "$GITHUB_REF_NAME"
+          git checkout -q -B publish FETCH_HEAD
+          mv latest.json.new latest.json
+          git add latest.json
+          git commit -q -m "Publish $TAG"
+          git push -q origin HEAD:"$GITHUB_REF_NAME"
+          tools/attention.sh clear
+
+  report:
+    needs: [plan, port, build, publish]
+    if: ${{ !cancelled() && (needs.build.result == 'failure' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ needs.port.outputs.key_build || needs.plan.outputs.key_build }}
+          STEP: ${{ needs.build.result == 'failure' && 'build' || 'publishing' }}
+        run: tools/attention.sh fail "$KEY" "the $STEP failed"

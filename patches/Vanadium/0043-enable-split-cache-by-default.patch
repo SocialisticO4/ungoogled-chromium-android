@@ -5,9 +5,11 @@ Subject: [PATCH 43/78] enable split cache by default
 author: bearinmindcat <bearincrypto@gmail.com>
 date: Tue, 22 Jul 2026
 ---
+diff --git a/net/base/features.cc b/net/base/features.cc
+index 73b321bbf0fa6518c3f58cb14274ffdb69d8ec50..e700910011d2a38d48364619ae45d2bf7f56e704 100644
 --- a/net/base/features.cc
 +++ b/net/base/features.cc
-@@ -219,13 +219,13 @@ BASE_FEATURE(kSplitCacheByIncludeCredent
+@@ -230,13 +230,13 @@ BASE_FEATURE(kSplitCacheByIncludeCredentials,
               base::FEATURE_DISABLED_BY_DEFAULT);
  
  BASE_FEATURE(kSplitCacheByNetworkIsolationKey,

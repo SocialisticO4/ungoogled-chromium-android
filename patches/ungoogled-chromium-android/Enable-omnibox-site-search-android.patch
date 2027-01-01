@@ -25,9 +25,11 @@ Enabling it adds:
 The flag is also exposed as chrome://flags/#omnibox-site-search
 (Android-only), useful for testing without a rebuild.
 
+diff --git a/components/omnibox/common/omnibox_features.cc b/components/omnibox/common/omnibox_features.cc
+index 55246d91bb4a796cedeed7c146e6c4b9b4babfe2..e4114efaff3a31c86196c667a0e5406ccbbdc6cd 100644
 --- a/components/omnibox/common/omnibox_features.cc
 +++ b/components/omnibox/common/omnibox_features.cc
-@@ -438,7 +438,7 @@
+@@ -459,7 +459,7 @@ BASE_FEATURE(kAndroidTabSearchRecentTabs, DISABLED);
  BASE_FEATURE(kAndroidTabSearchCloseTabButton, DISABLED);
  
  // Enables keyword-based site search functionality on Android devices.
@@ -35,4 +37,4 @@ The flag is also exposed as chrome://flags/#omnibox-site-search
 +BASE_FEATURE(kOmniboxSiteSearch, ENABLED);
  
  // Enables additional site search providers for the Site search Starter Pack.
- BASE_FEATURE(kStarterPackExpansion, enable_if(!IS_IOS));
+ BASE_FEATURE(kStarterPackExpansion, base::FEATURE_DISABLED_BY_DEFAULT);

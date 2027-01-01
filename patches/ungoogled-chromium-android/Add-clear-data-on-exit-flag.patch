@@ -3,9 +3,11 @@ author: Wengling Chen <feiyu2817@gmail.com>
 
 ---
 diff '--color=auto' -ur orig/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java new/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+index e50ab2e9a85ef4f2f71276a7c64c25b44697c25f..7545bdd87ceca06eba9025f8255cdf54be1faeaa 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-@@ -4828,7 +4828,7 @@ public class ChromeTabbedActivity extend
+@@ -4857,7 +4857,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
                      .createNewTab(params, TabLaunchType.FROM_CHROME_UI, currentTab);
              RecordUserAction.record("MobileMenuChromeWebstore");
          } else if (id == R.id.exit_id) {
@@ -14,9 +16,11 @@ diff '--color=auto' -ur orig/chrome/android/java/src/org/chromium/chrome/browser
          } else if (id == R.id.close_all_tabs_menu_id) {
              boolean allowUndo = TabClosureParamsUtils.shouldAllowUndo(triggeringMotion);
  
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
+index 81cd3431f1453de2445608efb2ee8e302c391e2e..834944cdf8c4360874858f42fc35732474d031a7 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-@@ -3122,7 +3122,7 @@ public abstract class ChromeActivity ext
+@@ -3102,7 +3102,7 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
          }
  
          if (id == R.id.exit_id) {
@@ -25,6 +29,8 @@ diff '--color=auto' -ur orig/chrome/android/java/src/org/chromium/chrome/browser
              return true;
          }
  
+diff --git a/chrome/browser/lifetime/android/java/src/org/chromium/chrome/browser/lifetime/ApplicationLifetime.java b/chrome/browser/lifetime/android/java/src/org/chromium/chrome/browser/lifetime/ApplicationLifetime.java
+index 9aa78d73bd29c26bc498b4abbc7ecb075114ce2f..9b8f2497851e462e9a9ad1e145c95308d746d527 100644
 --- a/chrome/browser/lifetime/android/java/src/org/chromium/chrome/browser/lifetime/ApplicationLifetime.java
 +++ b/chrome/browser/lifetime/android/java/src/org/chromium/chrome/browser/lifetime/ApplicationLifetime.java
 @@ -5,12 +5,15 @@
@@ -57,6 +63,8 @@ diff '--color=auto' -ur orig/chrome/android/java/src/org/chromium/chrome/browser
 +        void terminateAndroid();
 +    }
  }
+diff --git a/chrome/browser/lifetime/application_lifetime_android.cc b/chrome/browser/lifetime/application_lifetime_android.cc
+index 9db7aaf335929bd468c84a368381af0e84127db7..7ee77422d72e81bcc85d94694115a65f20afe8e0 100644
 --- a/chrome/browser/lifetime/application_lifetime_android.cc
 +++ b/chrome/browser/lifetime/application_lifetime_android.cc
 @@ -8,8 +8,11 @@
@@ -95,6 +103,8 @@ diff '--color=auto' -ur orig/chrome/android/java/src/org/chromium/chrome/browser
  }  // namespace chrome
  
  DEFINE_JNI(ApplicationLifetime)
+diff --git a/chrome/browser/ungoogled_flag_entries.h b/chrome/browser/ungoogled_flag_entries.h
+index fdf2359b6f5cd187994016c0d5c558d923f63345..4ba4561d37c265aaa58b7c7dd00cc34b9a7f8b7f 100644
 --- a/chrome/browser/ungoogled_flag_entries.h
 +++ b/chrome/browser/ungoogled_flag_entries.h
 @@ -63,7 +63,7 @@

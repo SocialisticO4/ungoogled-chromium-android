@@ -29,9 +29,11 @@ date: Thu, 26 Nov 2026
   third_party/android_deps/autorolled/BUILD.gn       | 190 ---------------------
   22 files changed, 30 insertions(+), 959 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 1ca35500faa0b81c3cbda8d46c28005d866c01a2..95d35a6dd88e6bf594832172f85584e7665b4875 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -323,8 +323,6 @@ if (_is_default_toolchain) {
+@@ -299,8 +299,6 @@ if (_is_default_toolchain) {
        ":xr_java",
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
@@ -40,9 +42,11 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_iid_java",
        "$google_play_services_package:google_play_services_tasks_java",
        "$google_play_services_package:google_play_services_vision_common_java",
+diff --git a/chrome/android/java/AndroidManifest.xml b/chrome/android/java/AndroidManifest.xml
+index 6b86cc11595f24852b7ad260a5005779e7b783c6..e5fef67cdb686ef86dd8c57300e4dc1ebf933d94 100644
 --- a/chrome/android/java/AndroidManifest.xml
 +++ b/chrome/android/java/AndroidManifest.xml
-@@ -1438,12 +1438,6 @@ by a child template that "extends" this
+@@ -1439,12 +1439,6 @@ by a child template that "extends" this file.
        <uses-native-library android:name="libopenxr.google.so" android:required="false" />
        {% endif %}
  
@@ -55,9 +59,11 @@ date: Thu, 26 Nov 2026
        <!-- These providers are declared in the base module to give the chrome
             split preloader more time to work. -->
        <provider android:name="org.chromium.chrome.browser.util.ChromeFileProvider"
+diff --git a/chrome/android/javatests/BUILD.gn b/chrome/android/javatests/BUILD.gn
+index 2f2d3eb77aecd77499139bd5cfd23996f9a3dac5..d08fa6d61354ee2ad4cc4e0d1bead7e30751d7d0 100644
 --- a/chrome/android/javatests/BUILD.gn
 +++ b/chrome/android/javatests/BUILD.gn
-@@ -55,8 +55,6 @@ android_library("chrome_test_java_helper
+@@ -55,8 +55,6 @@ android_library("chrome_test_java_helper") {
    public_deps = [
      "$google_play_services_package:google_play_services_base_java",
      "$google_play_services_package:google_play_services_basement_java",
@@ -66,9 +72,11 @@ date: Thu, 26 Nov 2026
      "$google_play_services_package:google_play_services_iid_java",
      "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
+diff --git a/chrome/android/junit/BUILD.gn b/chrome/android/junit/BUILD.gn
+index 2cb9ada44330424605d03b17e7300a67ffaba088..e871c54771eab20e0e93e48b6fcde817732de621 100644
 --- a/chrome/android/junit/BUILD.gn
 +++ b/chrome/android/junit/BUILD.gn
-@@ -49,8 +49,6 @@ if (is_android) {
+@@ -50,8 +50,6 @@ if (is_android) {
      public_deps = [
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
@@ -77,6 +85,8 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_tasks_java",
        "//base:base_java",
        "//base:base_java_test_support",
+diff --git a/components/media_router/browser/android/BUILD.gn b/components/media_router/browser/android/BUILD.gn
+index 026b8be064dab395453023bc0c47c17aaf89e44b..c084a06ee9f0e7a2e6ca1018c9c09dbbcc1eb5dc 100644
 --- a/components/media_router/browser/android/BUILD.gn
 +++ b/components/media_router/browser/android/BUILD.gn
 @@ -12,8 +12,6 @@ android_library("java") {
@@ -97,15 +107,7 @@ date: Thu, 26 Nov 2026
    ]
  }
  
-@@ -100,7 +96,6 @@ android_library("test_support_java") {
-     ":java",
-     ":java_resources",
-     ":test_jni_headers",
--    "$google_play_services_package:google_play_services_cast_java",
-     "//base:base_java",
-     "//base:base_java_test_support",
-     "//components/browser_ui/media/android:java",
-@@ -147,8 +142,6 @@ robolectric_library("junit") {
+@@ -138,8 +134,6 @@ robolectric_library("junit") {
      ":test_support_java",
      "$google_play_services_package:google_play_services_base_java",
      "$google_play_services_package:google_play_services_basement_java",
@@ -114,58 +116,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
---- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaSink.java
-+++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaSink.java
-@@ -7,8 +7,6 @@ package org.chromium.components.media_ro
- import androidx.mediarouter.media.MediaRouter;
- import androidx.mediarouter.media.MediaRouter.RouteInfo;
- 
--import com.google.android.gms.cast.CastDevice;
--
- import org.chromium.build.annotations.NullMarked;
- import org.chromium.build.annotations.Nullable;
- 
-@@ -18,18 +16,15 @@ public class MediaSink {
-     private static final String CAST_SINK_URN_PREFIX = "urn:x-org.chromium:media:sink:cast-";
-     private final String mId;
-     private final String mName;
--    private final @Nullable CastDevice mDevice;
- 
-     /**
-      * Constructor.
-      * @param id A unique identifier of the sink.
-      * @param name A user friendly name of the sink.
--     * @param device {@link CastDevice} corresponding to this sink.
-      */
--    public MediaSink(String id, String name, @Nullable CastDevice device) {
-+    public MediaSink(String id, String name) {
-         mId = id;
-         mName = name;
--        mDevice = device;
-     }
- 
-     /** @return The unique identifier of the sink. */
-@@ -47,10 +42,6 @@ public class MediaSink {
-         return CAST_SINK_URN_PREFIX + getId();
-     }
- 
--    public @Nullable CastDevice getDevice() {
--        return mDevice;
--    }
--
-     @Override
-     public boolean equals(Object o) {
-         if (o == this) return true;
-@@ -79,8 +70,7 @@ public class MediaSink {
-      * @return A new MediaSink instance corresponding to the specified {@link RouteInfo}.
-      */
-     public static MediaSink fromRoute(MediaRouter.RouteInfo route) {
--        return new MediaSink(
--                route.getId(), route.getName(), CastDevice.getFromBundle(route.getExtras()));
-+        return new MediaSink(route.getId(), route.getName());
-     }
- 
-     /**
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaStatusBridge.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaStatusBridge.java
+index e0f600d6a505f7b8f756258a935b5e0b273a1b60..2008927a6617d16810a92ca6e70275c029ffcf71 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaStatusBridge.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/MediaStatusBridge.java
 @@ -4,10 +4,6 @@
@@ -179,7 +131,7 @@ date: Thu, 26 Nov 2026
  import org.jni_zero.CalledByNative;
  import org.jni_zero.JNINamespace;
  
-@@ -21,11 +17,7 @@ import org.chromium.build.annotations.Nu
+@@ -21,11 +17,7 @@ import org.chromium.build.annotations.Nullable;
  @JNINamespace("media_router")
  @NullMarked
  public class MediaStatusBridge {
@@ -287,9 +239,11 @@ date: Thu, 26 Nov 2026
 +        return 0;
      }
  }
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseNotificationController.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseNotificationController.java
+index 6a2b82900f5f251084c275b013828777a9858dbf..201b8030e3d7bbbd44e43f7c976ba1b889ce692d 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseNotificationController.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseNotificationController.java
-@@ -8,11 +8,6 @@ import static org.chromium.build.NullUti
+@@ -8,11 +8,6 @@ import static org.chromium.build.NullUtil.assumeNonNull;
  
  import android.content.Intent;
  
@@ -301,7 +255,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.build.annotations.RequiresNonNull;
-@@ -68,22 +63,6 @@ public abstract class BaseNotificationCo
+@@ -68,22 +63,6 @@ public abstract class BaseNotificationController
      public void onStatusUpdated() {
          if (mNotificationBuilder == null) return;
          if (!mSessionController.isConnected()) return;
@@ -324,7 +278,7 @@ date: Thu, 26 Nov 2026
      }
  
      /** Called when media metadata updated. */
-@@ -103,37 +82,6 @@ public abstract class BaseNotificationCo
+@@ -103,37 +82,6 @@ public abstract class BaseNotificationController
          mNotificationBuilder.setMetadata(notificationMetadata);
  
          if (!mSessionController.isConnected()) return;
@@ -362,7 +316,7 @@ date: Thu, 26 Nov 2026
      }
  
      /////////////////////////////////////////////////////////////////////////////////////////////
-@@ -142,17 +90,11 @@ public abstract class BaseNotificationCo
+@@ -142,17 +90,11 @@ public abstract class BaseNotificationController
      @Override
      public void onPlay(int actionSource) {
          if (!mSessionController.isConnected()) return;
@@ -380,9 +334,11 @@ date: Thu, 26 Nov 2026
      }
  
      @Override
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseSessionController.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseSessionController.java
+index 4d90117ba1a3ce22f1570724206146c5340c4a05..24b4b9309105a7fc58e5ef5feea1a2f52f96a954 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseSessionController.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/BaseSessionController.java
-@@ -6,15 +6,8 @@ package org.chromium.components.media_ro
+@@ -6,15 +6,8 @@ package org.chromium.components.media_router.caf;
  
  import static org.chromium.build.NullUtil.assumeNonNull;
  
@@ -398,7 +354,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.components.media_router.FlingingController;
  import org.chromium.components.media_router.MediaSink;
  import org.chromium.components.media_router.MediaSource;
-@@ -47,15 +40,12 @@ public abstract class BaseSessionControl
+@@ -47,15 +40,12 @@ public abstract class BaseSessionController {
          void onMetadataUpdated();
      }
  
@@ -414,7 +370,7 @@ date: Thu, 26 Nov 2026
      }
  
      public void addCallback(Callback callback) {
-@@ -69,8 +59,6 @@ public abstract class BaseSessionControl
+@@ -65,8 +55,6 @@ public abstract class BaseSessionController {
      public void requestSessionLaunch() {
          mRouteCreationInfo = mProvider.getPendingCreateRouteRequestInfo();
          assumeNonNull(mRouteCreationInfo);
@@ -423,7 +379,7 @@ date: Thu, 26 Nov 2026
  
          // When the user clicks a route on the MediaRouteChooserDialog, we intercept the click event
          // and do not select the route. Instead the route selection is postponed to here. This will
-@@ -90,74 +78,17 @@ public abstract class BaseSessionControl
+@@ -86,72 +74,15 @@ public abstract class BaseSessionController {
          return mRouteCreationInfo;
      }
  
@@ -435,8 +391,6 @@ date: Thu, 26 Nov 2026
 -        return isConnected() ? mCastSession.getRemoteMediaClient() : null;
 -    }
 -
-     public abstract BaseNotificationController getNotificationController();
- 
 -    public void endSession() {
 -        CastUtils.getCastContext().getSessionManager().endCurrentSession(/* stopCasting= */ true);
 -        CastUtils.getCastContext().setReceiverApplicationId(null);
@@ -500,7 +454,7 @@ date: Thu, 26 Nov 2026
      }
  
      /** Called when session started. */
-@@ -174,33 +105,6 @@ public abstract class BaseSessionControl
+@@ -168,33 +99,6 @@ public abstract class BaseSessionController {
          return mProvider;
      }
  
@@ -534,7 +488,7 @@ date: Thu, 26 Nov 2026
      protected void onStatusUpdated() {
          notifyCallback((Callback callback) -> callback.onStatusUpdated());
      }
-@@ -218,7 +122,7 @@ public abstract class BaseSessionControl
+@@ -212,7 +116,7 @@ public abstract class BaseSessionController {
       * {@link CastSession#getSessionId()} is final.
       */
      public @Nullable String getSessionId() {
@@ -543,9 +497,11 @@ date: Thu, 26 Nov 2026
      }
  
      private void notifyCallback(NotifyCallbackAction action) {
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafBaseMediaRouteProvider.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafBaseMediaRouteProvider.java
+index fcbe84b5b94e42694d1be3cdf6d6bc90ae5127d8..f02b012301acb4e43648175a9fedd4c9e2e97e57 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafBaseMediaRouteProvider.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafBaseMediaRouteProvider.java
-@@ -12,9 +12,6 @@ import androidx.mediarouter.media.MediaR
+@@ -12,9 +12,6 @@ import androidx.mediarouter.media.MediaRouteSelector;
  import androidx.mediarouter.media.MediaRouter;
  import androidx.mediarouter.media.MediaRouter.RouteInfo;
  
@@ -564,7 +520,7 @@ date: Thu, 26 Nov 2026
      private static final String TAG = "CafMR";
  
      protected static final List<MediaSink> NO_SINKS = Collections.emptyList();
-@@ -193,7 +190,6 @@ public abstract class CafBaseMediaRouteP
+@@ -193,7 +190,6 @@ public abstract class CafBaseMediaRouteProvider
              // current session and clean up the routes (can't wait for session ending as the signal
              // might be delayed).
              sessionController().endSession();
@@ -572,7 +528,7 @@ date: Thu, 26 Nov 2026
          }
          if (mPendingCreateRouteRequestInfo != null) {
              cancelPendingRequest("Request replaced");
-@@ -222,10 +218,6 @@ public abstract class CafBaseMediaRouteP
+@@ -222,10 +218,6 @@ public abstract class CafBaseMediaRouteProvider
              mManager.onCreateRouteRequestError("The sink does not exist", nativeRequestId);
          }
  
@@ -583,7 +539,7 @@ date: Thu, 26 Nov 2026
          mPendingCreateRouteRequestInfo =
                  new CreateRouteRequestInfo(
                          source,
-@@ -266,105 +258,10 @@ public abstract class CafBaseMediaRouteP
+@@ -266,105 +258,10 @@ public abstract class CafBaseMediaRouteProvider
      // SessionManagerListener implementation begin
      ///////////////////////////////////////////////////////
  
@@ -689,9 +645,11 @@ date: Thu, 26 Nov 2026
      private void cancelPendingRequest(String error) {
          if (mPendingCreateRouteRequestInfo == null) {
              return;
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMediaRouteProvider.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMediaRouteProvider.java
+index 187c161777a7e2150fa1e24a13fccc3ef0c5819c..e2bc0e9f1db9dbb1080c96a1a7ffab4d8d7b6d31 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMediaRouteProvider.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMediaRouteProvider.java
-@@ -10,8 +10,6 @@ import static org.chromium.components.me
+@@ -10,8 +10,6 @@ import static org.chromium.components.media_router.caf.CastUtils.isSameOrigin;
  import androidx.annotation.VisibleForTesting;
  import androidx.mediarouter.media.MediaRouter;
  
@@ -700,10 +658,11 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.Log;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
-@@ -147,26 +145,6 @@ public class CafMediaRouteProvider exten
+@@ -146,26 +144,6 @@ public class CafMediaRouteProvider extends CafBaseMediaRouteProvider {
+         return mMessageHandler;
      }
  
-     @Override
+-    @Override
 -    protected void handleSessionStart(CastSession session, String sessionId) {
 -        mLastRemovedRouteRecord = null;
 -        super.handleSessionStart(session, sessionId);
@@ -723,10 +682,11 @@ date: Thu, 26 Nov 2026
 -                .requestStatus();
 -    }
 -
--    @Override
+     @Override
      protected void addRoute(
              MediaRoute route, String origin, int tabId, int nativeRequestId, boolean wasLaunched) {
-         super.addRoute(route, origin, tabId, nativeRequestId, wasLaunched);
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMessageHandler.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMessageHandler.java
+index c1baaa1a2883385d9338534e2ad2cd0d6bb5a489..d3573ef6ab418b311b356dfc789f1d19c61ff865 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMessageHandler.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CafMessageHandler.java
 @@ -14,10 +14,6 @@ import android.util.SparseArray;
@@ -881,6 +841,8 @@ date: Thu, 26 Nov 2026
 +        return false;
      }
  }
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastMediaSource.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastMediaSource.java
+index accb60a7e2541e18b1a5e96b75d4131e4a0b7e9b..5740a9c4f6168fe6d9133a765b517fdcf958e03f 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastMediaSource.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastMediaSource.java
 @@ -8,8 +8,6 @@ import android.net.Uri;
@@ -892,7 +854,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.ResettersForTesting;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
-@@ -110,13 +108,7 @@ public class CastMediaSource implements
+@@ -110,13 +108,7 @@ public class CastMediaSource implements MediaSource {
       */
      @Override
      public @Nullable MediaRouteSelector buildRouteSelector() {
@@ -907,9 +869,11 @@ date: Thu, 26 Nov 2026
      }
  
      /** @return the Cast application id corresponding to the source. */
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastOptionsProvider.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastOptionsProvider.java
+index fd45729428e8fd8dc4369c024f13afd543377510..b80f6aa1ec23d7221d58629fc2db3f2ad39e3e15 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastOptionsProvider.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastOptionsProvider.java
-@@ -4,33 +4,8 @@
+@@ -4,34 +4,8 @@
  
  package org.chromium.components.media_router.caf;
  
@@ -934,6 +898,7 @@ date: Thu, 26 Nov 2026
 -                .setEnableReconnectionService(false)
 -                .setLaunchOptions(new LaunchOptions.Builder().setRelaunchIfRunning(true).build())
 -                .setResumeSavedSession(false)
+-                .setSessionTransferEnabled(false)
 -                .setStopReceiverApplicationWhenEndingSession(true)
 -                .build();
 -    }
@@ -944,6 +909,8 @@ date: Thu, 26 Nov 2026
 -    }
 -}
 +public class CastOptionsProvider {}
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastSessionController.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastSessionController.java
+index c183d7bf356399892ee05de9e5515136b778aac5..fbbd439ffee405752f4e5a72caf6fd1cdc475517 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastSessionController.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastSessionController.java
 @@ -4,23 +4,12 @@
@@ -970,20 +937,19 @@ date: Thu, 26 Nov 2026
  
  /** Wrapper for {@link CastSession} for Casting. */
  @NullMarked
-@@ -28,12 +17,10 @@ public class CastSessionController exten
+@@ -28,11 +17,9 @@ public class CastSessionController extends BaseSessionController {
      private static final String TAG = "CafSessionCtrl";
  
      private final List<String> mNamespaces = new ArrayList<>();
 -    private CastListener mCastListener;
-     private final CafNotificationController mNotificationController;
  
      public CastSessionController(CafBaseMediaRouteProvider provider) {
          super(provider);
 -        mCastListener = new CastListener();
-         mNotificationController = new CafNotificationController(this);
+         new CafNotificationController(this);
      }
  
-@@ -41,31 +28,6 @@ public class CastSessionController exten
+@@ -40,115 +27,15 @@ public class CastSessionController extends BaseSessionController {
          return mNamespaces;
      }
  
@@ -1015,8 +981,7 @@ date: Thu, 26 Nov 2026
      @Override
      public void onSessionEnded() {
          getMessageHandler().onSessionEnded();
-@@ -77,84 +39,9 @@ public class CastSessionController exten
-         return mNotificationController;
+         super.onSessionEnded();
      }
  
 -    private class CastListener extends Cast.Listener {
@@ -1100,6 +1065,8 @@ date: Thu, 26 Nov 2026
      }
  
      private CafMessageHandler getMessageHandler() {
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastUtils.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastUtils.java
+index 63cd2546c7bdefc48f67288d16887cce5471694f..d5e4e9aa1b554d7ed173e73e5ff15366d8b13efa 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastUtils.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/CastUtils.java
 @@ -4,22 +4,11 @@
@@ -1125,6 +1092,8 @@ date: Thu, 26 Nov 2026
      /**
       * Compares two origins. Empty origin strings correspond to unique origins in
       * url::Origin.
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/FlingingControllerAdapter.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/FlingingControllerAdapter.java
+index 81adc3df031a4ca1d73362806894391a9f5476c9..afc9ae7da9c69fc65b0586281043fd5fe164af75 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/FlingingControllerAdapter.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/FlingingControllerAdapter.java
 @@ -4,19 +4,10 @@
@@ -1147,7 +1116,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.components.media_router.MediaStatusObserver;
  
  /** Adapter class for bridging {@link RemoteMediaClient} and {@link FlingController}. */
-@@ -29,7 +20,6 @@ public class FlingingControllerAdapter i
+@@ -29,7 +20,6 @@ public class FlingingControllerAdapter implements FlingingController, MediaContr
      private String mMediaUrl;
      private @Nullable MediaStatusObserver mMediaStatusObserver;
      private boolean mLoaded;
@@ -1155,7 +1124,7 @@ date: Thu, 26 Nov 2026
  
      FlingingControllerAdapter(RemotingSessionController sessionController, String mediaUrl) {
          mSessionController = sessionController;
-@@ -87,16 +77,6 @@ public class FlingingControllerAdapter i
+@@ -83,16 +73,6 @@ public class FlingingControllerAdapter implements FlingingController, MediaContr
          if (!mSessionController.isConnected()) {
              return;
          }
@@ -1172,7 +1141,7 @@ date: Thu, 26 Nov 2026
      }
  
      ////////////////////////////////////////////
-@@ -106,63 +86,37 @@ public class FlingingControllerAdapter i
+@@ -102,63 +82,37 @@ public class FlingingControllerAdapter implements FlingingController, MediaContr
      @Override
      public void play() {
          if (!mSessionController.isConnected()) return;
@@ -1236,7 +1205,7 @@ date: Thu, 26 Nov 2026
          mStreamPositionExtrapolator.onSeek(position);
      }
  
-@@ -172,48 +126,5 @@ public class FlingingControllerAdapter i
+@@ -168,48 +122,5 @@ public class FlingingControllerAdapter implements FlingingController, MediaContr
  
      public void onStatusUpdated() {
          if (mMediaStatusObserver == null) return;
@@ -1285,6 +1254,8 @@ date: Thu, 26 Nov 2026
 -        }
      }
  }
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingMediaSource.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingMediaSource.java
+index dfef663ea59da61c12e4358443f63f7c3a3bb18a..1da6c22370f7b984bf733a5dd813b7a500d315d1 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingMediaSource.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingMediaSource.java
 @@ -13,8 +13,6 @@ import android.util.Base64;
@@ -1296,7 +1267,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.ContextUtils;
  import org.chromium.base.Log;
  import org.chromium.build.annotations.NullMarked;
-@@ -83,9 +81,7 @@ public class RemotingMediaSource impleme
+@@ -83,9 +81,7 @@ public class RemotingMediaSource implements MediaSource {
       */
      @Override
      public MediaRouteSelector buildRouteSelector() {
@@ -1307,7 +1278,7 @@ date: Thu, 26 Nov 2026
      }
  
      /**
-@@ -115,7 +111,7 @@ public class RemotingMediaSource impleme
+@@ -115,7 +111,7 @@ public class RemotingMediaSource implements MediaSource {
              sApplicationId =
                      (customAppId != null && !customAppId.isEmpty())
                              ? customAppId
@@ -1316,9 +1287,11 @@ date: Thu, 26 Nov 2026
          }
  
          return sApplicationId;
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingSessionController.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingSessionController.java
+index baaae744ae16ba87626fbe4260bf58d0d37ae438..913b2423ec19e7abec341d53af0f94db43dc5811 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingSessionController.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/caf/remoting/RemotingSessionController.java
-@@ -6,12 +6,8 @@ package org.chromium.components.media_ro
+@@ -6,12 +6,8 @@ package org.chromium.components.media_router.caf.remoting;
  
  import static org.chromium.build.NullUtil.assumeNonNull;
  
@@ -1329,12 +1302,13 @@ date: Thu, 26 Nov 2026
  import org.chromium.build.annotations.Nullable;
 -import org.chromium.components.media_router.CastSessionUtil;
  import org.chromium.components.media_router.MediaSource;
- import org.chromium.components.media_router.caf.BaseNotificationController;
  import org.chromium.components.media_router.caf.BaseSessionController;
-@@ -43,23 +39,6 @@ public class RemotingSessionController e
+ import org.chromium.components.media_router.caf.CafBaseMediaRouteProvider;
+@@ -40,23 +36,6 @@ public class RemotingSessionController extends BaseSessionController {
+         getProvider().updateRouteMediaSource(getRouteCreationInfo().routeId, source.getSourceId());
      }
  
-     @Override
+-    @Override
 -    public void attachToCastSession(CastSession session) {
 -        super.attachToCastSession(session);
 -
@@ -1351,40 +1325,33 @@ date: Thu, 26 Nov 2026
 -        }
 -    }
 -
--    @Override
+     @Override
      public void onSessionStarted() {
          super.onSessionStarted();
-         RemotingMediaSource source = (RemotingMediaSource) getSource();
-@@ -71,13 +50,6 @@ public class RemotingSessionController e
+@@ -68,13 +47,6 @@ public class RemotingSessionController extends BaseSessionController {
+         }
      }
  
-     @Override
+-    @Override
 -    protected void onStatusUpdated() {
 -        assumeNonNull(mFlingingControllerAdapter);
 -        mFlingingControllerAdapter.onStatusUpdated();
 -        super.onStatusUpdated();
 -    }
 -
--    @Override
+     @Override
      public @Nullable FlingingControllerAdapter getFlingingController() {
          return mFlingingControllerAdapter;
-     }
---- a/components/media_router/test/android/cast_emulator/BUILD.gn
-+++ b/components/media_router/test/android/cast_emulator/BUILD.gn
-@@ -20,7 +20,6 @@ android_library("cast_emulator_java") {
-     "src/org/chromium/components/media_router/cast_emulator/router/DummyRoutePublisher.java",
-   ]
-   deps = [
--    "$google_play_services_package:google_play_services_cast_java",
-     "//base:base_java",
-     "//third_party/androidx:androidx_mediarouter_mediarouter_java",
-   ]
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 3593244404826c5493839730a1ec6642fb0d4e34..12b1e81cbb3f99fd8235d1994f04c1193c7d1fbc 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -159,51 +159,6 @@ if (!limit_android_deps) {
+@@ -157,51 +157,6 @@ if (!limit_android_deps) {
+     }
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_cast_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_cast/play-services-cast.aar"
 -      info_path = "committed/libs/com_google_android_gms_play_services_cast/com_google_android_gms_play_services_cast.info"
@@ -1428,11 +1395,9 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_fido_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_fido/play-services-fido.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_fido/com_google_android_gms_play_services_fido.info"
 @@ -537,11 +492,6 @@ if (!limit_android_deps) {
            "committed/libs/com_google_mlkit_common/com_google_mlkit_common.info"
        enable_bytecode_checks = false
@@ -1457,10 +1422,12 @@ date: Thu, 26 Nov 2026
          "$google_play_services_package:google_play_services_basement_java",
          "$google_play_services_package:google_play_services_tasks_java",
          "//third_party/android_deps:guava_java",
-@@ -1050,72 +995,6 @@ if (!limit_android_deps) {
+@@ -1049,72 +994,6 @@ if (!limit_android_deps) {
+     testonly = true
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_android_datatransport_transport_api_java") {
 -      aar_path = "cipd/libs/com_google_android_datatransport_transport_api/transport-api.aar"
 -      info_path = "committed/libs/com_google_android_datatransport_transport_api/com_google_android_datatransport_transport_api.info"
@@ -1525,15 +1492,14 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_clearcut_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_clearcut/play-services-clearcut.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_clearcut/com_google_android_gms_play_services_clearcut.info"
 @@ -1296,68 +1175,6 @@ if (!limit_android_deps) {
+     ]
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    java_prebuilt("google_firebase_firebase_encoders_java") {
 -      jar_path = "cipd/libs/com_google_firebase_firebase_encoders/firebase-encoders.jar"
@@ -1595,7 +1561,6 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt(
-         "google_firebase_firebase_installations_interop_java") {

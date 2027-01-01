@@ -7,6 +7,8 @@ Subject: kill Location, fall back to system
  services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderFactory.java | 23 ++++++-----------------
  2 files changed, 6 insertions(+), 18 deletions(-)
 
+diff --git a/services/device/geolocation/BUILD.gn b/services/device/geolocation/BUILD.gn
+index 728b9707f4c7f6295faa156e4e3bc6222f1582f4..38fefe24f704e619d8a573509b6b4d41cad40c21 100644
 --- a/services/device/geolocation/BUILD.gn
 +++ b/services/device/geolocation/BUILD.gn
 @@ -157,7 +157,6 @@ if (is_android) {
@@ -17,6 +19,8 @@ Subject: kill Location, fall back to system
      ]
  
      deps = [
+diff --git a/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderFactory.java b/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderFactory.java
+index 3bd060d50fb78ec7588ec71dbb3b32e7fa33aaf5..ba25925f2d0a374f15bbd3e737408b8ff820bfd0 100644
 --- a/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderFactory.java
 +++ b/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderFactory.java
 @@ -56,28 +56,17 @@ public class LocationProviderFactory {

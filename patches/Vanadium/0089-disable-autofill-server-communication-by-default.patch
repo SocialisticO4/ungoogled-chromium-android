@@ -7,6 +7,8 @@ Subject: [PATCH] disable autofill server communication by default
   components/autofill/core/common/autofill_debug_features.cc | 2 +-
   1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/components/autofill/core/common/autofill_debug_features.cc b/components/autofill/core/common/autofill_debug_features.cc
+index 6acf5c60ef7d49907ab9101689f140c3da9eb8d9..c4da98e086e6d636b422d67085d889ea71d15d08 100644
 --- a/components/autofill/core/common/autofill_debug_features.cc
 +++ b/components/autofill/core/common/autofill_debug_features.cc
 @@ -140,7 +140,7 @@ BASE_FEATURE_PARAM(std::string,

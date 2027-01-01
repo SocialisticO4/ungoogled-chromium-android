@@ -7,9 +7,11 @@ Subject: [PATCH] disable using Play services fonts
  .../chromium/content/browser/font/AndroidFontLookupImpl.java    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/content/public/android/java/src/org/chromium/content/browser/font/AndroidFontLookupImpl.java b/content/public/android/java/src/org/chromium/content/browser/font/AndroidFontLookupImpl.java
+index 685bc9e205548a0ee835a63a297d46336ac7a4b1..332c4d177d767d659781ac7ae7e91fabe3c15520 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/font/AndroidFontLookupImpl.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/font/AndroidFontLookupImpl.java
-@@ -172,7 +172,7 @@ public class AndroidFontLookupImpl imple
+@@ -174,7 +174,7 @@ public class AndroidFontLookupImpl implements AndroidFontLookup {
       * @param fontUniqueName The ICU case folded unique full font name to fetch.
       */
      private @Nullable ReadOnlyFile fetchFontInBackground(String fontUniqueName, Core core) {

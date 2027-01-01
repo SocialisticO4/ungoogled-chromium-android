@@ -7,9 +7,11 @@ Subject: DoH secure mode by default
  chrome/browser/net/default_dns_over_https_config_source.cc                                        |  2 +-
  chrome/browser/net/stub_resolver_config_reader.cc                                                 | 15 ---------------
 
+diff --git a/chrome/browser/net/default_dns_over_https_config_source.cc b/chrome/browser/net/default_dns_over_https_config_source.cc
+index 9be2f1b45ceb28c2e020feaffbef2bf80687d020..e5a2aadcc85f6e4d6e2862eee1007b7e3abcdcce 100644
 --- a/chrome/browser/net/default_dns_over_https_config_source.cc
 +++ b/chrome/browser/net/default_dns_over_https_config_source.cc
-@@ -29,7 +29,7 @@ DefaultDnsOverHttpsConfigSource::Default
+@@ -29,7 +29,7 @@ DefaultDnsOverHttpsConfigSource::DefaultDnsOverHttpsConfigSource(
    if (set_up_pref_defaults) {
      local_state->SetDefaultPrefValue(prefs::kDnsOverHttpsMode,
                                       base::Value(SecureDnsConfig::ModeToString(
@@ -18,9 +20,11 @@ Subject: DoH secure mode by default
    }
  }
  
+diff --git a/chrome/browser/net/stub_resolver_config_reader.cc b/chrome/browser/net/stub_resolver_config_reader.cc
+index 6b059fcccf9cb39bd8815aa49d70a1fbbd32d835..608f44fd7d8bbd7d094cd2c839b45e9bf1e75226 100644
 --- a/chrome/browser/net/stub_resolver_config_reader.cc
 +++ b/chrome/browser/net/stub_resolver_config_reader.cc
-@@ -404,22 +404,7 @@ SecureDnsConfig StubResolverConfigReader
+@@ -404,22 +404,7 @@ SecureDnsConfig StubResolverConfigReader::GetAndUpdateConfiguration(
      check_parental_controls = false;
    }
  
@@ -43,9 +47,11 @@ Subject: DoH secure mode by default
      parental_controls_checked_ = true;
    }
  
+diff --git a/components/policy/android/java/src/org/chromium/components/policy/EnterpriseInfoImpl.java b/components/policy/android/java/src/org/chromium/components/policy/EnterpriseInfoImpl.java
+index ba23c39d7872c9dfb5e6afb3201d9cbc27d45df3..bd29c5d4a5a0ceffffb44fdaad5815b9c910cba4 100644
 --- a/components/policy/android/java/src/org/chromium/components/policy/EnterpriseInfoImpl.java
 +++ b/components/policy/android/java/src/org/chromium/components/policy/EnterpriseInfoImpl.java
-@@ -43,7 +43,7 @@ public class EnterpriseInfoImpl extends
+@@ -43,7 +43,7 @@ public class EnterpriseInfoImpl extends EnterpriseInfo {
      private @MonotonicNonNull OwnedState mOwnedState;
      private final Queue<Callback<@Nullable OwnedState>> mCallbackList;
  

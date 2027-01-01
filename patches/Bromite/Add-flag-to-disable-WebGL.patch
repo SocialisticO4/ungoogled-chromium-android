@@ -7,9 +7,11 @@ Subject: Add flag to disable WebGL
  chrome/browser/flag-metadata.json  | 5 +++++
  chrome/browser/flag_descriptions.h | 4 ++++
 
+diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
+index 89e1b6026b5e0fd4cfdfdca500b5563ce66d9bd3..246bc99efb54af28bf7581327cb3edc84316c0eb 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -5408,6 +5408,9 @@ const FeatureEntry kFeatureEntries[] = {
+@@ -5374,6 +5374,9 @@ const FeatureEntry kFeatureEntries[] = {
  // //tools/flags/generate_unexpire_flags.py.
  #include "build/chromeos_buildflags.h"
  #include "chrome/browser/unexpire_flags_gen.inc"
@@ -19,22 +21,26 @@ Subject: Add flag to disable WebGL
      {switches::kEnableBenchmarking, flag_descriptions::kEnableBenchmarkingName,
       flag_descriptions::kEnableBenchmarkingDescription, kOsAll,
       MULTI_VALUE_TYPE(kEnableBenchmarkingChoices)},
+diff --git a/chrome/browser/flag-metadata.json b/chrome/browser/flag-metadata.json
+index 2081caf86c1ece4b5952d146567bad1fc6b38a3e..6c6a0c8ae9447708151bfeffb143c77a292167bf 100644
 --- a/chrome/browser/flag-metadata.json
 +++ b/chrome/browser/flag-metadata.json
-@@ -3229,6 +3229,10 @@
+@@ -3266,6 +3266,10 @@
+     "owners": [ "dvallet@ch40m1um.qjz9zk", "essential-inputs-team@9oo91e.qjz9zk" ],
      "expiry_milestone": 116
    },
-   {
++  {
 +    "name": "disable-webgl",
 +    "expiry_milestone": -1
 +  },
-+  {
+   {
      "name": "disallow-doc-written-script-loads",
      "owners": [ "//chrome/browser/data_saver/OWNERS" ],
-     // This is a web-developer facing flag and should not be removed.
+diff --git a/chrome/browser/flag_descriptions.h b/chrome/browser/flag_descriptions.h
+index 0ec612dc4a86d1d6c53e6e84714d6ea97b7bfec3..1ef985dc6741102a2dc3b789cc2b6c503951e46d 100644
 --- a/chrome/browser/flag_descriptions.h
 +++ b/chrome/browser/flag_descriptions.h
-@@ -597,6 +597,10 @@ inline constexpr char kDisableAutofillSt
+@@ -618,6 +618,10 @@ inline constexpr char kDisableAutofillStrikeSystemDescription[] =
      "When enabled, the Autofill strike system will not block a feature from "
      "being offered.";
  

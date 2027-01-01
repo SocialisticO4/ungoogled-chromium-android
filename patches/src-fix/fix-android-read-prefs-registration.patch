@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/signin/internal/identity_manager/primary_account_manager.cc b/components/signin/internal/identity_manager/primary_account_manager.cc
+index 91573d1ba0ea61f351ce5f1e1ec0ce9349295e2b..081a95aa377dc6ad59a0ad2825a1f85b958a82e1 100644
 --- a/components/signin/internal/identity_manager/primary_account_manager.cc
 +++ b/components/signin/internal/identity_manager/primary_account_manager.cc
-@@ -222,6 +222,8 @@ PrimaryAccountManager::~PrimaryAccountMa
+@@ -222,6 +222,8 @@ PrimaryAccountManager::~PrimaryAccountManager() = default;
  
  // static
  void PrimaryAccountManager::RegisterProfilePrefs(PrefRegistrySimple* registry) {
@@ -11,9 +13,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  
  // static
+diff --git a/components/signin/public/base/signin_prefs.cc b/components/signin/public/base/signin_prefs.cc
+index e25123da4ed23e0b4ebf73e7fa65c9ff20fe7c76..49de1410120a0568917078c1f2b25b61b4f388fa 100644
 --- a/components/signin/public/base/signin_prefs.cc
 +++ b/components/signin/public/base/signin_prefs.cc
-@@ -31,6 +31,8 @@ void SigninPrefs::RegisterProfilePrefs(P
+@@ -31,6 +31,8 @@ void SigninPrefs::RegisterProfilePrefs(PrefRegistrySimple* registry) {
    SigninPrefsAccessor::RegisterProfilePrefs(registry,
                                              base::PassKey<SigninPrefs>());
    registry->RegisterIntegerPref(kAccountMetricsNextUnassignedId, 0);

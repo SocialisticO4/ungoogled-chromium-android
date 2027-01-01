@@ -22,9 +22,11 @@ date: Thu, 26 Nov 2026
   third_party/android_deps/autorolled/BUILD.gn       |  68 ---------
   13 files changed, 11 insertions(+), 322 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 95d35a6dd88e6bf594832172f85584e7665b4875..ec48122cf575605e0ba27e32787a4888827e29d5 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -323,7 +323,6 @@ if (_is_default_toolchain) {
+@@ -299,7 +299,6 @@ if (_is_default_toolchain) {
        ":xr_java",
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
@@ -32,9 +34,11 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_tasks_java",
        "$google_play_services_package:google_play_services_vision_common_java",
        "$google_play_services_package:google_play_services_vision_java",
+diff --git a/chrome/android/javatests/BUILD.gn b/chrome/android/javatests/BUILD.gn
+index d08fa6d61354ee2ad4cc4e0d1bead7e30751d7d0..e318270f04d97ab8091e929e6ecbe53c389f5e83 100644
 --- a/chrome/android/javatests/BUILD.gn
 +++ b/chrome/android/javatests/BUILD.gn
-@@ -55,7 +55,6 @@ android_library("chrome_test_java_helper
+@@ -55,7 +55,6 @@ android_library("chrome_test_java_helper") {
    public_deps = [
      "$google_play_services_package:google_play_services_base_java",
      "$google_play_services_package:google_play_services_basement_java",
@@ -42,9 +46,11 @@ date: Thu, 26 Nov 2026
      "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
      "//base:base_java_test_support",
+diff --git a/chrome/browser/ui/android/omnibox/BUILD.gn b/chrome/browser/ui/android/omnibox/BUILD.gn
+index f4a19f055a712d222d199f0c0bd3ba8266767ce5..82f828bfd94e1525033af3e957ae7296d05bcc54 100644
 --- a/chrome/browser/ui/android/omnibox/BUILD.gn
 +++ b/chrome/browser/ui/android/omnibox/BUILD.gn
-@@ -233,7 +233,6 @@ android_library("java") {
+@@ -239,7 +239,6 @@ android_library("java") {
  
    deps = [
      ":java_resources",
@@ -52,7 +58,7 @@ date: Thu, 26 Nov 2026
      "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
      "//base:content_uri_utils_java",
-@@ -677,7 +676,6 @@ robolectric_library("junit") {
+@@ -695,7 +694,6 @@ robolectric_library("junit") {
    deps = [
      ":java",
      ":java_resources",
@@ -60,6 +66,8 @@ date: Thu, 26 Nov 2026
      "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
      "//base:base_java_test_support",
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/geo/GeolocationHeader.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/geo/GeolocationHeader.java
+index d3f1b31b4e4db6ef6f6341b83489d0656d7ecc5f..d404af8b9fd7c0d9051ef79235ed9de7b7e556da 100644
 --- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/geo/GeolocationHeader.java
 +++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/geo/GeolocationHeader.java
 @@ -13,13 +13,6 @@ import android.util.Base64;
@@ -76,7 +84,7 @@ date: Thu, 26 Nov 2026
  import org.jni_zero.CalledByNative;
  import org.jni_zero.JniType;
  
-@@ -105,7 +98,6 @@ public class GeolocationHeader {
+@@ -110,7 +103,6 @@ public class GeolocationHeader {
  
      @VisibleForTesting static final float COARSE_LOCATION_ACCURACY_THRESHOLD_METERS = 2000f;
  
@@ -84,7 +92,7 @@ date: Thu, 26 Nov 2026
      private static boolean sGeolocationPrimed;
      private static boolean sCurrentLocationRequested;
  
-@@ -156,39 +148,7 @@ public class GeolocationHeader {
+@@ -161,39 +153,7 @@ public class GeolocationHeader {
       * granularity matching the app's permission level.
       */
      private static boolean startListeningForLocationUpdates(boolean requestCoarseLocation) {
@@ -125,7 +133,7 @@ date: Thu, 26 Nov 2026
          return sCurrentLocationRequested;
      }
  
-@@ -199,17 +159,9 @@ public class GeolocationHeader {
+@@ -204,17 +164,9 @@ public class GeolocationHeader {
              return;
          }
          if (!sCurrentLocationRequested) return;
@@ -143,9 +151,11 @@ date: Thu, 26 Nov 2026
      private static @HeaderState int geoHeaderStateForDse(
              Profile profile, TemplateUrlService templateService) {
          return geoHeaderStateForUrl(
+diff --git a/components/gcm_driver/instance_id/android/BUILD.gn b/components/gcm_driver/instance_id/android/BUILD.gn
+index 5477aa60fed770365e307cbb12dfa162b09c8247..baf0660350bc28e3a9f6f3a7b49efaf42c3b703c 100644
 --- a/components/gcm_driver/instance_id/android/BUILD.gn
 +++ b/components/gcm_driver/instance_id/android/BUILD.gn
-@@ -16,7 +16,6 @@ generate_jni("test_support_jni_headers")
+@@ -16,7 +16,6 @@ generate_jni("test_support_jni_headers") {
  
  android_library("instance_id_driver_java") {
    deps = [
@@ -153,7 +163,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//components/gcm_driver/android:gcm_driver_java",
-@@ -38,7 +37,6 @@ android_library("instance_id_driver_java
+@@ -38,7 +37,6 @@ android_library("instance_id_driver_java") {
  android_library("instance_id_driver_test_support_java") {
    deps = [
      ":instance_id_driver_java",
@@ -161,6 +171,8 @@ date: Thu, 26 Nov 2026
      "//third_party/jni_zero:jni_zero_java",
    ]
  
+diff --git a/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDWithSubtype.java b/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDWithSubtype.java
+index ccbe7bb9eeea05535b6456822528e857078bbfab..f54fda5d2df0804ebfa8abdfd3e2954008e89adb 100644
 --- a/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDWithSubtype.java
 +++ b/components/gcm_driver/instance_id/android/java/src/org/chromium/components/gcm_driver/instance_id/InstanceIDWithSubtype.java
 @@ -4,15 +4,10 @@
@@ -249,6 +261,8 @@ date: Thu, 26 Nov 2026
      }
  
      /** Fake subclasses can set {@link #sFakeFactoryForTesting} to an implementation of this. */
+diff --git a/device/BUILD.gn b/device/BUILD.gn
+index 741410776eb26868aef2b05d9a3aa042c02b5b0f..98faed397430256672889fc3e798779b5a9e3b9a 100644
 --- a/device/BUILD.gn
 +++ b/device/BUILD.gn
 @@ -526,7 +526,6 @@ if (is_android) {
@@ -259,9 +273,11 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_junit_test_support",
+diff --git a/services/BUILD.gn b/services/BUILD.gn
+index ac70d9411a17ef084c5018abf51f2d84d5e8377b..8aa63f6dce94a5a3db6e5a6bfc4374d03c8e13e8 100644
 --- a/services/BUILD.gn
 +++ b/services/BUILD.gn
-@@ -203,7 +203,6 @@ if (is_android) {
+@@ -205,7 +205,6 @@ if (is_android) {
      deps = [
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
@@ -269,6 +285,8 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_tasks_java",
        "$google_play_services_package:google_play_services_vision_common_java",
        "$google_play_services_package:google_play_services_vision_java",
+diff --git a/services/device/geolocation/BUILD.gn b/services/device/geolocation/BUILD.gn
+index 38fefe24f704e619d8a573509b6b4d41cad40c21..e46a5286d099634ee22a223cec873d36a8ec5787 100644
 --- a/services/device/geolocation/BUILD.gn
 +++ b/services/device/geolocation/BUILD.gn
 @@ -163,7 +163,6 @@ if (is_android) {
@@ -279,6 +297,8 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_tasks_java",
        "//base:base_java",
        "//build/android:build_java",
+diff --git a/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderGmsCore.java b/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderGmsCore.java
+index d93babec9dd0b33a9ffbc1a68ba25624d7738969..660bb8d961cbd8c69a3a6dea150711532cf10434 100644
 --- a/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderGmsCore.java
 +++ b/services/device/geolocation/android/java/src/org/chromium/device/geolocation/LocationProviderGmsCore.java
 @@ -4,35 +4,13 @@
@@ -317,7 +337,7 @@ date: Thu, 26 Nov 2026
  
  /**
   * This is a LocationProvider using Google Play Services.
-@@ -43,231 +21,28 @@ import java.lang.annotation.RetentionPol
+@@ -43,231 +21,28 @@ import java.lang.annotation.RetentionPolicy;
  public class LocationProviderGmsCore implements LocationProvider {
      private static final String TAG = "LocationProvider";
  
@@ -550,12 +570,16 @@ date: Thu, 26 Nov 2026
 +        return false;
      }
  }
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 12b1e81cbb3f99fd8235d1994f04c1193c7d1fbc..44da8d9f8495bf4ac619c26639a386902c2eddaf 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -159,22 +159,6 @@ if (!limit_android_deps) {
+@@ -157,22 +157,6 @@ if (!limit_android_deps) {
+     }
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_fido_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_fido/play-services-fido.aar"
 -      info_path = "committed/libs/com_google_android_gms_play_services_fido/com_google_android_gms_play_services_fido.info"
@@ -570,20 +594,13 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_identity_credentials_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_identity_credentials/play-services-identity-credentials.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_identity_credentials/com_google_android_gms_play_services_identity_credentials.info"
-@@ -183,53 +167,6 @@ if (!limit_android_deps) {
-         "$google_play_services_package:google_play_services_base_java",
-         "$google_play_services_package:google_play_services_basement_java",
-         "$google_play_services_package:google_play_services_tasks_java",
--        "//third_party/android_deps:kotlin_stdlib_java",
--      ]
--    }
--  }
--
+@@ -188,53 +172,6 @@ if (!limit_android_deps) {
+     }
+   }
+ 
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_iid_java") {
@@ -626,6 +643,11 @@ date: Thu, 26 Nov 2026
 -        "$google_play_services_package:google_play_services_base_java",
 -        "$google_play_services_package:google_play_services_basement_java",
 -        "$google_play_services_package:google_play_services_tasks_java",
-         "//third_party/android_deps:kotlin_stdlib_java",
-       ]
-     }
+-        "//third_party/android_deps:kotlin_stdlib_java",
+-      ]
+-    }
+-  }
+-
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
+     android_aar_prebuilt("google_play_services_tasks_java") {

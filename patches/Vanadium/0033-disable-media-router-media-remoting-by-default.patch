@@ -4,9 +4,11 @@ Date: Thu, 4 Jul 2019 18:11:27 -0400
 Subject: [PATCH 33/78] disable media router media remoting by default
 
 ---
+diff --git a/chrome/browser/media/router/media_router_feature.cc b/chrome/browser/media/router/media_router_feature.cc
+index e5010010400bfbf09eca2dd66e3152dafdddaffe..88e322ff74812391222f1b69f9af2c93305c2bb0 100644
 --- a/chrome/browser/media/router/media_router_feature.cc
 +++ b/chrome/browser/media/router/media_router_feature.cc
-@@ -152,7 +152,7 @@ void RegisterProfilePrefs(PrefRegistrySi
+@@ -145,7 +145,7 @@ void RegisterProfilePrefs(PrefRegistrySimple* registry) {
    registry->RegisterStringPref(prefs::kMediaRouterReceiverIdHashToken, "",
                                 PrefRegistry::PUBLIC);
    registry->RegisterBooleanPref(

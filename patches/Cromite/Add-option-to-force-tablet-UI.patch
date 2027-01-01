@@ -6,9 +6,11 @@ date: Tue, 22 Jul 2026
 
 License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
 ---
+diff --git a/chrome/android/java/res/values-sw600dp/dimens.xml b/chrome/android/java/res/values-sw600dp/dimens.xml
+index ff1792d4f129fe253b0c1400d1962b37d906b0bf..04e74a1480ef23c4ceb0e7c4d1e84c6c8fe076d3 100644
 --- a/chrome/android/java/res/values-sw600dp/dimens.xml
 +++ b/chrome/android/java/res/values-sw600dp/dimens.xml
-@@ -15,6 +15,7 @@ found in the LICENSE file.
+@@ -12,6 +12,7 @@ found in the LICENSE file.
  
      <!-- Full Screen Dimensions -->
      <dimen name="control_container_height">96dp</dimen>
@@ -16,9 +18,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
      <!-- NTP dimensions -->
      <dimen name="ntp_search_box_transition_start_offset">60dp</dimen>
+diff --git a/chrome/android/java/res/values/dimens.xml b/chrome/android/java/res/values/dimens.xml
+index fa582468fbe1a3fc31a31d4c56f3a51073d5795d..bd500e4d76fcccebb24f921286eb4b8bd14c2cd0 100644
 --- a/chrome/android/java/res/values/dimens.xml
 +++ b/chrome/android/java/res/values/dimens.xml
-@@ -152,6 +152,7 @@ found in the LICENSE file.
+@@ -149,6 +149,7 @@ found in the LICENSE file.
  
      <!-- Should match toolbar_height_no_shadow -->
      <dimen name="control_container_height">@dimen/default_action_bar_height</dimen>
@@ -26,9 +30,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      <dimen name="custom_tabs_control_container_height">@dimen/default_action_bar_height</dimen>
  
      <!-- Find in Page dimensions -->
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
+index 1cc6c425d095916c6ae765f03be38baa175d643f..ad0a787b51cf0923d5949c52a86755c8f05dad27 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
-@@ -64,6 +64,7 @@ import org.chromium.chrome.browser.ui.ed
+@@ -64,6 +64,7 @@ import org.chromium.chrome.browser.ui.edge_to_edge.EdgeToEdgeController;
  import org.chromium.chrome.browser.ui.edge_to_edge.EdgeToEdgeControllerCreator;
  import org.chromium.chrome.browser.ui.edge_to_edge.EdgeToEdgeFieldTrialImpl;
  import org.chromium.chrome.browser.ui.edge_to_edge.EdgeToEdgeUtils;
@@ -36,7 +42,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.chrome.browser.ui.edge_to_edge.SimpleEdgeToEdgeController;
  import org.chromium.components.browser_ui.styles.SemanticColorUtils;
  import org.chromium.components.browser_ui.util.AutomotiveUtils;
-@@ -154,6 +155,8 @@ public class ChromeBaseAppCompatActivity
+@@ -154,6 +155,8 @@ public class ChromeBaseAppCompatActivity extends AppCompatActivity
      protected void attachBaseContext(Context newBase) {
          super.attachBaseContext(newBase);
  
@@ -45,6 +51,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          // Make sure the "chrome" split is loaded before checking if ClassLoaders are equal.
          SplitChromeApplication.finishPreload(CHROME_SPLIT_NAME);
          ClassLoader chromeModuleClassLoader = ChromeBaseAppCompatActivity.class.getClassLoader();
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/WarmupManager.java b/chrome/android/java/src/org/chromium/chrome/browser/WarmupManager.java
+index 54d3dce3434e089801fe523477dbf90d9ece57f1..cecbd0d99ad3943093b04d9374ab9266c6f9bf68 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/WarmupManager.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/WarmupManager.java
 @@ -66,6 +66,7 @@ import org.chromium.url.GURL;
@@ -68,18 +76,20 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
              }
              return mainView;
          } catch (InflateException e) {
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/accessibility/settings/ChromeAccessibilitySettingsDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/accessibility/settings/ChromeAccessibilitySettingsDelegate.java
+index 8dbd2eb021adb54b611bd0efd67621c6fc3dfa39..19e375a4a0e9337d5eee00e566542b4a48fa3c89 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/accessibility/settings/ChromeAccessibilitySettingsDelegate.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/accessibility/settings/ChromeAccessibilitySettingsDelegate.java
-@@ -9,6 +9,8 @@ import android.content.Context;
+@@ -8,6 +8,8 @@ import android.content.Context;
+ 
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
- import org.chromium.chrome.browser.dom_distiller.DomDistillerServiceFactory;
 +import org.chromium.chrome.browser.preferences.ChromePreferenceKeys;
 +import org.chromium.chrome.browser.preferences.ChromeSharedPreferences;
  import org.chromium.chrome.browser.image_descriptions.ImageDescriptionsController;
  import org.chromium.chrome.browser.preferences.Pref;
  import org.chromium.chrome.browser.profiles.Profile;
-@@ -64,6 +66,25 @@ public class ChromeAccessibilitySettings
+@@ -64,6 +66,25 @@ public class ChromeAccessibilitySettingsDelegate implements AccessibilitySetting
          }
      }
  
@@ -105,9 +115,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      private final @Nullable Context mContext;
      private final Profile mProfile;
  
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
+index 9ff37ae370efb2f81abc4bb90f794564d9d291d2..d065a6bccc415fb66f949d07a61b287311e79992 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java
-@@ -940,7 +940,10 @@ public abstract class ChromeActivity ext
+@@ -936,7 +936,10 @@ public abstract class ChromeActivity extends AsyncInitializationActivity
              // Inflate the correct toolbar layout for the device.
              int toolbarLayoutId = getToolbarLayoutId();
              if (toolbarLayoutId != ActivityUtils.NO_RESOURCE_ID && controlContainer != null) {
@@ -119,9 +131,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
              }
              onInitialLayoutInflationComplete();
          }
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper.java b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper.java
+index 80f010a0093655f1b07a188cbd9e4f6d32fdbc19..33c93ca87b68b33a3aad01952e84854dda482ced 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelper.java
-@@ -148,6 +148,7 @@ import org.chromium.components.tabs.TabA
+@@ -148,6 +148,7 @@ import org.chromium.components.tabs.TabAlert;
  import org.chromium.content_public.browser.LoadUrlParams;
  import org.chromium.ui.accessibility.AccessibilityState;
  import org.chromium.ui.base.ActivityResultTracker;
@@ -129,9 +143,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.ui.base.LocalizationUtils;
  import org.chromium.ui.base.PageTransition;
  import org.chromium.ui.base.WindowAndroid;
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
+index 1c9fd6f9fb83bc7008241c7377ada22d6d6fc3bd..14b4030232e696832b9b23e9945adacd1f9932b7 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/compositor/overlays/strip/StripLayoutHelperManager.java
-@@ -123,6 +123,7 @@ import org.chromium.components.tabs.TabA
+@@ -126,6 +126,7 @@ import org.chromium.components.tabs.TabAlert;
  import org.chromium.content_public.browser.LoadUrlParams;
  import org.chromium.ui.base.ActivityResultTracker;
  import org.chromium.ui.base.ActivityWindowAndroid;
@@ -139,7 +155,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.ui.base.PageTransition;
  import org.chromium.ui.base.UiAndroidFeatureList;
  import org.chromium.ui.display.DisplayUtil;
-@@ -590,7 +591,10 @@ public class StripLayoutHelperManager
+@@ -594,7 +595,10 @@ public class StripLayoutHelperManager
          mIsHeaderCustomizationSupported =
                  ToolbarFeatures.isAppHeaderCustomizationSupported(
                          /* isTablet= */ true, DisplayUtil.isContextInDefaultDisplay(mContext));
@@ -151,10 +167,12 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          mHeight =
                  mIsHeaderCustomizationSupported
                          ? toolbarManager.getTabStripHeightSupplier().get() / mDensity
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/TabStripSceneLayer.java b/chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/TabStripSceneLayer.java
+index b0544c78f17b97701a59124e6801de68265ab28f..ff3f717d2542a486e7ed4dbe3e79592590a7f320 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/TabStripSceneLayer.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/compositor/scene_layer/TabStripSceneLayer.java
-@@ -15,7 +15,9 @@ import androidx.annotation.VisibleForTes
- import org.jni_zero.JNINamespace;
+@@ -20,7 +20,9 @@ import org.jni_zero.JniType;
+ import org.jni_zero.JniTypeToken;
  import org.jni_zero.NativeMethods;
  
 +import org.chromium.base.ContextUtils;
@@ -163,8 +181,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.cc.input.OffsetTag;
-@@ -133,6 +135,14 @@ public class TabStripSceneLayer extends
-         if (mNativePtr == 0) return;
+@@ -148,6 +150,14 @@ public class TabStripSceneLayer extends SceneOverlayLayer {
+         if (mNativePtr == null) return;
          final boolean visible = yOffset > -layoutHelper.getHeight();
  
 +        if (DeviceFormFactor.isNonMultiDisplayContextOnTablet(ContextUtils.getApplicationContext())) {
@@ -178,9 +196,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          // This will hide the tab strips if necessary.
          TabStripSceneLayerJni.get()
                  .beginBuildingFrame(mNativePtr, visible, resourceManager, layerTitleCache);
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/init/ChromeBrowserInitializer.java b/chrome/android/java/src/org/chromium/chrome/browser/init/ChromeBrowserInitializer.java
+index b772e336566191e805686bac80081a4fb5ea45bb..fb8df3b512cbb714a376d1625ab084125d17cd4e 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/init/ChromeBrowserInitializer.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/init/ChromeBrowserInitializer.java
-@@ -18,6 +18,7 @@ import org.chromium.base.task.TaskTraits
+@@ -18,6 +18,7 @@ import org.chromium.base.task.TaskTraits;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.chrome.browser.flags.ChromeSwitches;
@@ -196,9 +216,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          ProcessInitializationHandler.getInstance().initializePreNative();
          ProcessInitializationHandler.getInstance().initializePreNativeLibraryLoad();
          try (TraceEvent _ = TraceEvent.scoped("ChromeBrowserInitializer.preInflationStartup")) {
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
+index e18d1582c5513ea27193bfd491cab1d43256c55b..6d46989363385228fc1f46008d043466216d6a86 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
-@@ -1188,6 +1188,8 @@ public class TabbedRootUiCoordinator ext
+@@ -1206,6 +1206,8 @@ public class TabbedRootUiCoordinator extends RootUiCoordinator {
  
      @Override
      public int getControlContainerHeightResource() {
@@ -207,9 +229,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          return R.dimen.control_container_height;
      }
  
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ui/RootUiCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/ui/RootUiCoordinator.java
+index 9d4918a9b467134be8afc622858871c0821d0a21..65f788e1efe8461753dce958f4baca82a98520ad 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ui/RootUiCoordinator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ui/RootUiCoordinator.java
-@@ -145,6 +145,8 @@ import org.chromium.chrome.browser.paint
+@@ -144,6 +144,8 @@ import org.chromium.chrome.browser.paint_preview.DemoPaintPreview;
  import org.chromium.chrome.browser.password_manager.ManagePasswordsReferrer;
  import org.chromium.chrome.browser.password_manager.PasswordManagerLauncher;
  import org.chromium.chrome.browser.pdf.PdfPage;
@@ -218,7 +242,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.chrome.browser.profiles.Profile;
  import org.chromium.chrome.browser.quick_delete.QuickDeleteController;
  import org.chromium.chrome.browser.quick_delete.QuickDeleteDelegateImpl;
-@@ -2480,7 +2482,9 @@ public class RootUiCoordinator
+@@ -2496,7 +2498,9 @@ public class RootUiCoordinator
  
      protected int getFindToolbarStub() {
          int stubId = R.id.find_toolbar_stub;
@@ -229,6 +253,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
              stubId = R.id.find_toolbar_tablet_stub;
          }
          return stubId;
+diff --git a/chrome/browser/preferences/BUILD.gn b/chrome/browser/preferences/BUILD.gn
+index 491805f4863a505dc55a974d49ce442d51c15819..d62a6b8503d1fbda366014b96c212e92977eaa80 100644
 --- a/chrome/browser/preferences/BUILD.gn
 +++ b/chrome/browser/preferences/BUILD.gn
 @@ -25,6 +25,7 @@ android_library("java") {
@@ -239,9 +265,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
    ]
  
    srcjar_deps = [
+diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
+index 1864dddef32afd117d2cfa6547403ac09d4e8903..06f7fc6454290f6994966e3755bb787fde3c9ce1 100644
 --- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
 +++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
-@@ -450,6 +450,7 @@ public final class ChromePreferenceKeys
+@@ -458,6 +458,7 @@ public final class ChromePreferenceKeys {
      /** Whether the app-specific history info text was already seen by users. */
      public static final String HISTORY_APP_SPECIFIC_INFO_SEEN =
              "Chrome.History.AppSpecificInfoSeen";
@@ -249,9 +277,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
      /** Keys used to save settings related to homepage. */
      public static final String DEPRECATED_HOMEPAGE_CUSTOM_URI = "homepage_custom_uri";
+diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromeSharedPreferences.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromeSharedPreferences.java
+index 5649b33bc4c5df3d51d78d697f3372445cfbad19..045ee4fcd64e0819be9a8899b5471ae9d336e417 100644
 --- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromeSharedPreferences.java
 +++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromeSharedPreferences.java
-@@ -14,6 +14,8 @@ import org.chromium.build.annotations.Nu
+@@ -14,6 +14,8 @@ import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.build.annotations.OptimizeAsNonNull;
  
@@ -277,9 +307,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      /**
       * @return The //base SharedPreferencesManager singleton.
       */
+diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/LegacyChromePreferenceKeys.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/LegacyChromePreferenceKeys.java
+index b3e262feacf8b5222bb1e09876871ebc7355910f..524feec9400afa1198bcd0c2f08b060169c2d826 100644
 --- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/LegacyChromePreferenceKeys.java
 +++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/LegacyChromePreferenceKeys.java
-@@ -56,6 +56,7 @@ public class LegacyChromePreferenceKeys
+@@ -56,6 +56,7 @@ public class LegacyChromePreferenceKeys {
                  ChromePreferenceKeys.FIRST_RUN_FLOW_COMPLETE,
                  ChromePreferenceKeys.FIRST_RUN_FLOW_SIGNIN_SETUP,
                  ChromePreferenceKeys.FIRST_RUN_LIGHTWEIGHT_FLOW_COMPLETE,
@@ -287,9 +319,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
                  ChromePreferenceKeys.FIRST_RUN_SKIP_WELCOME_PAGE,
                  ChromePreferenceKeys.HISTORY_SHOW_HISTORY_INFO,
                  ChromePreferenceKeys.HOMEPAGE_ENABLED,
+diff --git a/chrome/browser/ui/android/desktop_windowing/java/src/org/chromium/chrome/browser/ui/desktop_windowing/AppHeaderUtils.java b/chrome/browser/ui/android/desktop_windowing/java/src/org/chromium/chrome/browser/ui/desktop_windowing/AppHeaderUtils.java
+index ee37d667d64103de47385c66d06f0936fa01d656..3efb4239e4fbe1c2ab300731ae3416e4dceedfc7 100644
 --- a/chrome/browser/ui/android/desktop_windowing/java/src/org/chromium/chrome/browser/ui/desktop_windowing/AppHeaderUtils.java
 +++ b/chrome/browser/ui/android/desktop_windowing/java/src/org/chromium/chrome/browser/ui/desktop_windowing/AppHeaderUtils.java
-@@ -20,6 +20,7 @@ import org.chromium.build.annotations.Nu
+@@ -20,6 +20,7 @@ import org.chromium.build.annotations.Nullable;
  import org.chromium.chrome.browser.lifecycle.ActivityLifecycleDispatcher;
  import org.chromium.chrome.browser.lifecycle.ActivityLifecycleDispatcher.ActivityState;
  import org.chromium.components.browser_ui.desktop_windowing.DesktopWindowStateManager;
@@ -305,9 +339,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          @DesktopWindowHeuristicResult int newResult;
  
          boolean isOnExternalDisplay = !DisplayUtil.isContextInDefaultDisplay(context);
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarCoordinator.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarCoordinator.java
+index 1d32857090c71915de514515cdf8ae11bfe433cf..71ad63b999cac60901b7990a696fd07947b1db91 100644
 --- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarCoordinator.java
 +++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarCoordinator.java
-@@ -1231,7 +1231,7 @@ public class LocationBarCoordinator
+@@ -1229,7 +1229,7 @@ public class LocationBarCoordinator
      }
  
      private boolean isTabletWindow() {
@@ -316,9 +352,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      }
  
      /**
+diff --git a/chrome/browser/ui/android/strings/android_chrome_strings.grd b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+index 40d007983e15d82c045d86330842caed61aef381..e710150917e1de15155186d4475fbc39b22d4d21 100644
 --- a/chrome/browser/ui/android/strings/android_chrome_strings.grd
 +++ b/chrome/browser/ui/android/strings/android_chrome_strings.grd
-@@ -608,6 +608,12 @@ For more settings that use data to impro
+@@ -608,6 +608,12 @@ For more settings that use data to improve your Chrome experience, go to <ph nam
        </message>
  
  
@@ -331,6 +369,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
        <!-- Add Message -->
  
+diff --git a/chrome/browser/ui/android/toolbar/java/res/layout/control_container.xml b/chrome/browser/ui/android/toolbar/java/res/layout/control_container.xml
+index 2dd990bc9473cf80d9937fb98c6e4d471c69b7e0..58a1f6df56512ac61c8df85137fe4853f81ac03e 100644
 --- a/chrome/browser/ui/android/toolbar/java/res/layout/control_container.xml
 +++ b/chrome/browser/ui/android/toolbar/java/res/layout/control_container.xml
 @@ -30,7 +30,7 @@ found in the LICENSE file.
@@ -342,6 +382,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
          <ViewStub
              android:id="@+id/find_toolbar_stub"
+diff --git a/chrome/browser/ui/android/toolbar/java/res/layout/toolbar_tablet.xml b/chrome/browser/ui/android/toolbar/java/res/layout/toolbar_tablet.xml
+index 48d5fca22fdf099d263f5d70c982a6dd7a93c442..410abb56928cebf76201f4be639cad7945b2e9d1 100644
 --- a/chrome/browser/ui/android/toolbar/java/res/layout/toolbar_tablet.xml
 +++ b/chrome/browser/ui/android/toolbar/java/res/layout/toolbar_tablet.xml
 @@ -14,7 +14,7 @@ found in the LICENSE file.
@@ -353,6 +395,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      android:background="@macro/default_bg_color"
      >
  
+diff --git a/chrome/browser/ui/android/toolbar/java/res/values-sw600dp/dimens.xml b/chrome/browser/ui/android/toolbar/java/res/values-sw600dp/dimens.xml
+index aef4cb870fc9fb1836e0859dd55fb6e5e6f389b0..6b3d46bb8a004f6f450183134cdf5e1dc1f106b8 100644
 --- a/chrome/browser/ui/android/toolbar/java/res/values-sw600dp/dimens.xml
 +++ b/chrome/browser/ui/android/toolbar/java/res/values-sw600dp/dimens.xml
 @@ -8,6 +8,7 @@ found in the LICENSE file.
@@ -363,6 +407,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      <dimen name="tab_strip_reserved_top_padding">2dp</dimen>
  
      <!-- Matches the other toolbar buttons. See crbug.com/543773382. -->
+diff --git a/chrome/browser/ui/android/toolbar/java/res/values/dimens.xml b/chrome/browser/ui/android/toolbar/java/res/values/dimens.xml
+index 25f986282e880bb3591fe5264dcaa6139ac8c210..f6627a798d84e4989f70eb781338e6ea297fb9e2 100644
 --- a/chrome/browser/ui/android/toolbar/java/res/values/dimens.xml
 +++ b/chrome/browser/ui/android/toolbar/java/res/values/dimens.xml
 @@ -9,7 +9,9 @@ found in the LICENSE file.
@@ -375,9 +421,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
      <dimen name="ntp_search_box_height">64dp</dimen>
      <dimen name="ntp_search_box_height_tall">72dp</dimen>
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
+index 930a043232053b81e7034990671ee8c887b498a6..75f4b4f6cf1bf5375a11c426a55222158dd65eab 100644
 --- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
 +++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarControlContainer.java
-@@ -259,6 +259,11 @@ public class ToolbarControlContainer ext
+@@ -260,6 +260,11 @@ public class ToolbarControlContainer extends OptimizedFrameLayout
      @Initializer
      public void initWithToolbar(int toolbarLayoutId, int toolbarLayoutHeightResId) {
          try (TraceEvent te = TraceEvent.scoped("ToolbarControlContainer.initWithToolbar")) {
@@ -389,9 +437,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
              mToolbarContainer = findViewById(R.id.toolbar_container);
              mToolbarLayoutHeight = getResources().getDimensionPixelSize(toolbarLayoutHeightResId);
              ViewStub toolbarStub = findViewById(R.id.toolbar_stub);
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarLayout.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarLayout.java
+index f678b20e5abc56440a6de5703fa4911a9c8869a6..f3ec864baefe4e07d30198ab41df282cc982cfd7 100644
 --- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarLayout.java
 +++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarLayout.java
-@@ -72,6 +72,7 @@ import org.chromium.ui.AsyncViewStub;
+@@ -77,6 +77,7 @@ import org.chromium.ui.AsyncViewStub;
  import org.chromium.ui.base.ViewUtils;
  import org.chromium.ui.base.WindowAndroid;
  import org.chromium.ui.util.MotionEventUtils;
@@ -399,7 +449,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  import org.chromium.ui.util.TokenHolder;
  import org.chromium.url.GURL;
  
-@@ -651,6 +652,8 @@ public abstract class ToolbarLayout exte
+@@ -664,6 +665,8 @@ public abstract class ToolbarLayout extends FrameLayout
       * @see Toolbar#getTabStripHeight()
       */
      public int getTabStripHeightFromResource() {
@@ -408,9 +458,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          return getResources().getDimensionPixelSize(R.dimen.tab_strip_height);
      }
  
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/HeightTransitionHandler.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/HeightTransitionHandler.java
+index c2805a828a9b86ea9c7fb2e7a543770fec6ce870..61b7fc14489465b34ee77e611ee8c4f586678a98 100644
 --- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/HeightTransitionHandler.java
 +++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/HeightTransitionHandler.java
-@@ -20,6 +20,7 @@ import org.chromium.chrome.browser.toolb
+@@ -20,6 +20,7 @@ import org.chromium.chrome.browser.toolbar.ControlContainer;
  import org.chromium.chrome.browser.toolbar.top.tab_strip.TabStripTransitionCoordinator.TabStripTransitionDelegate;
  import org.chromium.chrome.browser.toolbar.top.tab_strip.TabStripTransitionCoordinator.TabStripTransitionHandler;
  import org.chromium.ui.base.ViewUtils;
@@ -426,9 +478,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          if (TabStripTransitionCoordinator.sHeightTransitionThresholdForTesting != null) {
              return TabStripTransitionCoordinator.sHeightTransitionThresholdForTesting;
          }
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/TabStripTransitionCoordinator.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/TabStripTransitionCoordinator.java
+index 26cf5333ea1fffee7a9584817e2e64f99dfc3166..621b2ed2cfcc39aac80b975d7072e159dd15063f 100644
 --- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/TabStripTransitionCoordinator.java
 +++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/tab_strip/TabStripTransitionCoordinator.java
-@@ -30,6 +30,7 @@ import org.chromium.chrome.browser.ui.de
+@@ -30,6 +30,7 @@ import org.chromium.chrome.browser.ui.desktop_windowing.AppHeaderUtils;
  import org.chromium.components.browser_ui.desktop_windowing.AppHeaderState;
  import org.chromium.components.browser_ui.desktop_windowing.DesktopWindowStateManager;
  import org.chromium.components.browser_ui.desktop_windowing.DesktopWindowStateManager.AppHeaderObserver;
@@ -436,7 +490,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
  import java.lang.annotation.Retention;
  import java.lang.annotation.RetentionPolicy;
-@@ -233,7 +234,10 @@ public class TabStripTransitionCoordinat
+@@ -233,7 +234,10 @@ public class TabStripTransitionCoordinator implements ComponentCallbacks, AppHea
          mTabStripReservedTopPadding =
                  controlContainerView()
                          .getResources()
@@ -448,6 +502,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
  
          mOnLayoutChangedListener =
                  (view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+diff --git a/components/browser_ui/accessibility/android/java/res/xml/accessibility_preferences.xml b/components/browser_ui/accessibility/android/java/res/xml/accessibility_preferences.xml
+index 5fe5ade0f89cebb4c3015dc8ee04a28f657c7bf1..abc019c94a696f7ce5459a0a02618e73cbf61d99 100644
 --- a/components/browser_ui/accessibility/android/java/res/xml/accessibility_preferences.xml
 +++ b/components/browser_ui/accessibility/android/java/res/xml/accessibility_preferences.xml
 @@ -43,6 +43,11 @@ found in the LICENSE file.
@@ -462,17 +518,19 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      <org.chromium.components.browser_ui.settings.ChromeBasePreference
          android:key="captions"
          android:title="@string/accessibility_captions_title"/>
+diff --git a/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettings.java b/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettings.java
+index 66693df5bf19f9aa3bd55223fad3eb7e28e7dde6..dfa1ef06dfc631de1de823af5e25dbad982fdbba 100644
 --- a/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettings.java
 +++ b/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettings.java
-@@ -41,6 +41,7 @@ import org.chromium.components.prefs.Pre
- import org.chromium.components.prefs.PrefChangeRegistrar.PrefObserver;
- import org.chromium.components.user_prefs.UserPrefs;
+@@ -41,6 +41,7 @@ import org.chromium.components.user_prefs.UserPrefs;
+ import org.chromium.components.web_distiller.core.DistilledPagePrefs;
+ import org.chromium.components.web_distiller.core.WebDistillerFeatures;
  import org.chromium.content_public.browser.ContentFeatureList;
 +import org.chromium.components.browser_ui.accessibility.AccessibilitySettingsDelegate.BooleanPreferenceDelegate;
  import org.chromium.content_public.browser.ContentFeatureMap;
  import org.chromium.ui.base.UiAndroidFeatureList;
  
-@@ -84,6 +85,9 @@ public class AccessibilitySettings exten
+@@ -84,6 +85,9 @@ public class AccessibilitySettings extends PreferenceFragmentCompat
                  }
              };
  
@@ -482,7 +540,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      private PageZoomPreference mPageZoomDefaultZoomPref;
      private ChromeSwitchPreference mPageZoomIncludeOSAdjustment;
      private ChromeSwitchPreference mPageZoomAlwaysShowPref;
-@@ -153,6 +157,12 @@ public class AccessibilitySettings exten
+@@ -153,6 +157,12 @@ public class AccessibilitySettings extends PreferenceFragmentCompat
              readerEnableLinks.setOnPreferenceChangeListener(this);
          }
  
@@ -495,7 +553,7 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          Preference captions = findPreference(PREF_CAPTIONS);
          captions.setOnPreferenceClickListener(
                  preference -> {
-@@ -268,6 +278,8 @@ public class AccessibilitySettings exten
+@@ -268,6 +278,8 @@ public class AccessibilitySettings extends PreferenceFragmentCompat
          assertNonNull(mDelegate);
          if (PREF_FORCE_ENABLE_ZOOM.equals(preference.getKey())) {
              mDelegate.getForceEnableZoomAccessibilityDelegate().setValue((Boolean) newValue);
@@ -504,9 +562,11 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
          } else if (PREF_READER_FOR_ACCESSIBILITY.equals(preference.getKey())) {
              boolean readerModeEnabled = (Boolean) newValue;
              mDelegate.getReaderAccessibilityDelegate().setValue(readerModeEnabled);
+diff --git a/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettingsDelegate.java b/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettingsDelegate.java
+index 77edae9c42177c10740e7fb5ab437335d4fb6b88..604b5afb637c4d316437aba49ac5e9673efeb0ff 100644
 --- a/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettingsDelegate.java
 +++ b/components/browser_ui/accessibility/android/java/src/org/chromium/components/browser_ui/accessibility/AccessibilitySettingsDelegate.java
-@@ -45,6 +45,8 @@ public interface AccessibilitySettingsDe
+@@ -45,6 +45,8 @@ public interface AccessibilitySettingsDelegate {
       */
      BrowserContextHandle getBrowserContextHandle();
  
@@ -515,6 +575,8 @@ License: GPL-2.0-or-later - https://spdx.org/licenses/GPL-2.0-or-later.html
      /**
       * @return boolean value specifying if the Image Descriptions user setting should be shown.
       */
+diff --git a/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java b/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
+index b3bdf38196dd2f2944bab4f3600678ece50237c1..e8995bf109bcd15b7dd78f87d5d0d6e1495db696 100644
 --- a/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
 +++ b/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
 @@ -97,6 +97,14 @@ public class DeviceFormFactor {

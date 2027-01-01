@@ -9,12 +9,16 @@ date: Thu, 26 Nov 2026
  third_party/android_deps/autorolled/BUILD.gn | 42 ----------------------------
  1 file changed, 42 deletions(-)
 
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index ec973de50a3fa35d108447343cdc55b4ec8b7ecb..4531fdcf0d88038cb23cd9d94e58b3a436cebd94 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -923,26 +923,6 @@ if (!limit_android_deps) {
+@@ -922,26 +922,6 @@ if (!limit_android_deps) {
+     }
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_flags_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_flags/play-services-flags.aar"
 -      info_path = "committed/libs/com_google_android_gms_play_services_flags/com_google_android_gms_play_services_flags.info"
@@ -33,16 +37,13 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_phenotype_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_phenotype/play-services-phenotype.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_phenotype/com_google_android_gms_play_services_phenotype.info"
-@@ -962,26 +942,6 @@ if (!limit_android_deps) {
-       ]
+@@ -964,26 +944,6 @@ if (!limit_android_deps) {
      }
    }
--
+ 
 -  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_stats_java") {
@@ -62,6 +63,7 @@ date: Thu, 26 Nov 2026
 -      ]
 -    }
 -  }
- 
+-
    # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    android_aar_prebuilt("com_google_android_play_core_common_java") {
+     aar_path = "cipd/libs/com_google_android_play_core_common/core-common.aar"

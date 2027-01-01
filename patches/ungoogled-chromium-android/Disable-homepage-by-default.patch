@@ -6,6 +6,8 @@ Subject: Disable google homepage by default
  .../java/src/org/chromium/chrome/browser/homepage/HomepageManager.java  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java b/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java
+index c437df03e445a95f827bb182859cf4125ad8b391..08791622a4b15286b25e1534c86d6467eceb39f5 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/homepage/HomepageManager.java
 @@ -349,9 +349,7 @@ public class HomepageManager

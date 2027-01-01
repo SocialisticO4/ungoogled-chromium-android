@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/omnibox/resources/BUILD.gn b/components/omnibox/resources/BUILD.gn
+index 8cb7892830cdb9a86a0aa8c026f7946399099080..d97a72631d258d97b63aa16312b8b8f4964e591e 100644
 --- a/components/omnibox/resources/BUILD.gn
 +++ b/components/omnibox/resources/BUILD.gn
 @@ -14,9 +14,6 @@ grit_strings("omnibox_pedal_synonyms") {
@@ -12,9 +14,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
    if (is_ios) {
      _locales -= [
        "es-MX",
+diff --git a/components/strings/BUILD.gn b/components/strings/BUILD.gn
+index c43c4e1867f4d8ad8ffde907985d2b2bd49b43c5..ccd632584fbc90374d49ffdcef5e4a1aff6fa82e 100644
 --- a/components/strings/BUILD.gn
 +++ b/components/strings/BUILD.gn
-@@ -145,9 +145,6 @@ grit_strings("components_locale_settings
+@@ -129,9 +129,6 @@ grit_strings("components_locale_settings") {
                     "en-XA",
                     "ur",
                   ]

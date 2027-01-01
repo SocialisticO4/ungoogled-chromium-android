@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/android_webview/test/BUILD.gn b/android_webview/test/BUILD.gn
+index 367337ffa5692290430cc701b3b402a200f6767d..aad0a9d4f9c09e0568a2953c2f04139311dfd1ac 100644
 --- a/android_webview/test/BUILD.gn
 +++ b/android_webview/test/BUILD.gn
-@@ -307,7 +307,6 @@ base_webview_instrumentation_test_apk("w
+@@ -307,7 +307,6 @@ base_webview_instrumentation_test_apk("webview_instrumentation_test_apk") {
  
    deps = [
      ":webview_compose_javatests",

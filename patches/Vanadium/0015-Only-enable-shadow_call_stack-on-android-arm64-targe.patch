@@ -7,6 +7,8 @@ Subject: [PATCH] Only enable shadow_call_stack on android arm64 target
   build/config/compiler/BUILD.gn | 6 ++++++
   1 file changed, 6 insertions(+)
 
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index 120019966779ef0b83535da58600345a0e527249..a162a0c99e28ef36faefca04c0b32c1c7f5c7c01 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -440,6 +440,12 @@ config("compiler") {

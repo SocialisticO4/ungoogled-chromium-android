@@ -17,9 +17,11 @@ date: Thu, 26 Nov 2026
   third_party/cardboard/BUILD.gn                     |   2 -
   9 files changed, 19 insertions(+), 368 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index ec48122cf575605e0ba27e32787a4888827e29d5..75d832154779dd6d3775f4a07297a471c261f719 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -324,8 +324,6 @@ if (_is_default_toolchain) {
+@@ -300,8 +300,6 @@ if (_is_default_toolchain) {
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_tasks_java",
@@ -28,9 +30,11 @@ date: Thu, 26 Nov 2026
        "//base:content_uri_utils_java",
        "//base:flagged_apis_java",
        "//base:process_launcher_java",
+diff --git a/services/BUILD.gn b/services/BUILD.gn
+index 8aa63f6dce94a5a3db6e5a6bfc4374d03c8e13e8..f73e53c93ab7cd1d7e6de28f411e9f124ea1cfbf 100644
 --- a/services/BUILD.gn
 +++ b/services/BUILD.gn
-@@ -204,8 +204,6 @@ if (is_android) {
+@@ -206,8 +206,6 @@ if (is_android) {
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_tasks_java",
@@ -39,7 +43,7 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_junit_test_support",
-@@ -247,8 +245,6 @@ if (is_android) {
+@@ -252,8 +250,6 @@ if (is_android) {
      deps = [
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
@@ -48,6 +52,8 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//mojo/public/java:base_java",
+diff --git a/services/shape_detection/BUILD.gn b/services/shape_detection/BUILD.gn
+index 9637764cc74fa8913481a8e3036231a4171abefa..2944f2bbc76e633f9c3dc08b84e8ef1b062486d4 100644
 --- a/services/shape_detection/BUILD.gn
 +++ b/services/shape_detection/BUILD.gn
 @@ -130,8 +130,6 @@ if (is_android) {
@@ -59,9 +65,11 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//mojo/public/java:base_java",
        "//mojo/public/java:bindings_java",
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionImpl.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionImpl.java
+index a8f575f5d968b2dbab243a874cae3980432b2413..6aada180a05ae22e451d1fcae2fbf000812905a2 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionImpl.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionImpl.java
-@@ -4,19 +4,8 @@
+@@ -4,22 +4,8 @@
  
  package org.chromium.shape_detection;
  
@@ -69,6 +77,9 @@ date: Thu, 26 Nov 2026
 -import android.graphics.Rect;
 -import android.util.SparseArray;
 -
+-import androidx.annotation.VisibleForTesting;
+-
+-import com.google.android.gms.vision.Detector;
 -import com.google.android.gms.vision.Frame;
 -import com.google.android.gms.vision.barcode.Barcode;
 -import com.google.android.gms.vision.barcode.BarcodeDetector;
@@ -81,11 +92,25 @@ date: Thu, 26 Nov 2026
  import org.chromium.mojo.system.MojoException;
  import org.chromium.shape_detection.mojom.BarcodeDetection;
  import org.chromium.shape_detection.mojom.BarcodeDetectionResult;
-@@ -28,101 +17,16 @@ import org.chromium.shape_detection.mojo
+@@ -31,126 +17,16 @@ import org.chromium.shape_detection.mojom.BarcodeFormat;
  public class BarcodeDetectionImpl implements BarcodeDetection {
      private static final String TAG = "BarcodeDetectionImpl";
  
--    private final BarcodeDetector mBarcodeDetector;
+-    // Minimum and maximum image dimensions supported for barcode detection.
+-    // LINT.IfChange(BarcodeImageDimensions)
+-    @VisibleForTesting static final int MIN_IMAGE_DIMENSION = 4;
+-    @VisibleForTesting static final int MAX_IMAGE_DIMENSION = 2048;
+-    // LINT.ThenChange(
+-    // //third_party/blink/renderer/modules/shapedetection/barcode_detector.cc:BarcodeImageDimensions,
+-    // //services/shape_detection/barcode_detection_impl_chrome.cc:BarcodeImageDimensions
+-    // )
+-
+-    private final Detector<Barcode> mBarcodeDetector;
+-
+-    @VisibleForTesting
+-    BarcodeDetectionImpl(Detector<Barcode> barcodeDetector) {
+-        mBarcodeDetector = barcodeDetector;
+-    }
 -
 -    public BarcodeDetectionImpl(BarcodeDetectorOptions options) {
 -        int formats = Barcode.ALL_FORMATS;
@@ -145,6 +170,17 @@ date: Thu, 26 Nov 2026
 -            return;
 -        }
 -
+-        int width = bitmapData.imageInfo.width;
+-        int height = bitmapData.imageInfo.height;
+-        if (width < MIN_IMAGE_DIMENSION
+-                || height < MIN_IMAGE_DIMENSION
+-                || width > MAX_IMAGE_DIMENSION
+-                || height > MAX_IMAGE_DIMENSION) {
+-            Log.e(TAG, "Unsupported bitmap dimensions: %dx%d", width, height);
+-            callback.call(new BarcodeDetectionResult[0]);
+-            return;
+-        }
+-
 -        Frame frame = BitmapUtils.convertToFrame(bitmapData);
 -        if (frame == null) {
 -            Log.e(TAG, "Error converting Mojom Bitmap to Frame");
@@ -187,7 +223,7 @@ date: Thu, 26 Nov 2026
  
      @Override
      public void onConnectionError(MojoException e) {
-@@ -130,34 +34,6 @@ public class BarcodeDetectionImpl implem
+@@ -158,34 +34,6 @@ public class BarcodeDetectionImpl implements BarcodeDetection {
      }
  
      private int toBarcodeFormat(int format) {
@@ -222,6 +258,8 @@ date: Thu, 26 Nov 2026
          return BarcodeFormat.UNKNOWN;
      }
  }
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionImplGmsCore.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionImplGmsCore.java
+index b0f6850e0e4f2560095e3ae9fbca0a0b79db7d42..67e72123940356c839e7aba473666c7ae618f674 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionImplGmsCore.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionImplGmsCore.java
 @@ -5,25 +5,11 @@
@@ -250,7 +288,7 @@ date: Thu, 26 Nov 2026
  
  /**
   * Google Play services implementation of the FaceDetection service defined in
-@@ -35,110 +21,26 @@ public class FaceDetectionImplGmsCore im
+@@ -35,110 +21,26 @@ public class FaceDetectionImplGmsCore implements FaceDetection {
      private static final int MAX_FACES = 32;
      private final int mMaxFaces;
      private final boolean mFastMode;
@@ -370,6 +408,8 @@ date: Thu, 26 Nov 2026
  
      @Override
      public void onConnectionError(MojoException e) {
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/TextDetectionImpl.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/TextDetectionImpl.java
+index ccd98620f088a93836b15fab9aaf305e3b7d6231..ef9d9faafe94cbd7d0be763a998eec848209f8cf 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/TextDetectionImpl.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/TextDetectionImpl.java
 @@ -4,21 +4,9 @@
@@ -394,7 +434,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.mojo.system.MojoException;
  import org.chromium.shape_detection.mojom.TextDetection;
  import org.chromium.shape_detection.mojom.TextDetectionResult;
-@@ -28,69 +16,21 @@ import org.chromium.shape_detection.mojo
+@@ -28,69 +16,21 @@ import org.chromium.shape_detection.mojom.TextDetectionResult;
  public class TextDetectionImpl implements TextDetection {
      private static final String TAG = "TextDetectionImpl";
  
@@ -469,7 +509,7 @@ date: Thu, 26 Nov 2026
  
      @Override
      public void onConnectionError(MojoException e) {
-@@ -98,11 +38,7 @@ public class TextDetectionImpl implement
+@@ -98,11 +38,7 @@ public class TextDetectionImpl implements TextDetection {
      }
  
      public static @Nullable TextDetection create() {
@@ -483,12 +523,15 @@ date: Thu, 26 Nov 2026
 +        return null;
      }
  }
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 44da8d9f8495bf4ac619c26639a386902c2eddaf..ec973de50a3fa35d108447343cdc55b4ec8b7ecb 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -198,36 +198,6 @@ if (!limit_android_deps) {
+@@ -197,36 +197,6 @@ if (!limit_android_deps) {
+     }
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_vision_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_vision/play-services-vision.aar"
@@ -518,14 +561,14 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    if (!defined(material_design_target)) {
      android_aar_prebuilt("com_google_android_material_material_java") {
-       aar_path = "cipd/libs/com_google_android_material_material/material.aar"
 @@ -931,29 +901,6 @@ if (!limit_android_deps) {
+     testonly = true
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_clearcut_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_clearcut/play-services-clearcut.aar"
@@ -548,10 +591,11 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_cloud_messaging_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_cloud_messaging/play-services-cloud-messaging.aar"
+diff --git a/third_party/cardboard/BUILD.gn b/third_party/cardboard/BUILD.gn
+index dce4e969b72c330ba52a520e2cc61a362eb20bc3..3fbef502f0c199436459788426e9d140b92764df 100644
 --- a/third_party/cardboard/BUILD.gn
 +++ b/third_party/cardboard/BUILD.gn
 @@ -53,8 +53,6 @@ android_library("cardboard_java") {

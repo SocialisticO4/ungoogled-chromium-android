@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/safe_browsing/android/BUILD.gn b/chrome/browser/safe_browsing/android/BUILD.gn
+index ef138787b95d923d6b3d43df69af81d1125aa86b..32b2783a1cb80296bff75f97c5832cd402624493 100644
 --- a/chrome/browser/safe_browsing/android/BUILD.gn
 +++ b/chrome/browser/safe_browsing/android/BUILD.gn
 @@ -255,5 +255,6 @@ android_resources("java_resources") {
@@ -9,6 +11,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 +    "//components/safe_browsing/core/common/safe_browsing_state.h",
    ]
  }
+diff --git a/components/safe_browsing/core/common/safe_browsing_state.h b/components/safe_browsing/core/common/safe_browsing_state.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..5370fc05f3374570b858de9ff087edccf16e6987
 --- /dev/null
 +++ b/components/safe_browsing/core/common/safe_browsing_state.h
 @@ -0,0 +1,21 @@

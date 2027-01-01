@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/android_webview/browser/aw_browser_context.cc b/android_webview/browser/aw_browser_context.cc
+index 96897ed0ed6d83569c7ff84f1109592d1129441d..d51538f01df98afcb14b81142af085a29ee1583d 100644
 --- a/android_webview/browser/aw_browser_context.cc
 +++ b/android_webview/browser/aw_browser_context.cc
-@@ -581,8 +581,6 @@ void AwBrowserContext::BuildVisitedLinkT
+@@ -581,8 +581,6 @@ void AwBrowserContext::BuildVisitedLinkTable(
  }
  
  void AwBrowserContext::SetExtendedReportingAllowed(bool allowed) {
@@ -11,6 +13,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  
  // TODO(amalova): Make sure NetworkContextParams is configured correctly when
+diff --git a/android_webview/browser/prefetch/aw_prefetch_manager.h b/android_webview/browser/prefetch/aw_prefetch_manager.h
+index 8548fd4f8a9ac10036e260bf184ac8590fe1b673..3ab8102b90a448abf25300d7a83e43eee2391c20 100644
 --- a/android_webview/browser/prefetch/aw_prefetch_manager.h
 +++ b/android_webview/browser/prefetch/aw_prefetch_manager.h
 @@ -19,6 +19,7 @@
@@ -21,6 +25,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  #include "content/public/browser/browser_context.h"
  #include "content/public/browser/browser_thread.h"
  #include "content/public/browser/pre_prefetch_handle.h"
+diff --git a/android_webview/renderer/aw_url_loader_throttle_provider.cc b/android_webview/renderer/aw_url_loader_throttle_provider.cc
+index 1e039d9d48167bd3ef14e06ca86f6593ff4c3dfb..f1b617138edf3a638539c6333c6806b3b763d39a 100644
 --- a/android_webview/renderer/aw_url_loader_throttle_provider.cc
 +++ b/android_webview/renderer/aw_url_loader_throttle_provider.cc
 @@ -8,12 +8,12 @@
@@ -37,16 +43,28 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  namespace android_webview {
  
-@@ -66,9 +66,6 @@ AwURLLoaderThrottleProvider::CreateThrot
-   if (!is_frame_resource) {
-     if (safe_browsing_remote_)
-       safe_browsing_.Bind(std::move(safe_browsing_remote_));
--    throttles.emplace_back(
--        std::make_unique<safe_browsing::RendererURLLoaderThrottle>(
--            safe_browsing_.get(), local_frame_token));
-   }
+@@ -49,19 +49,6 @@ AwURLLoaderThrottleProvider::CreateThrottles(
  
+   std::vector<std::unique_ptr<blink::URLLoaderThrottle>> throttles;
+ 
+-  // Some throttles have already been added in the browser for frame resources.
+-  // Don't add them for frame requests.
+-  bool is_frame_resource =
+-      blink::IsRequestDestinationFrame(request.destination);
+-
+-  DCHECK(!is_frame_resource ||
+-         type_ == blink::URLLoaderThrottleProviderType::kFrame);
+-
+-  if (!is_frame_resource) {
+-    throttles.emplace_back(
+-        std::make_unique<safe_browsing::RendererURLLoaderThrottle>());
+-  }
+-
    return throttles;
+ }
+ 
+diff --git a/components/safe_browsing/android/remote_database_manager.cc b/components/safe_browsing/android/remote_database_manager.cc
+index f70af05b716d7a7f5ed0607da37e410aa84c9651..0e5c88ce33c6b6168cc015595f9e4f89ae867749 100644
 --- a/components/safe_browsing/android/remote_database_manager.cc
 +++ b/components/safe_browsing/android/remote_database_manager.cc
 @@ -19,7 +19,6 @@
@@ -65,7 +83,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  namespace {
  
  constexpr char kCanCheckUrlBaseHistogramName[] = "SB2.RemoteCall.CanCheckUrl";
-@@ -204,11 +202,7 @@ void RemoteSafeBrowsingDatabaseManager::
+@@ -205,11 +203,7 @@ void RemoteSafeBrowsingDatabaseManager::CheckUrlForHighConfidenceAllowlist(
      return;
    }
  
@@ -78,9 +96,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
    ui_task_runner()->PostTask(
        FROM_HERE, base::BindOnce(std::move(callback),
                                  /*url_on_high_confidence_allowlist=*/is_match,
+diff --git a/components/safe_browsing/content/browser/triggers/trigger_manager.cc b/components/safe_browsing/content/browser/triggers/trigger_manager.cc
+index 7f589b8c6e7056885d8edfd65ee97b7316e93f6f..bc912b930d32d793b0def7104a5619aa6f9145fb 100644
 --- a/components/safe_browsing/content/browser/triggers/trigger_manager.cc
 +++ b/components/safe_browsing/content/browser/triggers/trigger_manager.cc
-@@ -125,9 +125,9 @@ TriggerManager::GetDataCollectionPermiss
+@@ -125,9 +125,9 @@ TriggerManager::GetDataCollectionPermissions(
      const PrefService& pref_service,
      content::WebContents* web_contents) {
    return DataCollectionPermissions(

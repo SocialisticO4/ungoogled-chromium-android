@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/download/download_target_determiner.cc b/chrome/browser/download/download_target_determiner.cc
+index 40b7edc16937791417a7ba80f73d636164793d50..62c246a51cafbc50ebcd234f73aa2ff524e2aef6 100644
 --- a/chrome/browser/download/download_target_determiner.cc
 +++ b/chrome/browser/download/download_target_determiner.cc
 @@ -47,9 +47,7 @@

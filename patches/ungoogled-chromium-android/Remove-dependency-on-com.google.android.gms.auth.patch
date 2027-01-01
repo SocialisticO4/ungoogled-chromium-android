@@ -17,9 +17,11 @@ date: Thu, 26 Nov 2026
   third_party/androidx/BUILD.gn                      |  31 ------
   10 files changed, 12 insertions(+), 310 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index d1fd220599c50cca410416cc2ea629436aa1d15d..1ca35500faa0b81c3cbda8d46c28005d866c01a2 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -321,7 +321,6 @@ if (_is_default_toolchain) {
+@@ -297,7 +297,6 @@ if (_is_default_toolchain) {
        ":screenshot_provider_java",
        ":usage_stats_proto_java",
        ":xr_java",
@@ -27,9 +29,11 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_cast_framework_java",
+diff --git a/components/signin/public/android/BUILD.gn b/components/signin/public/android/BUILD.gn
+index 8637afc1b697a8b06a875323e72c0ea6094cc5f8..081ae8297b988dab8d4d189b84de6bf64d71fd13 100644
 --- a/components/signin/public/android/BUILD.gn
 +++ b/components/signin/public/android/BUILD.gn
-@@ -3,7 +3,6 @@ import("//third_party/jni_zero/jni_zero.
+@@ -3,7 +3,6 @@ import("//third_party/jni_zero/jni_zero.gni")
  
  android_library("java") {
    deps = [
@@ -45,6 +49,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_java_test_support_uncommon",
+diff --git a/content/public/android/BUILD.gn b/content/public/android/BUILD.gn
+index d92689cda14ad60b4259d49836c88cf95878441e..f45bd181b5f021ee9f0cf82850fe6168e9eed63e 100644
 --- a/content/public/android/BUILD.gn
 +++ b/content/public/android/BUILD.gn
 @@ -163,7 +163,6 @@ android_library("content_full_java") {
@@ -55,6 +61,8 @@ date: Thu, 26 Nov 2026
      "$google_play_services_package:google_play_services_base_java",
      "$google_play_services_package:google_play_services_basement_java",
      "$google_play_services_package:google_play_services_tasks_java",
+diff --git a/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java b/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
+index 6297f950634648357e0b290499f16e2dda138fc2..ca838a4549d5a29a513f39e79f39911c818aaf7e 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
 @@ -197,12 +197,7 @@ public class SmsProviderGms {
@@ -71,6 +79,8 @@ date: Thu, 26 Nov 2026
  
          return mClient;
      }
+diff --git a/content/public/android/java/src/org/chromium/content/browser/sms/SmsUserConsentReceiver.java b/content/public/android/java/src/org/chromium/content/browser/sms/SmsUserConsentReceiver.java
+index f44378bd596aa657cc76a7c894c33122a089f285..0548fc1e4101e83a1a0582e93850ac0c4596ea84 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/sms/SmsUserConsentReceiver.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/sms/SmsUserConsentReceiver.java
 @@ -4,23 +4,13 @@
@@ -97,7 +107,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.Log;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
-@@ -49,13 +39,9 @@ public class SmsUserConsentReceiver exte
+@@ -49,13 +39,9 @@ public class SmsUserConsentReceiver extends BroadcastReceiver {
          // this registration expire after the SMS message is received.
          if (DEBUG) Log.d(TAG, "Registering intent filters.");
          IntentFilter filter = new IntentFilter();
@@ -113,7 +123,7 @@ date: Thu, 26 Nov 2026
      }
  
      public void destroy() {
-@@ -73,59 +59,19 @@ public class SmsUserConsentReceiver exte
+@@ -73,59 +59,19 @@ public class SmsUserConsentReceiver extends BroadcastReceiver {
              return;
          }
  
@@ -174,6 +184,8 @@ date: Thu, 26 Nov 2026
          if (DEBUG) Log.d(TAG, "Installed task");
      }
  }
+diff --git a/content/public/android/java/src/org/chromium/content/browser/sms/SmsVerificationReceiver.java b/content/public/android/java/src/org/chromium/content/browser/sms/SmsVerificationReceiver.java
+index 37a41999018dcb5a9699075d2fc468ed007d6775..27d55c71bf471f07485e31861ef66289f6608497 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/sms/SmsVerificationReceiver.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/sms/SmsVerificationReceiver.java
 @@ -4,10 +4,7 @@
@@ -206,7 +218,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.Log;
  import org.chromium.base.metrics.RecordHistogram;
  import org.chromium.build.annotations.NullMarked;
-@@ -81,18 +67,15 @@ public class SmsVerificationReceiver ext
+@@ -81,18 +67,15 @@ public class SmsVerificationReceiver extends BroadcastReceiver {
          // message is received.
          if (DEBUG) Log.i(TAG, "Registering intent filters.");
          IntentFilter filter = new IntentFilter();
@@ -228,7 +240,7 @@ date: Thu, 26 Nov 2026
      }
  
      public void destroy() {
-@@ -110,30 +93,14 @@ public class SmsVerificationReceiver ext
+@@ -110,30 +93,14 @@ public class SmsVerificationReceiver extends BroadcastReceiver {
              return;
          }
  
@@ -261,7 +273,7 @@ date: Thu, 26 Nov 2026
      }
  
      public void onPermissionDone(int resultCode, boolean isLocalRequest) {
-@@ -154,75 +121,10 @@ public class SmsVerificationReceiver ext
+@@ -154,75 +121,10 @@ public class SmsVerificationReceiver extends BroadcastReceiver {
       */
      public void onRetrieverTaskFailure(boolean isLocalRequest, Exception e) {
          if (DEBUG) Log.d(TAG, "Task failed. Attempting recovery.", e);
@@ -338,6 +350,8 @@ date: Thu, 26 Nov 2026
          if (DEBUG) Log.d(TAG, "Installed task");
      }
  
+diff --git a/content/public/android/java/src/org/chromium/content/browser/sms/Wrappers.java b/content/public/android/java/src/org/chromium/content/browser/sms/Wrappers.java
+index 658853eb0dd3ca258bd13c3536b228934b801501..f6a54c800a6c20b66ea6746434d386ceccdc4c8a 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/sms/Wrappers.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/sms/Wrappers.java
 @@ -4,8 +4,6 @@
@@ -407,9 +421,11 @@ date: Thu, 26 Nov 2026
                  mVerificationReceiver = receiver;
              } else {
                  mUserConsentReceiver = receiver;
+diff --git a/content/test/BUILD.gn b/content/test/BUILD.gn
+index c26af3af07d07b75a98a7495d24678b565156d84..2c90b76753321e5740238b433c2af2d5768c9594 100644
 --- a/content/test/BUILD.gn
 +++ b/content/test/BUILD.gn
-@@ -3921,7 +3921,6 @@ if (is_android) {
+@@ -3931,7 +3931,6 @@ if (is_android) {
      testonly = true
      sources = content_java_sources_needing_jni
      deps = [
@@ -417,12 +433,16 @@ date: Thu, 26 Nov 2026
        "$google_play_services_package:google_play_services_base_java",
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_tasks_java",
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 1d4f2f2a8dafe6b1133e12dec9bf6c1ab9dddc46..3593244404826c5493839730a1ec6642fb0d4e34 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -118,73 +118,6 @@ if (!limit_android_deps) {
+@@ -116,73 +116,6 @@ if (!limit_android_deps) {
+         [ "local_modifications/accessibility_test_framework.pcfg" ]
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_auth_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_auth/play-services-auth.aar"
 -      info_path = "committed/libs/com_google_android_gms_play_services_auth/com_google_android_gms_play_services_auth.info"
@@ -488,15 +508,14 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_base_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_base/play-services-base.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_base/com_google_android_gms_play_services_base.info"
-@@ -403,18 +336,6 @@ if (!limit_android_deps) {
+@@ -402,18 +335,6 @@ if (!limit_android_deps) {
+     }
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  android_aar_prebuilt(
 -      "com_google_android_libraries_identity_googleid_googleid_java") {
 -    aar_path = "cipd/libs/com_google_android_libraries_identity_googleid_googleid/googleid.aar"
@@ -508,16 +527,19 @@ date: Thu, 26 Nov 2026
 -    ]
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    if (!defined(material_design_target)) {
      android_aar_prebuilt("com_google_android_material_material_java") {
-       aar_path = "cipd/libs/com_google_android_material_material/material.aar"
+diff --git a/third_party/androidx/BUILD.gn b/third_party/androidx/BUILD.gn
+index 5b9bf17a3ea7d0006200de0610bd757520604d85..841bc26945e148925b5ff3c8ad5a3377574889e6 100644
 --- a/third_party/androidx/BUILD.gn
 +++ b/third_party/androidx/BUILD.gn
-@@ -618,24 +618,6 @@ if (!limit_android_deps) {
+@@ -616,24 +616,6 @@ if (!limit_android_deps) {
+     ]
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   androidx_android_aar_prebuilt(
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  androidx_android_aar_prebuilt(
 -      "androidx_credentials_credentials_play_services_auth_java") {
 -    aar_path = "../androidx/cipd/libs/androidx_credentials_credentials_play_services_auth/credentials-play-services-auth.aar"
 -    info_path = "../androidx/committed/libs/androidx_credentials_credentials_play_services_auth/androidx_credentials_credentials_play_services_auth.info"
@@ -534,11 +556,9 @@ date: Thu, 26 Nov 2026
 -    ]
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  androidx_android_aar_prebuilt(
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   androidx_android_aar_prebuilt(
        "androidx_credentials_registry_registry_provider_java") {
-     aar_path = "../androidx/cipd/libs/androidx_credentials_registry_registry_provider/registry-provider.aar"
-     info_path = "../androidx/committed/libs/androidx_credentials_registry_registry_provider/androidx_credentials_registry_registry_provider.info"
 @@ -649,20 +631,6 @@ if (!limit_android_deps) {
      ]
    }

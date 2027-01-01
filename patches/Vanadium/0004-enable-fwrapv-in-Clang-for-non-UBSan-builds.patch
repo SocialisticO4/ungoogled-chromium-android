@@ -5,6 +5,8 @@ Subject: [PATCH 04/78] enable -fwrapv in Clang for non-UBSan builds
 author: bearinmindcat <bearincrypto@gmail.com>
 date: Tue, 22 Jul 2026
 ---
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index a162a0c99e28ef36faefca04c0b32c1c7f5c7c01..3329fc5fb23cf90ed55c0f355fe53b11368041fc 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -485,6 +485,10 @@ config("compiler") {

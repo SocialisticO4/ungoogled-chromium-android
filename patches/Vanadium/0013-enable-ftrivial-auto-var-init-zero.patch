@@ -7,9 +7,11 @@ Subject: [PATCH] enable -ftrivial-auto-var-init=zero
  build/config/compiler/BUILD.gn | 8 ++-----
  1 file changed, 2 insertions(+), 6 deletions(-)
 
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index ddfef9663cbde10f2a32913c416ee28aae0e526c..120019966779ef0b83535da58600345a0e527249 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
-@@ -3283,12 +3283,8 @@ if (is_android) {
+@@ -3285,12 +3285,8 @@ if (is_android) {
  # Initialize all variables on the stack if needed.
  config("default_init_stack_vars") {
    cflags = []

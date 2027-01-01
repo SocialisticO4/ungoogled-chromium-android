@@ -5,9 +5,11 @@ Subject: [PATCH] disable media router by default
 author: bearinmindcat <bearincrypto@gmail.com>
 date: Tue, 22 Jul 2026
 ---
+diff --git a/chrome/browser/media/router/media_router_feature.cc b/chrome/browser/media/router/media_router_feature.cc
+index 88e322ff74812391222f1b69f9af2c93305c2bb0..1b39244f105e313c2ee8fa305263627ce6f6e075 100644
 --- a/chrome/browser/media/router/media_router_feature.cc
 +++ b/chrome/browser/media/router/media_router_feature.cc
-@@ -137,7 +137,7 @@ bool MediaRouterEnabled(content::Browser
+@@ -130,7 +130,7 @@ bool MediaRouterEnabled(content::BrowserContext* context) {
      pref_values.insert(std::make_pair(context, allowed));
      return allowed;
    }
@@ -16,9 +18,11 @@ date: Tue, 22 Jul 2026
  }
  
  #if !BUILDFLAG(IS_ANDROID) || BUILDFLAG(ENABLE_DESKTOP_ANDROID_EXTENSIONS)
+diff --git a/chrome/browser/profiles/profile_impl.cc b/chrome/browser/profiles/profile_impl.cc
+index c0d96e6afe405fa859b745173e5e8fd699b3e8f9..ff39ef657d7323ab4823a33ad4dc35f6f2b1b6ea 100644
 --- a/chrome/browser/profiles/profile_impl.cc
 +++ b/chrome/browser/profiles/profile_impl.cc
-@@ -459,7 +459,7 @@ void ProfileImpl::RegisterProfilePrefs(
+@@ -449,7 +449,7 @@ void ProfileImpl::RegisterProfilePrefs(
  #endif
  
    registry->RegisterBooleanPref(prefs::kForceEphemeralProfiles, false);

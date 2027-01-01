@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/android/proguard/main.flags b/chrome/android/proguard/main.flags
+index 3b26152adbc6ca31612865b88da6a0da9b0cb1ca..ec11eaa6664107006b9dea1566b98002c24f5226 100644
 --- a/chrome/android/proguard/main.flags
 +++ b/chrome/android/proguard/main.flags
 @@ -39,4 +39,5 @@

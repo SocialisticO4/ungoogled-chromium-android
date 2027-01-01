@@ -1,10 +1,12 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/safe_browsing/android/safe_browsing_bridge.cc b/chrome/browser/safe_browsing/android/safe_browsing_bridge.cc
+index 0a6ceca1b819026afad61a2124cbb08fff124d0e..848085aa1bd6db415457585ffdb5ae96b872aebc 100644
 --- a/chrome/browser/safe_browsing/android/safe_browsing_bridge.cc
 +++ b/chrome/browser/safe_browsing/android/safe_browsing_bridge.cc
 @@ -16,7 +16,6 @@
  #include "components/safe_browsing/content/browser/safe_browsing_service_interface.h"
- #include "components/safe_browsing/content/common/file_type_policies.h"
+ #include "components/safe_browsing/content/common/file_type_policies/file_type_policies.h"
  #include "components/safe_browsing/core/common/hashprefix_realtime/hash_realtime_utils.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  #include "content/public/browser/web_contents.h"

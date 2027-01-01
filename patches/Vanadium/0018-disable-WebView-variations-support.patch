@@ -10,9 +10,11 @@ date: Mon, 12 Oct 2026
  android_webview/glue/java/src/com/android/webview/chromium/WebViewChromiumFactoryProvider.java |    4 ----
  2 files changed, 11 deletions(-)
 
+diff --git a/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromiumFactoryProvider.java b/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromiumFactoryProvider.java
+index 2c61c912278c19c64a90ef61dabff3ad82441cad..8eb7da66b0c6b69608c0fec3883c35254ed521a6 100644
 --- a/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromiumFactoryProvider.java
 +++ b/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromiumFactoryProvider.java
-@@ -67,7 +67,6 @@ import org.chromium.android_webview.comm
+@@ -67,7 +67,6 @@ import org.chromium.android_webview.common.SafeModeController;
  import org.chromium.android_webview.common.WebViewCachedFlags;
  import org.chromium.android_webview.metrics.AwMetricsServiceClient;
  import org.chromium.android_webview.safe_mode.BrowserSafeModeActionList;
@@ -20,7 +22,7 @@ date: Mon, 12 Oct 2026
  import org.chromium.base.AconfigFlaggedApiDelegate;
  import org.chromium.base.ApkInfo;
  import org.chromium.base.BaseFeatures;
-@@ -735,8 +734,6 @@ public class WebViewChromiumFactoryProvi
+@@ -735,8 +734,6 @@ public class WebViewChromiumFactoryProvider implements WebViewFactoryProvider {
              // This must happen after pref value has been read and SafeMode setup has completed.
              setupStartupTasksRunMode(androidXConfig);
  
@@ -29,9 +31,11 @@ date: Mon, 12 Oct 2026
              if (WebViewCachedFlags.get()
                              .isCachedFeatureEnabled(AwFeatures.WEBVIEW_MOVE_WORK_TO_PROVIDER_INIT)
                      && !WebViewCachedFlags.get()
+diff --git a/android_webview/java/src/org/chromium/android_webview/StartupTasks.java b/android_webview/java/src/org/chromium/android_webview/StartupTasks.java
+index 0e643b1adb9ce08a606de95f8106eb275e7b4291..d11c6922a4113f4a979510c4ab877310db9e765b 100644
 --- a/android_webview/java/src/org/chromium/android_webview/StartupTasks.java
 +++ b/android_webview/java/src/org/chromium/android_webview/StartupTasks.java
-@@ -24,7 +24,6 @@ import org.chromium.android_webview.metr
+@@ -24,7 +24,6 @@ import org.chromium.android_webview.metrics.TrackExitReasons;
  import org.chromium.android_webview.policy.AwPolicyProvider;
  import org.chromium.android_webview.safe_browsing.AwSafeBrowsingConfigHelper;
  import org.chromium.android_webview.supervised_user.AwSupervisedUserUrlClassifier;

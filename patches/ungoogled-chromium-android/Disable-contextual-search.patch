@@ -6,9 +6,11 @@ Subject: Disable contextual search by default
  chrome/browser/profiles/profile.cc |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/chrome/browser/profiles/profile.cc b/chrome/browser/profiles/profile.cc
+index a468802f046121e619705c722ee7a75ac8bec690..1e8e0c9e1a355b0b1d2293674371c39a8babbcf8 100644
 --- a/chrome/browser/profiles/profile.cc
 +++ b/chrome/browser/profiles/profile.cc
-@@ -334,7 +334,7 @@ void Profile::RegisterProfilePrefs(user_
+@@ -337,7 +337,7 @@ void Profile::RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
  #if BUILDFLAG(IS_ANDROID)
    registry->RegisterStringPref(
        prefs::kContextualSearchEnabled,

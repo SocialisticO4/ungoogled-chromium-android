@@ -6,26 +6,30 @@ author: Wengling Chen <feiyu2817@gmail.com>
  chrome/android/java/res_chromium_base/values/channel_constants.xml |    2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/chrome/android/chrome_public_apk_tmpl.gni b/chrome/android/chrome_public_apk_tmpl.gni
+index 1f3bd38b356c7e252c46aceebb8874e8e79c15b2..d1281112a1b71284c028b0da2181b8c4e10fd8dc 100644
 --- a/chrome/android/chrome_public_apk_tmpl.gni
 +++ b/chrome/android/chrome_public_apk_tmpl.gni
-@@ -26,7 +26,7 @@ declare_args() {
+@@ -24,7 +24,7 @@ declare_args() {
    # Android package name to use when compiling the public chrome targets
-   # (chrome_public_apk, trichrome_chrome_bundle, etc. as well as the
-   # *_bundle variants). This defaults to the Chromium browser package name.
+   # (chrome_public_apk, chrome_public_bundle, etc.). This defaults to the
+   # Chromium browser package name.
 -  chrome_public_manifest_package = "org.chromium.chrome"
 +  chrome_public_manifest_package = "org.ungoogled.chromium"
    if (use_stable_package_name) {
      chrome_public_manifest_package += ".stable"
    } else if (android_channel != "default") {
-@@ -34,7 +34,7 @@ declare_args() {
+@@ -32,7 +32,7 @@ declare_args() {
    }
  }
  
 -chrome_public_test_manifest_package = "org.chromium.chrome.tests"
 +chrome_public_test_manifest_package = "org.ungoogled.chromium.tests"
  
- default_chrome_public_jinja_variables = [
-   "channel=$android_channel",
+ # Representative locales packaged in test APKs (covering RTL, CJK, Indic,
+ # Cyrillic/@TestLocale("ru-RU"), Swahili, European, and pseudolocales) rather
+diff --git a/chrome/android/java/res_chromium_base/values/channel_constants.xml b/chrome/android/java/res_chromium_base/values/channel_constants.xml
+index cc1f2a30cb3c543044ad3bd603570fe2b7333176..8dfbbcc02dbbbd0626e7c3e4b654e5c6d3de01fc 100644
 --- a/chrome/android/java/res_chromium_base/values/channel_constants.xml
 +++ b/chrome/android/java/res_chromium_base/values/channel_constants.xml
 @@ -7,7 +7,7 @@ found in the LICENSE file.

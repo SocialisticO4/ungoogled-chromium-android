@@ -7,6 +7,8 @@ Subject: [PATCH 03/78] switch to -fstack-protector-strong
  build/config/compiler/BUILD.gn |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index bd7809e30ac18d4bae686b9e839736230eb40448..fae756d57c902acd430fe0b6c4561353f53dcdf4 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -471,7 +471,7 @@ config("compiler") {

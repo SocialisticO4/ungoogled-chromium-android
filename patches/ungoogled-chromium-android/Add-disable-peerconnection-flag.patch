@@ -10,6 +10,8 @@ date: Sat, 31 Oct 2026
  .../blink/renderer/modules/peerconnection/rtc_peer_connection.cc  | 8 ++++++++
  4 files changed, 18 insertions(+)
 
+diff --git a/chrome/browser/ungoogled_flag_entries.h b/chrome/browser/ungoogled_flag_entries.h
+index 37593dd3f247e1cebd21ba4d86889df72cc09537..fdf2359b6f5cd187994016c0d5c558d923f63345 100644
 --- a/chrome/browser/ungoogled_flag_entries.h
 +++ b/chrome/browser/ungoogled_flag_entries.h
 @@ -4,6 +4,10 @@
@@ -23,9 +25,11 @@ date: Sat, 31 Oct 2026
      {"set-ipv6-probe-false",
       "SetIpv6ProbeFalse",
       "Forces the result of the browser's IPv6 probing (i.e. IPv6 connectivity test) to be unsuccessful. This causes IPv4 addresses to be prioritized over IPv6 addresses. Without this flag, the probing result is set to be successful, which causes IPv6 to be used over IPv4 when possible. ungoogled-chromium flag.",
+diff --git a/third_party/blink/common/features.cc b/third_party/blink/common/features.cc
+index bacab2155859f1f02e1522f9d40ecc26cadcbbaa..ec291467d13eb7bb225bee17072a222177eeae16 100644
 --- a/third_party/blink/common/features.cc
 +++ b/third_party/blink/common/features.cc
-@@ -610,6 +610,9 @@ BASE_FEATURE(kDevToolsImprovedNetworkErr
+@@ -616,6 +616,9 @@ BASE_FEATURE(kDevToolsImprovedNetworkError, base::FEATURE_DISABLED_BY_DEFAULT);
  
  BASE_FEATURE(kDevToolsAdsPanel, base::FEATURE_ENABLED_BY_DEFAULT);
  
@@ -35,9 +39,11 @@ date: Sat, 31 Oct 2026
  BASE_FEATURE(kDisableArrayBufferSizeLimitsForTesting,
               base::FEATURE_DISABLED_BY_DEFAULT);
  
+diff --git a/third_party/blink/public/common/features.h b/third_party/blink/public/common/features.h
+index d6e3acc7b0885a1d5a43186f4cb3c8f4df515b24..7f41efe0fd7661438746bd55924f292e5c7d0c30 100644
 --- a/third_party/blink/public/common/features.h
 +++ b/third_party/blink/public/common/features.h
-@@ -422,6 +422,9 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE
+@@ -432,6 +432,9 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kDevToolsAllowInterestForcing);
  // Enables the DevTools 'Application > Application > Ads' panel.
  BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kDevToolsAdsPanel);
  
@@ -47,6 +53,8 @@ date: Sat, 31 Oct 2026
  // TODO(https://crbug.com/1201109): temporary flag to disable new ArrayBuffer
  // size limits, so that tests can be written against code receiving these
  // buffers. Remove when the bindings code instituting these limits is removed.
+diff --git a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
+index 5003edf3f902a7ff8cd52d5467539e8d6ba54b1b..81b3d2ed8c0e60f77ec8bb0ce6d444ccb0b265c9 100644
 --- a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
 +++ b/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc
 @@ -56,6 +56,7 @@
@@ -57,7 +65,7 @@ date: Sat, 31 Oct 2026
  #include "third_party/blink/public/platform/platform.h"
  #include "third_party/blink/public/platform/task_type.h"
  #include "third_party/blink/public/platform/web_crypto_algorithm.h"
-@@ -685,6 +686,14 @@ RTCPeerConnection* RTCPeerConnection::Cr
+@@ -689,6 +690,14 @@ RTCPeerConnection* RTCPeerConnection::Create(
      ExecutionContext* context,
      const RTCConfiguration* rtc_configuration,
      ExceptionState& exception_state) {

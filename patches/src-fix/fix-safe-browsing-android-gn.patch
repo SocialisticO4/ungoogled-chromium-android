@@ -1,19 +1,23 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
 ---
+diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
+index c3f3c373b05015352f0c3681d64f46ec215ec1a8..64bc38c8e05688213fdc45620ba6e34216a81c5c 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -1194,7 +1194,6 @@ source_set("core") {
-     "//chrome/browser/pwc",
+@@ -1192,7 +1192,6 @@ source_set("core") {
+     "//chrome/browser/reader_mode",
      "//chrome/browser/renderer_host",
      "//chrome/browser/resource_coordinator",
 -    "//chrome/browser/safe_browsing",
      "//chrome/browser/safe_browsing:advanced_protection",
      "//chrome/browser/search",
      "//chrome/browser/search_engines",
+diff --git a/chrome/browser/safe_browsing/BUILD.gn b/chrome/browser/safe_browsing/BUILD.gn
+index ca3749b7d47f3cea76cb1e9203f7fa16898f53bf..a5ec5d7ad21565d3472dd4f72bf32f69318f1a19 100644
 --- a/chrome/browser/safe_browsing/BUILD.gn
 +++ b/chrome/browser/safe_browsing/BUILD.gn
-@@ -108,6 +108,9 @@ static_library("safe_browsing") {
+@@ -110,6 +110,9 @@ static_library("safe_browsing") {
    ]
    }
    deps = []

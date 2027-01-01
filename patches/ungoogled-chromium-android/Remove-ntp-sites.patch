@@ -8,6 +8,8 @@ date: Fri, 30 Oct 2026
  components/ntp_tiles/resources/default_popular_sites.json |   30 ++------------
  1 file changed, 5 insertions(+), 25 deletions(-)
 
+diff --git a/components/ntp_tiles/resources/default_popular_sites.json b/components/ntp_tiles/resources/default_popular_sites.json
+index 18515acfe6f4d68d7066c3c676aea6bfa6480579..73fb5ed049c6f4a815ee4f6a7d76899841c579ba 100644
 --- a/components/ntp_tiles/resources/default_popular_sites.json
 +++ b/components/ntp_tiles/resources/default_popular_sites.json
 @@ -1,23 +1,8 @@

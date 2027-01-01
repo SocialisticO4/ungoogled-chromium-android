@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/component_updater/registration.cc b/chrome/browser/component_updater/registration.cc
+index 558b8681f7dcc4ed2109cda187fb45961788987d..b48a3a7495cdbf40bc41d0d0b4ebc393f48e6288 100644
 --- a/chrome/browser/component_updater/registration.cc
 +++ b/chrome/browser/component_updater/registration.cc
-@@ -201,7 +201,6 @@ void RegisterComponentsForUpdate() {
+@@ -192,7 +192,6 @@ void RegisterComponentsForUpdate() {
  #endif  // !BUILDFLAG(IS_ANDROID)
  
  #if BUILDFLAG(IS_ANDROID)
@@ -10,9 +12,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
  #endif  // BUIDLFLAG(IS_ANDROID)
  
  
+diff --git a/chrome/browser/interstitials/chrome_settings_page_helper.cc b/chrome/browser/interstitials/chrome_settings_page_helper.cc
+index 86a8824bfc0d920613ddae35acfb1028ef450f6e..390ac7a38833337dcad3724e158f44041f0f820a 100644
 --- a/chrome/browser/interstitials/chrome_settings_page_helper.cc
 +++ b/chrome/browser/interstitials/chrome_settings_page_helper.cc
-@@ -33,9 +33,6 @@ ChromeSettingsPageHelper::CreateChromeSe
+@@ -33,9 +33,6 @@ ChromeSettingsPageHelper::CreateChromeSettingsPageHelper() {
  void ChromeSettingsPageHelper::OpenEnhancedProtectionSettings(
      content::WebContents* web_contents) const {
  #if BUILDFLAG(IS_ANDROID)
@@ -22,7 +26,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  #else
    // In rare circumstances, this happens outside of a Browser, better ignore
    // than crash.
-@@ -70,8 +67,6 @@ void ChromeSettingsPageHelper::OpenEnhan
+@@ -70,8 +67,6 @@ void ChromeSettingsPageHelper::OpenEnhancedProtectionSettingsWithIph(
  #if BUILDFLAG(IS_ANDROID)
  void ChromeSettingsPageHelper::OpenAdvancedProtectionSettings(
      content::WebContents& web_contents) {
@@ -31,9 +35,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  #endif  // BUILDFLAG(IS_ANDROID)
  
+diff --git a/chrome/browser/notifications/notification_platform_bridge_android.cc b/chrome/browser/notifications/notification_platform_bridge_android.cc
+index 0621d77933614bd49fe3dc320257bf91c402eeab..952f15c555f9ed869ed3821aaf0bef3d2de33983 100644
 --- a/chrome/browser/notifications/notification_platform_bridge_android.cc
 +++ b/chrome/browser/notifications/notification_platform_bridge_android.cc
-@@ -485,12 +485,6 @@ void NotificationPlatformBridgeAndroid::
+@@ -485,12 +485,6 @@ void NotificationPlatformBridgeAndroid::AlwaysAllowNotifications(
        base::Value(
            base::DictValue().Set(safe_browsing::kIsAllowlistedByUserKey, true)));
  

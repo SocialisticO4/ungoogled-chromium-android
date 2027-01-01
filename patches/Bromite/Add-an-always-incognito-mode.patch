@@ -9,6 +9,8 @@ clicked links to launch as incognito.
 Make sure initial incognito status is correctly recognized.
 Enable incognito custom tabs and fix crashes for incognito/custom tab intents (credits to @uazo)
 ---
+diff --git a/chrome/android/chrome_java_sources.gni b/chrome/android/chrome_java_sources.gni
+index d93b36d8005a3cd35873f00b5bd614014e97f395..3bc7b213d00f989dc0b79531fe189083c880a74a 100644
 --- a/chrome/android/chrome_java_sources.gni
 +++ b/chrome/android/chrome_java_sources.gni
 @@ -8,6 +8,7 @@ chrome_java_sources = [
@@ -19,6 +21,8 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
    "java/src/org/chromium/chrome/browser/AppHooks.java",
    "java/src/org/chromium/chrome/browser/AutofillOptionsLauncher.java",
    "java/src/org/chromium/chrome/browser/BrowserExitReasonTracker.java",
+diff --git a/chrome/android/java/res/xml/privacy_preferences.xml b/chrome/android/java/res/xml/privacy_preferences.xml
+index 4326f39433f3260eb9000e798b836ec5ede2c596..46935ed6b3bcd8eddba28b836fb8fc4b15305524 100644
 --- a/chrome/android/java/res/xml/privacy_preferences.xml
 +++ b/chrome/android/java/res/xml/privacy_preferences.xml
 @@ -52,6 +52,12 @@ found in the LICENSE file.
@@ -34,6 +38,9 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
      <org.chromium.components.browser_ui.settings.ChromeBasePreferenceCategory
          android:key="security_section"
        android:title="@string/security_section_title" />
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/AlwaysIncognitoLinkInterceptor.java b/chrome/android/java/src/org/chromium/chrome/browser/AlwaysIncognitoLinkInterceptor.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..382419250941530313d88bfe06416febd0f4171e
 --- /dev/null
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/AlwaysIncognitoLinkInterceptor.java
 @@ -0,0 +1,75 @@
@@ -112,9 +119,11 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
 +        }
 +    }
 +}
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabmodel/ChromeTabCreator.java b/chrome/android/java/src/org/chromium/chrome/browser/tabmodel/ChromeTabCreator.java
+index e8dd485f6d446b43c79be8de01004fdb57a9d58e..11464a2537b5a854d5b2eb6a76dcbfdeb786a841 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tabmodel/ChromeTabCreator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tabmodel/ChromeTabCreator.java
-@@ -35,6 +35,8 @@ import org.chromium.chrome.browser.tab.T
+@@ -35,6 +35,8 @@ import org.chromium.chrome.browser.tab.Tab;
  import org.chromium.chrome.browser.tab.TabAssociatedApp;
  import org.chromium.chrome.browser.tab.TabBuilder;
  import org.chromium.chrome.browser.tab.TabCreationState;
@@ -123,7 +132,7 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
  import org.chromium.chrome.browser.tab.TabDelegateFactory;
  import org.chromium.chrome.browser.tab.TabId;
  import org.chromium.chrome.browser.tab.TabLaunchType;
-@@ -73,6 +75,7 @@ public class ChromeTabCreator implements
+@@ -73,6 +75,7 @@ public class ChromeTabCreator implements TabCreator, NeedsTabModel, NeedsTabMode
      private final Supplier<TabDelegateFactory> mTabDelegateFactorySupplier;
      private final OneshotSupplier<ProfileProvider> mProfileProviderSupplier;
      protected final boolean mIncognito;
@@ -131,7 +140,7 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
      protected final AsyncTabParamsManager mAsyncTabParamsManager;
      private final Supplier<@Nullable TabModelSelector> mTabModelSelectorSupplier;
      private final Supplier<@Nullable CompositorViewHolder> mCompositorViewHolderSupplier;
-@@ -94,6 +97,7 @@ public class ChromeTabCreator implements
+@@ -94,6 +97,7 @@ public class ChromeTabCreator implements TabCreator, NeedsTabModel, NeedsTabMode
          mTabDelegateFactorySupplier = tabDelegateFactory;
          mProfileProviderSupplier = profileProviderSupplier;
          mIncognito = incognito;
@@ -139,7 +148,7 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
          mAsyncTabParamsManager = asyncTabParamsManager;
          mTabModelSelectorSupplier = tabModelSelectorSupplier;
          mCompositorViewHolderSupplier = compositorViewHolderSupplier;
-@@ -467,6 +471,7 @@ public class ChromeTabCreator implements
+@@ -500,6 +504,7 @@ public class ChromeTabCreator implements TabCreator, NeedsTabModel, NeedsTabMode
              if (creationState == TabCreationState.LIVE_IN_FOREGROUND && !openInForeground) {
                  creationState = TabCreationState.LIVE_IN_BACKGROUND;
              }
@@ -147,6 +156,8 @@ Enable incognito custom tabs and fix crashes for incognito/custom tab intents (c
              mTabModel.addTab(tab, position, type, creationState);
              mAsyncTabParamsManager.remove(assignedTabId);
              return tab;
+diff --git a/chrome/browser/ui/android/strings/android_chrome_strings.grd b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+index 8a557aa3483f52535b8d10065e83c54529c65f1f..41ecb2c0697d9eb39e2ee66a3ccb8824958a9b30 100644
 --- a/chrome/browser/ui/android/strings/android_chrome_strings.grd
 +++ b/chrome/browser/ui/android/strings/android_chrome_strings.grd
 @@ -368,6 +368,12 @@ CHAR_LIMIT guidelines:

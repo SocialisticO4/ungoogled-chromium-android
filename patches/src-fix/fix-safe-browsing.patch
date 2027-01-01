@@ -22,6 +22,8 @@ dependency.
  chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/StandardProtectionSettingsFragment.java     |    5 
  8 files changed
 
+diff --git a/android_webview/browser/aw_browser_context.cc b/android_webview/browser/aw_browser_context.cc
+index c698b7186f03dca41c6c9aeee822d31cddcb4928..96897ed0ed6d83569c7ff84f1109592d1129441d 100644
 --- a/android_webview/browser/aw_browser_context.cc
 +++ b/android_webview/browser/aw_browser_context.cc
 @@ -82,7 +82,6 @@
@@ -32,7 +34,7 @@ dependency.
  #include "components/url_formatter/url_fixer.h"
  #include "components/user_prefs/user_prefs.h"
  #include "components/visitedlink/browser/partitioned_visitedlink_writer.h"
-@@ -277,7 +276,6 @@ base::FilePath AwBrowserContext::GetCook
+@@ -277,7 +276,6 @@ base::FilePath AwBrowserContext::GetCookieStorePath() {
  
  // static
  void AwBrowserContext::RegisterPrefs(PrefRegistrySimple* registry) {
@@ -40,6 +42,8 @@ dependency.
  
    // Register to persist the latest prefetch info, ensuring `AwPrefetchManager`
    // can initialize `PrePrefetchService` with these as optimization hints for
+diff --git a/android_webview/browser/safe_browsing/aw_safe_browsing_blocking_page.cc b/android_webview/browser/safe_browsing/aw_safe_browsing_blocking_page.cc
+index 32f6c6528ba727ed335e496626dc22f14397b216..5c8115a98a2cf73be54da06462ff643416b2ff6e 100644
 --- a/android_webview/browser/safe_browsing/aw_safe_browsing_blocking_page.cc
 +++ b/android_webview/browser/safe_browsing/aw_safe_browsing_blocking_page.cc
 @@ -20,7 +20,6 @@
@@ -50,7 +54,7 @@ dependency.
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/security_interstitials/content/security_interstitial_controller_client.h"
  #include "components/security_interstitials/content/settings_page_helper.h"
-@@ -109,16 +108,16 @@ AwSafeBrowsingBlockingPage* AwSafeBrowsi
+@@ -109,16 +108,16 @@ AwSafeBrowsingBlockingPage* AwSafeBrowsingBlockingPage::CreateBlockingPage(
    BaseSafeBrowsingErrorUI::SBErrorDisplayOptions display_options =
        BaseSafeBrowsingErrorUI::SBErrorDisplayOptions(
            IsMainPageResourceLoadPending(unsafe_resources),
@@ -73,9 +77,11 @@ dependency.
            "cpn_safe_browsing_wv");  // help_center_article_link
  
    ErrorUiType errorType =
+diff --git a/chrome/browser/preferences/BUILD.gn b/chrome/browser/preferences/BUILD.gn
+index b79638418e6d3fc5cc5df922d7a1e5408392dd65..b44f5ebd1c77262ad4a1312eaa62272839edf3f3 100644
 --- a/chrome/browser/preferences/BUILD.gn
 +++ b/chrome/browser/preferences/BUILD.gn
-@@ -72,7 +72,6 @@ java_cpp_strings("java_pref_names_srcjar
+@@ -71,7 +71,6 @@ java_cpp_strings("java_pref_names_srcjar") {
      "//components/payments/core/payment_prefs.h",
      "//components/policy/core/common/policy_pref_names.h",
      "//components/privacy_sandbox/privacy_sandbox_prefs.h",
@@ -83,6 +89,8 @@ dependency.
      "//components/safety_check/safety_check_pref_names.h",
      "//components/saved_tab_groups/public/pref_names.h",
      "//components/supervised_user/core/common/pref_names.h",
+diff --git a/chrome/browser/safe_browsing/android/BUILD.gn b/chrome/browser/safe_browsing/android/BUILD.gn
+index 99180431f099207f44ce9d704873b202864cf79b..ef138787b95d923d6b3d43df69af81d1125aa86b 100644
 --- a/chrome/browser/safe_browsing/android/BUILD.gn
 +++ b/chrome/browser/safe_browsing/android/BUILD.gn
 @@ -254,7 +254,6 @@ android_resources("java_resources") {
@@ -93,6 +101,8 @@ dependency.
      "//components/safe_browsing/core/common/safe_browsing_settings_metrics.h",
    ]
  }
+diff --git a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/SafeBrowsingBridge.java b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/SafeBrowsingBridge.java
+index 6ff48e4ce4390f07d2d947f1a08e2cb4c255495d..9c28a054f996efc497f04fb6c5c2aa7c446bd0b4 100644
 --- a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/SafeBrowsingBridge.java
 +++ b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/SafeBrowsingBridge.java
 @@ -64,7 +64,7 @@ public final class SafeBrowsingBridge {
@@ -126,9 +136,11 @@ dependency.
  
          void enableSafeBrowsingSettingSetLocallyPref(@JniType("Profile*") Profile profile);
  
+diff --git a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/RadioButtonGroupSafeBrowsingPreference.java b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/RadioButtonGroupSafeBrowsingPreference.java
+index 172f9a69ea115432c5f071201f13ab2787a90d92..b8c2e23dc8ffd2f60d9e597ae79a2190a3cd9611 100644
 --- a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/RadioButtonGroupSafeBrowsingPreference.java
 +++ b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/RadioButtonGroupSafeBrowsingPreference.java
-@@ -18,7 +18,6 @@ import androidx.preference.PreferenceVie
+@@ -18,7 +18,6 @@ import androidx.preference.PreferenceViewHolder;
  import org.chromium.build.annotations.Initializer;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.chrome.browser.safe_browsing.SafeBrowsingBridge;
@@ -136,7 +148,7 @@ dependency.
  import org.chromium.chrome.browser.safe_browsing.metrics.SettingsAccessPoint;
  import org.chromium.components.browser_ui.settings.ContainedRadioButtonGroupPreference;
  import org.chromium.components.browser_ui.settings.ManagedPreferenceDelegate;
-@@ -47,7 +46,7 @@ public class RadioButtonGroupSafeBrowsin
+@@ -47,7 +46,7 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
           * Notify that details of a Safe Browsing mode are requested.
           * @param safeBrowsingState The Safe Browsing mode that is requested for more details.
           */
@@ -145,7 +157,7 @@ dependency.
      }
  
      private static final int HIGHLIGHT_ANIMATION_DELAY_MS = 3000;
-@@ -56,7 +55,7 @@ public class RadioButtonGroupSafeBrowsin
+@@ -56,7 +55,7 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
      private RadioButtonWithDescriptionAndAuxButton mEnhancedProtection;
      private RadioButtonWithDescriptionAndAuxButton mStandardProtection;
      private RadioButtonWithDescription mNoProtection;
@@ -154,7 +166,7 @@ dependency.
      private @SettingsAccessPoint int mAccessPoint;
      private OnSafeBrowsingModeDetailsRequested mSafeBrowsingModeDetailsRequestedListener;
  
-@@ -73,7 +72,7 @@ public class RadioButtonGroupSafeBrowsin
+@@ -73,7 +72,7 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
       * @param accessPoint Where this preference was triggered to be created.
       */
      public void init(
@@ -163,7 +175,7 @@ dependency.
          mSafeBrowsingState = safeBrowsingState;
          mAccessPoint = accessPoint;
      }
-@@ -81,11 +80,11 @@ public class RadioButtonGroupSafeBrowsin
+@@ -81,11 +80,11 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
      @Override
      public void onCheckedChanged(RadioGroup group, int checkedId) {
          if (checkedId == mEnhancedProtection.getId()) {
@@ -178,7 +190,7 @@ dependency.
          } else {
              assert false : "Should not be reached.";
          }
-@@ -160,10 +159,10 @@ public class RadioButtonGroupSafeBrowsin
+@@ -160,10 +159,10 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
                  : "The listener should be set if the aux button is clickable.";
          if (clickedButtonId == mEnhancedProtection.getId()) {
              mSafeBrowsingModeDetailsRequestedListener.onSafeBrowsingModeDetailsRequested(
@@ -191,7 +203,7 @@ dependency.
          } else {
              assert false : "Should not be reached.";
          }
-@@ -200,14 +199,14 @@ public class RadioButtonGroupSafeBrowsin
+@@ -200,14 +199,14 @@ public class RadioButtonGroupSafeBrowsingPreference extends ContainedRadioButton
       * @param checkedState Set the radio button of checkedState to checked, and set the radio
       *         buttons of other states to unchecked.
       */
@@ -211,9 +223,11 @@ dependency.
          return mSafeBrowsingState;
      }
  
+diff --git a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/SafeBrowsingSettingsFragment.java b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/SafeBrowsingSettingsFragment.java
+index 89dae32acc243948c2e079f28200b12a4e818fa0..be38f3ac7066631a575ff6554adb59c7cbaa27b9 100644
 --- a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/SafeBrowsingSettingsFragment.java
 +++ b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/SafeBrowsingSettingsFragment.java
-@@ -20,7 +20,6 @@ import org.chromium.chrome.browser.prefe
+@@ -20,7 +20,6 @@ import org.chromium.chrome.browser.preferences.ChromePreferenceKeys;
  import org.chromium.chrome.browser.preferences.ChromeSharedPreferences;
  import org.chromium.chrome.browser.profiles.Profile;
  import org.chromium.chrome.browser.safe_browsing.SafeBrowsingBridge;
@@ -221,7 +235,7 @@ dependency.
  import org.chromium.chrome.browser.safe_browsing.metrics.SettingsAccessPoint;
  import org.chromium.chrome.browser.safe_browsing.metrics.UserAction;
  import org.chromium.chrome.browser.settings.ChromeManagedPreferenceDelegate;
-@@ -45,16 +44,15 @@ public class SafeBrowsingSettingsFragmen
+@@ -45,16 +44,15 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
       * @return A summary that describes the current Safe Browsing state.
       */
      public static String getSafeBrowsingSummaryString(Context context, Profile profile) {
@@ -241,7 +255,7 @@ dependency.
              return context.getString(R.string.prefs_safe_browsing_no_protection_summary);
          } else {
              assert false : "Should not be reached";
-@@ -100,16 +98,16 @@ public class SafeBrowsingSettingsFragmen
+@@ -100,16 +98,16 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
      }
  
      @Override
@@ -261,7 +275,7 @@ dependency.
              SettingsNavigationFactory.createSettingsNavigation(requireContext())
                      .startSettings(
                              getActivity(),
-@@ -140,15 +138,15 @@ public class SafeBrowsingSettingsFragmen
+@@ -140,15 +138,15 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
      public boolean onPreferenceChange(Preference preference, Object newValue) {
          String key = preference.getKey();
          assert PREF_SAFE_BROWSING.equals(key) : "Unexpected preference key.";
@@ -280,7 +294,7 @@ dependency.
              // The user hasn't confirmed to select no protection, keep the radio button / UI checked
              // state at the currently selected level.
              mSafeBrowsingPreference.setCheckedState(currentState);
-@@ -162,16 +160,16 @@ public class SafeBrowsingSettingsFragmen
+@@ -162,16 +160,16 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
                                      // UI checked state to no protection.
                                      getSafeBrowsingBridge()
                                              .setSafeBrowsingState(
@@ -300,7 +314,7 @@ dependency.
                  ChromeSharedPreferences.getInstance()
                          .writeBoolean(
                                  ChromePreferenceKeys.SETUP_LIST_COMPLETED_KEY_PREFIX.createKey(
-@@ -197,15 +195,15 @@ public class SafeBrowsingSettingsFragmen
+@@ -197,15 +195,15 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
      }
  
      private void recordUserActionHistogramForNewStateClicked(
@@ -320,7 +334,7 @@ dependency.
                  recordUserActionHistogram(UserAction.DISABLE_SAFE_BROWSING_CLICKED);
                  break;
              default:
-@@ -214,12 +212,12 @@ public class SafeBrowsingSettingsFragmen
+@@ -214,12 +212,12 @@ public class SafeBrowsingSettingsFragment extends SafeBrowsingSettingsFragmentBa
      }
  
      private void recordUserActionHistogramForStateDetailsClicked(
@@ -336,9 +350,11 @@ dependency.
                  recordUserActionHistogram(UserAction.STANDARD_PROTECTION_EXPAND_ARROW_CLICKED);
                  break;
              default:
+diff --git a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/StandardProtectionSettingsFragment.java b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/StandardProtectionSettingsFragment.java
+index cc24b7baab39a4da9b60b6e7f0fe40840ca1c3f5..5f07071b855af11608c95488fcf96fcf9946139c 100644
 --- a/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/StandardProtectionSettingsFragment.java
 +++ b/chrome/browser/safe_browsing/android/java/src/org/chromium/chrome/browser/safe_browsing/settings/StandardProtectionSettingsFragment.java
-@@ -13,7 +13,6 @@ import org.chromium.build.annotations.In
+@@ -13,7 +13,6 @@ import org.chromium.build.annotations.Initializer;
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.chrome.browser.flags.ChromeFeatureList;
@@ -346,7 +362,7 @@ dependency.
  import org.chromium.chrome.browser.settings.ChromeManagedPreferenceDelegate;
  import org.chromium.chrome.browser.settings.search.ChromeBaseSearchIndexProvider;
  import org.chromium.components.browser_ui.settings.ChromeSwitchPreference;
-@@ -60,9 +59,9 @@ public class StandardProtectionSettingsF
+@@ -60,9 +59,9 @@ public class StandardProtectionSettingsFragment extends SafeBrowsingSettingsFrag
       * forced enabled in ENHANCED_PROTECTION mode and forced disabled in NO_SAFE_BROWSING mode.
       */
      private void updateExtendedReportingPreferences() {

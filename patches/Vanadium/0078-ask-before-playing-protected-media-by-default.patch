@@ -7,6 +7,8 @@ Subject: [PATCH] ask before playing protected media by default
   components/content_settings/core/browser/content_settings_registry.cc | 2 +-
   1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/components/content_settings/core/browser/content_settings_registry.cc b/components/content_settings/core/browser/content_settings_registry.cc
+index 0a6c3ec0969588ee03f3fcfe91ab2339a6a0ec12..d9e4f8beec70be43c68f06b2737a1856a89f6ed4 100644
 --- a/components/content_settings/core/browser/content_settings_registry.cc
 +++ b/components/content_settings/core/browser/content_settings_registry.cc
 @@ -217,7 +217,7 @@ void ContentSettingsRegistry::Init() {

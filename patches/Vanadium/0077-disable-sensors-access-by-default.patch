@@ -7,6 +7,8 @@ Subject: [PATCH] disable sensors access by default
   components/content_settings/core/browser/content_settings_registry.cc | 2 +-
   1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/components/content_settings/core/browser/content_settings_registry.cc b/components/content_settings/core/browser/content_settings_registry.cc
+index 7857beaf61f4c83ff6d47350d305823cf14b11ce..0a6c3ec0969588ee03f3fcfe91ab2339a6a0ec12 100644
 --- a/components/content_settings/core/browser/content_settings_registry.cc
 +++ b/components/content_settings/core/browser/content_settings_registry.cc
 @@ -338,7 +338,7 @@ void ContentSettingsRegistry::Init() {

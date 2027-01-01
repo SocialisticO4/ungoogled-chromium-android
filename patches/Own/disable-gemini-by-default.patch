@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index 88285734a05d949928bc52475a639da01abbef67..5c20cac80ffa856234ea45a5ba0a141de30efa21 100644
 --- a/chrome/browser/chrome_browser_field_trials.cc
 +++ b/chrome/browser/chrome_browser_field_trials.cc
-@@ -303,11 +303,6 @@ void ChromeBrowserFieldTrials::RegisterF
+@@ -304,11 +304,6 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
    // TODO(crbug.com/545760718): Remove when rollout is complete to all form
    // factors.
    feature_overrides.EnableFeature(chrome::android::kEnableAndroidSidePanel);
@@ -14,9 +16,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
    // As of writing, the only devices that can make use of browsing history
    // donation are desktop devices.
+diff --git a/chrome/common/chrome_features.cc b/chrome/common/chrome_features.cc
+index ab374d05e2327b812ff906c9d36a71c2e9e8248e..c6780eb9b5ad1fdae7a83f32d69677d7c949151b 100644
 --- a/chrome/common/chrome_features.cc
 +++ b/chrome/common/chrome_features.cc
-@@ -526,8 +526,7 @@ BASE_FEATURE(kGlicMessageFirstFre, base:
+@@ -539,8 +539,7 @@ BASE_FEATURE(kGlicMessageFirstFre, base::FEATURE_DISABLED_BY_DEFAULT);
  // kill-switch for Glic and can be used in the future to handle unsupported
  // Chrome versions.
  BASE_FEATURE(kGlic,

@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/signin/internal/identity_manager/profile_oauth2_token_service_delegate_android.cc b/components/signin/internal/identity_manager/profile_oauth2_token_service_delegate_android.cc
+index 5cf360c35b72506c8fd5c95bd7288b4e7f479a5b..bcf7232704ffdc44b7b18d68f335f3fad57237a1 100644
 --- a/components/signin/internal/identity_manager/profile_oauth2_token_service_delegate_android.cc
 +++ b/components/signin/internal/identity_manager/profile_oauth2_token_service_delegate_android.cc
-@@ -246,7 +246,9 @@ void ProfileOAuth2TokenServiceDelegateAn
+@@ -246,7 +246,9 @@ void ProfileOAuth2TokenServiceDelegateAndroid::
    // should always be true, as `SigninManagerImpl depends on IdentityManager,
    // which in turn triggers loading tokens in its creation process. This check
    // ensures that this invariant doesn't change in the future.

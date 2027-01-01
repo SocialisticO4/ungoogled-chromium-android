@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/safe_browsing/core/common/BUILD.gn b/components/safe_browsing/core/common/BUILD.gn
+index ef7c46bd94753f74f2bf2baac9dbae1d706e16ff..dbb3f517bf2ceee5154e577b0f550c04e23e14f5 100644
 --- a/components/safe_browsing/core/common/BUILD.gn
 +++ b/components/safe_browsing/core/common/BUILD.gn
 @@ -5,8 +5,22 @@

@@ -1,21 +1,9 @@
 name: 'Build stage'
-description: 'One relay stage: reclaim disk, restore the tree, build within a time budget, save the tree or release'
+description: 'One part of the relay: reclaim disk, restore the tree, build within a time budget, save the tree or the APK'
 
 inputs:
   architecture:
     required: true
-  chromium_source:
-    required: true
-  source_run_id:
-    required: false
-    default: ''
-  threads:
-    required: false
-    default: '0'
-  keystore_b64:
-    required: false
-  keystore_pass:
-    required: false
 
 outputs:
   status:
@@ -35,7 +23,6 @@ runs:
       env:
         UGC_WORK: /mnt/ugc
         ARCH: ${{ inputs.architecture }}
-        SOURCE_RUN_ID: ${{ inputs.source_run_id }}
         GH_TOKEN: ${{ github.token }}
       run: .github/scripts/hosted-import.sh
 
@@ -45,13 +32,9 @@ runs:
       env:
         UGC_WORK: /mnt/ugc
         NINJA_TIMEOUT: '16200s'
-        NINJA_JOBS: ${{ inputs.threads }}
         DEBIAN_FRONTEND: noninteractive
-        CHROMIUM_SOURCE: ${{ inputs.chromium_source == 'github' && 'https://github.com/chromium/chromium.git' || 'https://chromium.googlesource.com/chromium/src.git' }}
-      run: >
-        .github/scripts/hosted-build.sh --install-deps --resume
-        --arch "${{ inputs.architecture }}"
-        --target chrome_modern_target
+        ARCH: ${{ inputs.architecture }}
+      run: .github/scripts/hosted-build.sh --install-deps --resume --arch "$ARCH" --target chrome_apk_target
 
     - name: Pack build tree
       if: steps.build.outputs.status == 'running'
@@ -66,47 +49,27 @@ runs:
       with:
         name: build-tree-${{ inputs.architecture }}
         path: build-tree.tar.zst
-        retention-days: 1
+        retention-days: 3
         overwrite: true
         compression-level: 0
 
-    - name: Stage keystore from secrets
+    - name: Collect the APK
       if: steps.build.outputs.status == 'completed'
       shell: bash
       env:
-        KEYSTORE_B64: ${{ inputs.keystore_b64 }}
-        KEYSTORE_PASS: ${{ inputs.keystore_pass }}
+        ARCH: ${{ inputs.architecture }}
       run: |
-        if [ -n "${KEYSTORE_B64:-}" ]; then
-          mkdir -p "$RUNNER_TEMP/ks"
-          chmod 700 "$RUNNER_TEMP/ks"
-          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ks/release.jks"
-          printf '%s' "$KEYSTORE_PASS" > "$RUNNER_TEMP/ks/pass"
-          chmod 600 "$RUNNER_TEMP/ks"/*
-          echo "UGC_KEYSTORE=$RUNNER_TEMP/ks/release.jks"   >> "$GITHUB_ENV"
-          echo "UGC_KEYSTORE_PASSFILE=$RUNNER_TEMP/ks/pass" >> "$GITHUB_ENV"
-        fi
+        mkdir -p unsigned
+        cp /mnt/ugc/src/out/Default/apks/ChromePublic.apk "unsigned/ChromePublic_$ARCH.apk"
+        cp /mnt/ugc/src/out/Default/apks/ChromePublic.apk.mapping "unsigned/ChromePublic_$ARCH.apk.mapping" || echo "no mapping file"
+        ls -lh unsigned
 
-    - name: Sign and assemble
-      if: steps.build.outputs.status == 'completed'
-      shell: bash
-      run: |
-        cd /mnt/ugc
-        build/release.sh "${{ inputs.architecture }}"
-        . ./.build_config
-        echo "UGC_VERSION=${chromium_version}-${ungoogled_chromium_android_revision}" >> "$GITHUB_ENV"
-
-    - name: Remove staged keystore
-      if: always()
-      shell: bash
-      run: rm -rf "$RUNNER_TEMP/ks"
-
-    - name: Upload release
+    - name: Hand over the APK
       if: steps.build.outputs.status == 'completed'
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       with:
-        name: release-${{ inputs.architecture }}
-        path: /mnt/ugc/releases/${{ env.UGC_VERSION }}/
+        name: unsigned-${{ inputs.architecture }}
+        path: unsigned/
         retention-days: 14
         overwrite: true
         compression-level: 0

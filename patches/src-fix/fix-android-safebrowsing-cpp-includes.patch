@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/download/chrome_download_manager_delegate.cc b/chrome/browser/download/chrome_download_manager_delegate.cc
+index 5b19ad2f2e492014109cbad2ff56c8636a14557f..5f4506a9f89234adccf2aeae73ae680b0e2b16db 100644
 --- a/chrome/browser/download/chrome_download_manager_delegate.cc
 +++ b/chrome/browser/download/chrome_download_manager_delegate.cc
 @@ -3,6 +3,7 @@
@@ -10,6 +12,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  #include <algorithm>
  #include <memory>
+diff --git a/chrome/browser/download/download_target_determiner.cc b/chrome/browser/download/download_target_determiner.cc
+index 26da5aecde3a31e4c44cf5afc7729ff62e08e27f..40b7edc16937791417a7ba80f73d636164793d50 100644
 --- a/chrome/browser/download/download_target_determiner.cc
 +++ b/chrome/browser/download/download_target_determiner.cc
 @@ -3,6 +3,7 @@
@@ -20,6 +24,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  #include <optional>
  #include <string>
+diff --git a/chrome/browser/download/download_ui_safe_browsing_util.cc b/chrome/browser/download/download_ui_safe_browsing_util.cc
+index 4e4f79792e7b971a252523a95579cde680743766..a8d2efb6452bf4f004b8a19f1d52b19043ea0415 100644
 --- a/chrome/browser/download/download_ui_safe_browsing_util.cc
 +++ b/chrome/browser/download/download_ui_safe_browsing_util.cc
 @@ -3,6 +3,8 @@
@@ -31,6 +37,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  #include "base/metrics/histogram_functions.h"
  #include "base/strings/stringprintf.h"
+diff --git a/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc b/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
+index 369292ac31fef73b364458ef45c1432ae732383e..b03385f77575ff84710b8f7539f1448dcdc9b554 100644
 --- a/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
 +++ b/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
 @@ -3,6 +3,7 @@
@@ -41,6 +49,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  #include <algorithm>
  #include <iterator>
+diff --git a/chrome/browser/interstitials/enterprise_util.cc b/chrome/browser/interstitials/enterprise_util.cc
+index 7483861be9f42c14eeac8d8bb348c12e45b6e283..816c45c6b5a7adae785aa06b0bfc2cc2138aefe6 100644
 --- a/chrome/browser/interstitials/enterprise_util.cc
 +++ b/chrome/browser/interstitials/enterprise_util.cc
 @@ -3,6 +3,7 @@
@@ -50,7 +60,9 @@ author: bearinmindcat <bearincrypto@gmail.com>
 +#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  
  #include "chrome/browser/profiles/profile.h"
- #include "chrome/browser/safe_browsing/safe_browsing_navigation_observer_manager_factory.h"
+ #include "chrome/browser/safe_browsing/navigation_observer/safe_browsing_navigation_observer_manager_factory.h"
+diff --git a/chrome/browser/profiles/profile_avatar_downloader.cc b/chrome/browser/profiles/profile_avatar_downloader.cc
+index 5c1dddf9ffcffaca47a4dd78052010c6fd0a23b3..44554c377f1c5cd8b461e7aa753b2447163bddc7 100644
 --- a/chrome/browser/profiles/profile_avatar_downloader.cc
 +++ b/chrome/browser/profiles/profile_avatar_downloader.cc
 @@ -3,6 +3,7 @@

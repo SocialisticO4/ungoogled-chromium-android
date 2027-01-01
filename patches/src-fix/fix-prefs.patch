@@ -7,9 +7,11 @@ Subject: fix build error with prefs.h
  chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/FullscreenSigninPromoLauncher.java |    3 +--
  2 files changed, 1 insertion(+), 3 deletions(-)
 
+diff --git a/chrome/browser/preferences/BUILD.gn b/chrome/browser/preferences/BUILD.gn
+index 5e4abb19e0d641707ef70253615f96d27f1fd3e2..b79638418e6d3fc5cc5df922d7a1e5408392dd65 100644
 --- a/chrome/browser/preferences/BUILD.gn
 +++ b/chrome/browser/preferences/BUILD.gn
-@@ -75,7 +75,6 @@ java_cpp_strings("java_pref_names_srcjar
+@@ -74,7 +74,6 @@ java_cpp_strings("java_pref_names_srcjar") {
      "//components/safe_browsing/core/common/safe_browsing_prefs.h",
      "//components/safety_check/safety_check_pref_names.h",
      "//components/saved_tab_groups/public/pref_names.h",
@@ -17,9 +19,11 @@ Subject: fix build error with prefs.h
      "//components/supervised_user/core/common/pref_names.h",
      "//components/translate/core/browser/translate_pref_names.h",
      "//components/unified_consent/pref_names.cc",
+diff --git a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/FullscreenSigninPromoLauncher.java b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/FullscreenSigninPromoLauncher.java
+index e4bb304b9d434dc0144ee7348e51a6e3c199ab09..c7dd5248460f70cbf094293e95d71844d6a65e59 100644
 --- a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/FullscreenSigninPromoLauncher.java
 +++ b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/FullscreenSigninPromoLauncher.java
-@@ -247,8 +247,7 @@ public final class FullscreenSigninPromo
+@@ -245,8 +245,7 @@ public final class FullscreenSigninPromoLauncher {
              return false;
          }
  

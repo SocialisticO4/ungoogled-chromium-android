@@ -7,9 +7,11 @@ Subject: [PATCH 23/73] disable showing popular sites by default
  components/ntp_tiles/features.cc |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/components/ntp_tiles/features.cc b/components/ntp_tiles/features.cc
+index ae212679da4d67980c9127362bb293df2162d8e8..0b19d5a084e8e90a176600e6d6ed69417ca743b5 100644
 --- a/components/ntp_tiles/features.cc
 +++ b/components/ntp_tiles/features.cc
-@@ -14,7 +14,7 @@ const char kPopularSitesFieldTrialName[]
+@@ -14,7 +14,7 @@ const char kPopularSitesFieldTrialName[] = "NTPPopularSites";
  
  BASE_FEATURE(kPopularSitesBakedInContentFeature,
               "NTPPopularSitesBakedInContent",

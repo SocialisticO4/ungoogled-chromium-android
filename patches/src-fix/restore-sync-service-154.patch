@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/safe_browsing/BUILD.gn b/chrome/browser/safe_browsing/BUILD.gn
+index a5ec5d7ad21565d3472dd4f72bf32f69318f1a19..1e81398656cc4ccb561d2b06b7dfcfd67afe595b 100644
 --- a/chrome/browser/safe_browsing/BUILD.gn
 +++ b/chrome/browser/safe_browsing/BUILD.gn
-@@ -125,6 +125,7 @@ static_library("safe_browsing") {
+@@ -127,6 +127,7 @@ static_library("safe_browsing") {
    if (is_android) {
      deps += [
        "//chrome/browser/password_manager/android:utils",
@@ -10,9 +12,11 @@ author: bearinmindcat <bearincrypto@gmail.com>
        "//chrome/browser/ui/android/safe_browsing",
        "//chrome/browser/ui/android/tab_model",
        "//components/safe_browsing/android:safe_browsing_api_handler",
+diff --git a/chrome/browser/sync/sync_service_factory.cc b/chrome/browser/sync/sync_service_factory.cc
+index f84ed6e9bb99d717ea6a526098ca182600602ffd..648a9b5e14c1ab844b6b9e61020b4ae7dbab74d7 100644
 --- a/chrome/browser/sync/sync_service_factory.cc
 +++ b/chrome/browser/sync/sync_service_factory.cc
-@@ -313,6 +313,8 @@ syncer::DataTypeController::TypeVector C
+@@ -314,6 +314,8 @@ syncer::DataTypeController::TypeVector CreateChromeControllers(
  
    builder.SetDataTypeStoreService(
        DataTypeStoreServiceFactory::GetForProfile(profile));
@@ -21,7 +25,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
    builder.SetExtensionSyncService(ExtensionSyncService::Get(profile));
-@@ -407,7 +409,114 @@ std::unique_ptr<KeyedService> BuildSyncS
+@@ -408,7 +410,114 @@ std::unique_ptr<KeyedService> BuildSyncService(
      std::optional<syncer::CreateHttpPostProviderFactory>
          create_http_post_provider_factory_for_test,
      content::BrowserContext* context) {
@@ -136,7 +140,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  }
  
  }  // namespace
-@@ -475,6 +584,7 @@ SyncServiceFactory::SyncServiceFactory()
+@@ -477,6 +586,7 @@ SyncServiceFactory::SyncServiceFactory()
    DependsOn(PasswordSenderServiceFactory::GetInstance());
    DependsOn(ProfilePasswordStoreFactory::GetInstance());
  

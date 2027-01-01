@@ -16,6 +16,8 @@ CRX3 magic (Cr24), read at the COMPLETE download observer.
 ---
  1 file changed, 18 insertions(+)
 
+diff --git a/extensions/browser/extension_util.cc b/extensions/browser/extension_util.cc
+index 1547857eb204067c73d1a65e58cc8d1bf3daafe3..64270d6b84be3f448ceac9e4b674d17b2d1c2526 100644
 --- a/extensions/browser/extension_util.cc
 +++ b/extensions/browser/extension_util.cc
 @@ -8,6 +8,7 @@
@@ -26,7 +28,7 @@ CRX3 magic (Cr24), read at the COMPLETE download observer.
  #include "base/no_destructor.h"
  #include "base/strings/string_util.h"
  #include "build/chromeos_buildflags.h"
-@@ -621,6 +622,23 @@ bool IsExtensionDownload(const download:
+@@ -666,6 +667,23 @@ bool IsExtensionDownload(const download::DownloadItem& download_item) {
    if (download_item.GetMimeType() == Extension::kMimeType) {
      return !ShouldDownloadAsRegularFile();
    }

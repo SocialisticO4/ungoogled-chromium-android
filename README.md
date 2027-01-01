@@ -1,14 +1,51 @@
 # ungoogled-chromium-android
 
-Please see [CHANGELOG](CHANGELOG.md) for latest updates.
+Ungoogled Chromium for Android, kept up to date automatically. Every six hours this repository looks for a newer
+[ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium), moves the Android changes to it, builds it
+in the open with GitHub Actions, signs it and publishes it.
 
-*A lightweight approach to removing Google web service dependency*
+It is a community build that continues the work in
+[ungoogled-software/ungoogled-chromium-android](https://github.com/ungoogled-software/ungoogled-chromium-android): same
+name, same package, same changes. It is based on Chromium, the open source browser. It is not Google Chrome and is not
+made or endorsed by Google or by the ungoogled-chromium project.
 
-*Note: this is an **Android** build.*
+## Download
 
-**Help is welcome!**
+* **Most phones:** [ChromePublic_arm64.apk](../../releases/latest/download/ChromePublic_arm64.apk)
+* **Older 32-bit phones:** [ChromePublic_arm.apk](../../releases/latest/download/ChromePublic_arm.apk)
 
-For more information on `ungoogled-chromium`, please visit the original repo: [ungoogled-software/ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium).
+Needs Android 10 or later. Apps that install or update it can read [`latest.json`](latest.json): version, links, sizes,
+checksums and signing certificate.
+
+**Coming from the ungoogled-software build?** Android only updates an app with a copy signed by the same key, and ours is
+different. Export your bookmarks (menu, Bookmarks), uninstall the old copy, install this one, import the bookmarks.
+Open tabs, saved passwords, history and site logins on the phone are lost with the old copy. This is needed once.
+
+**What does not work:** signing in to a Google account in the browser, Google sync, and casting, because every
+Google service is removed.
+
+### Check a download
+
+```
+gh attestation verify ChromePublic_arm64.apk --repo OWNER/REPOSITORY   # as in this page's address
+apksigner verify --print-certs ChromePublic_arm64.apk   # must match signer.sha256
+```
+
+## How updates work
+
+`.github/workflows/update.yml` does the work:
+
+1. **Plan** compares the newest ungoogled-chromium tag with `.build_config`, and `.build_config` with `latest.json`.
+2. **Port** moves `patches/` to the new version with three-way merges (`tools/port.py`) and commits the result.
+3. **Build** compiles each architecture. That takes longer than one job may run, so up to eight jobs hand the tree on.
+4. **Publish** signs the APKs, checks package, version and certificate, and creates the release. Only this job can see
+   the signing key.
+
+If a change cannot be moved automatically or a build fails, the last release stays and an issue labelled
+`needs-attention` says what stopped. This mostly happens when a new major version rewrites code we change. To fix it, run
+`tools/port.py start`, resolve the conflict in the Chromium checkout, `git add`, then `tools/port.py continue` and `export`.
+
+See [CHANGELOG](CHANGELOG.md) for what changed.
 
 ## Content Overview
 
@@ -16,7 +53,6 @@ For more information on `ungoogled-chromium`, please visit the original repo: [u
 * [Differences from ungoogled-chromium](#differences-from-ungoogled-chromium)
 * [Limitations](#limitations)
 * [Platforms and Versions](#platforms-and-versions)
-* [F-Droid](#f-droid)
 * [Building Instructions](#building-instructions)
 * [Reporting and Contributing](#reporting-and-contributing)
 * [Extensions](#extensions)
@@ -76,7 +112,7 @@ In descending order of significance (i.e. most important objective first):
    * Enable split cache and strict site isolation
    * Various compiling time enhancements
 * All Google play and Google service related blobs are removed. This includes Firebase, GCM (Google Cloud Messaging), GMS (Google Mobile Services) and bridge to Google Play.
-* Releases are built for `arm` and `arm64`, plus an `.aab` for `arm64`. There is no `x86` or `x64` build.
+* Releases are built for `arm` and `arm64`. There is no `x86` or `x64` build, and no WebView.
 
 ## Limitations
 
@@ -87,35 +123,14 @@ The enhancements included in ungoogled-chromium **are not to be considered usefu
 Pre-built apks are named as `{BUILD_TARGET}_{CPU_ARCH}.apk`, where:
 * `{BUILD_TARGET}` is `ChromePublic` (previously `ChromeModernPublic` from previous maintainer wchen342), for API >= 29 (Android 10), browser only.
 * `{CPU_ARCH}` is one of `arm` (armeabi-v7a), `arm64` (arm64-v8a).
-* Previous maintainer also built `Trichrome`, `SystemWebView`, `x86` for releases. My builds are currently done local rather than automating through github; if there's enough people requesting further builds I can spend the time to set this up.
 * The [ungoogled-chromium wiki](https://ungoogled-software.github.io/ungoogled-chromium-wiki/), [Cromite documentation](https://github.com/uazo/cromite/tree/master/docs), [Vanadium](https://github.com/GrapheneOS/Vanadium) and the [Bromite wiki](https://github.com/bromite/bromite/wiki) can also be helpful.
-
-## F-Droid
-
-We trialed hosting a self-hosted [F-Droid](https://f-droid.org) repo from this
-repository, but unfortunately without success. The client needs the signed index
-**and** the ~367 MB APK served as a direct HTTP `200` (no redirect). There are
-the following hurdles:
-
-1. **Git branch + Git LFS** — the ~367 MB APK exceeds git's 100 MB per-file
-   limit, so it *requires* Git LFS; but this is a *fork*, and GitHub forks can't
-   store new LFS objects.
-2. **Release assets** — every download URL `302`-redirects to a CDN, and the
-   F-Droid client sets `followRedirects = false` (only a `404` is tolerated), so
-   the repo can't live in release assets.
-3. **Serving the APKs directly** — the only workable route, but it requires an
-   external service to operate; GitHub's direct file hosts
-   (`raw.githubusercontent.com`, Pages, jsDelivr) only serve git-tracked files
-   (~100 MB cap) and can't deliver the APK.
-
-Install the [release APKs](#platforms-and-versions) directly (sideload) instead.
 
 ## Building Instructions
 *This build uses the SDK/NDK/JDK from the gclient checkout. [Android rebuilds](https://github.com/wchen342/android-rebuilds), used by earlier versions, is no longer maintained.*
 
 * Clone this repository
 * Make sure you have enough disk space and memory to build chromium
-* enter repo directory and run `./build.sh`.
+* enter repo directory and run `./build.sh --arch arm64 --target chrome_apk_target`.
 
 Build time dependencies:
 
@@ -258,14 +273,12 @@ For a more customized building process, see building instructions from [the orig
 
 ## Extensions
 
-*The extension support version has been discontinued.* The last version is `88.0.4324.182`. It will still be available for downloading, but no new version will be released.
-
-The extension patches can be found at [chromium-android-extension](https://github.com/wchen342/chromium-android-extension). Anyone interested is welcomed to fork and keeps working on it.
-
-*Re-supporting extensions is being worked on, since many Android browsers now carry extension support.*
+Chromium extensions can be installed from a `.crx` file with developer mode on. Support is experimental: many extensions were written
+for a desktop window and some do not work on a phone.
 
 ## Credits
 
+* [ungoogled-chromium-android](https://github.com/ungoogled-software/ungoogled-chromium-android), its maintainers and contributors
 * [The Chromium Project](https://www.chromium.org/)
 * [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium)
 * [xsmile's fork](https://github.com/xsmile/ungoogled-chromium/tree/android)
@@ -285,3 +298,7 @@ The extension patches can be found at [chromium-android-extension](https://githu
 ## License
 
 See [LICENSE](LICENSE.md).
+
+---
+
+Claude was used to build the automation in this repository and to move the patches to new versions.

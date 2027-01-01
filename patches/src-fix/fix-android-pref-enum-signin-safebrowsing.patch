@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/preferences/BUILD.gn b/chrome/browser/preferences/BUILD.gn
+index b44f5ebd1c77262ad4a1312eaa62272839edf3f3..491805f4863a505dc55a974d49ce442d51c15819 100644
 --- a/chrome/browser/preferences/BUILD.gn
 +++ b/chrome/browser/preferences/BUILD.gn
-@@ -72,7 +72,9 @@ java_cpp_strings("java_pref_names_srcjar
+@@ -71,7 +71,9 @@ java_cpp_strings("java_pref_names_srcjar") {
      "//components/payments/core/payment_prefs.h",
      "//components/policy/core/common/policy_pref_names.h",
      "//components/privacy_sandbox/privacy_sandbox_prefs.h",

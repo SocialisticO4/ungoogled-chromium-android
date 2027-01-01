@@ -1,3 +1,8 @@
+# 159.0.8154.112-1
+* Upstream update
+* Releases are now built, signed and published by GitHub Actions
+* Note: signed with a new key. Uninstall a copy from ungoogled-software first (export your bookmarks before)
+
 # 158.0.8127.88-1
 * Upstream update
 

@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/download/chrome_download_manager_delegate.cc b/chrome/browser/download/chrome_download_manager_delegate.cc
+index 5f4506a9f89234adccf2aeae73ae680b0e2b16db..dd80b0f0497e5a926173d61a8964ad339109147b 100644
 --- a/chrome/browser/download/chrome_download_manager_delegate.cc
 +++ b/chrome/browser/download/chrome_download_manager_delegate.cc
-@@ -1238,7 +1238,8 @@ bool ChromeDownloadManagerDelegate::Shou
+@@ -1240,7 +1240,8 @@ bool ChromeDownloadManagerDelegate::ShouldOpenDownload(
  
  bool ChromeDownloadManagerDelegate::ShouldObfuscateDownload(
      download::DownloadItem* item) {

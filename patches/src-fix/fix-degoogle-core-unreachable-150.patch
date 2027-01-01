@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/crash/core/app/crashpad.cc b/components/crash/core/app/crashpad.cc
+index e0a19767bed056fd21c56c8b8a6b13938f076c03..81a005e30d4b36edef67cfd6efe7620a5be64383 100644
 --- a/components/crash/core/app/crashpad.cc
 +++ b/components/crash/core/app/crashpad.cc
 @@ -2,6 +2,8 @@
@@ -11,6 +13,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  #include "components/crash/core/app/crashpad.h"
  
  #include <stddef.h>
+diff --git a/components/domain_reliability/uploader.cc b/components/domain_reliability/uploader.cc
+index b00efbbe8b8fa385d486cec08c6a3356c65892d6..4eb5b2574eb8b6eda94ab051727c2c5b4303142d 100644
 --- a/components/domain_reliability/uploader.cc
 +++ b/components/domain_reliability/uploader.cc
 @@ -2,6 +2,8 @@
@@ -22,6 +26,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
  #include "components/domain_reliability/uploader.h"
  
  #include <utility>
+diff --git a/components/themes/ntp_background_service.cc b/components/themes/ntp_background_service.cc
+index b6267afb02492bd8e2166df488a48421e6237379..035439afae83e00a11f4a12c45097e5128615c86 100644
 --- a/components/themes/ntp_background_service.cc
 +++ b/components/themes/ntp_background_service.cc
 @@ -2,6 +2,8 @@

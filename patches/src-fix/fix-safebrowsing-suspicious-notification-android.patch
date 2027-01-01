@@ -1,8 +1,10 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/chrome/browser/notifications/persistent_notification_handler.cc b/chrome/browser/notifications/persistent_notification_handler.cc
+index d7ac9b9f2fa40979db0aae01a5391896255b3700..da1e5901501d8c08805d6cc07e733e416ef98f35 100644
 --- a/chrome/browser/notifications/persistent_notification_handler.cc
 +++ b/chrome/browser/notifications/persistent_notification_handler.cc
-@@ -406,26 +406,6 @@ void PersistentNotificationHandler::OnSh
+@@ -406,26 +406,6 @@ void PersistentNotificationHandler::OnShowOriginalNotification(
      const GURL& url,
      const std::string& notification_id,
      Profile* profile) {

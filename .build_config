@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+chrome_apk_target=chrome_public_apk
 chrome_modern_target=chrome_public_bundle
 trichrome_chrome_apk_target=trichrome_chrome_bundle
 trichrome_chrome_64_apk_target=trichrome_chrome_64_bundle
@@ -10,7 +11,7 @@ trichrome_webview_target=trichrome_webview_apk
 trichrome_webview_64_target=trichrome_webview_64_apk
 all=all
 
-chromium_version=158.0.8127.88
-ungoogled_chromium_version=158.0.8127.88
+chromium_version=159.0.8154.112
+ungoogled_chromium_version=159.0.8154.112
 ungoogled_chromium_revision=1
 ungoogled_chromium_android_revision=1

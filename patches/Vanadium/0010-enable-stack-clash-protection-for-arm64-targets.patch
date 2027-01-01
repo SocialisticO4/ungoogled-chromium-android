@@ -7,6 +7,8 @@ Subject: [PATCH] enable stack clash protection for arm64 targets
  build/config/compiler/BUILD.gn | 4 ++++
  1 file changed, 4 insertions(+)
 
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index fae756d57c902acd430fe0b6c4561353f53dcdf4..ddfef9663cbde10f2a32913c416ee28aae0e526c 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -475,6 +475,10 @@ config("compiler") {

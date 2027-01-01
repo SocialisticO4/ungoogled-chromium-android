@@ -10,6 +10,8 @@ Barcode, face and text detection APIs
  services/shape_detection/android/java/src/org/chromium/shape_detection/InterfaceRegistrar.java        | 25 -------------------------
  4 files changed, 52 deletions(-)
 
+diff --git a/services/shape_detection/BUILD.gn b/services/shape_detection/BUILD.gn
+index 1b8fd9998e4106fe63e56432e0ba7e27b1d83513..9637764cc74fa8913481a8e3036231a4171abefa 100644
 --- a/services/shape_detection/BUILD.gn
 +++ b/services/shape_detection/BUILD.gn
 @@ -122,14 +122,9 @@ if (is_android) {
@@ -27,9 +29,11 @@ Barcode, face and text detection APIs
      ]
  
      deps = [
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/BitmapUtils.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/BitmapUtils.java
+index fca4b01ed437db9ef31cbeebef955bae29f80b38..58b88ee0fc05f3e52aaf3d17bb98a86d787d1159 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/BitmapUtils.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/BitmapUtils.java
-@@ -7,8 +7,6 @@ import org.chromium.build.annotations.Nu
+@@ -7,8 +7,6 @@ import org.chromium.build.annotations.NullMarked;
  
  import android.graphics.Bitmap;
  
@@ -53,6 +57,8 @@ Barcode, face and text detection APIs
 -        return new Frame.Builder().setBitmap(bitmap).build();
 -    }
  }
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionProviderImpl.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionProviderImpl.java
+index f29486667e421921cc3f0172e52cf87ad76a6469..3aa72b7930acf2b0fff938321115d0791cf8c418 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionProviderImpl.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/FaceDetectionProviderImpl.java
 @@ -6,7 +6,6 @@ package org.chromium.shape_detection;
@@ -63,7 +69,7 @@ Barcode, face and text detection APIs
  import org.chromium.mojo.bindings.InterfaceRequest;
  import org.chromium.mojo.system.MojoException;
  import org.chromium.shape_detection.mojom.FaceDetection;
-@@ -21,15 +20,6 @@ public class FaceDetectionProviderImpl i
+@@ -21,15 +20,6 @@ public class FaceDetectionProviderImpl implements FaceDetectionProvider {
      @Override
      public void createFaceDetection(
              InterfaceRequest<FaceDetection> request, FaceDetectorOptions options) {
@@ -79,6 +85,8 @@ Barcode, face and text detection APIs
      }
  
      @Override
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/InterfaceRegistrar.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/InterfaceRegistrar.java
+index 18b2b48973d68acac37f79814f1d2cad93ac9072..2026573ab6f5ebcc20f8f6d3025203f6df6bb28f 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/InterfaceRegistrar.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/InterfaceRegistrar.java
 @@ -10,9 +10,6 @@ import org.jni_zero.JNINamespace;

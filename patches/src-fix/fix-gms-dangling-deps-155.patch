@@ -1,5 +1,7 @@
 author: bearinmindcat <bearincrypto@gmail.com>
 
+diff --git a/components/fcm/android/BUILD.gn b/components/fcm/android/BUILD.gn
+index bd6faaa2ae26ae350ca54347a9d5f15e0386c610..a132523e42172608fc60adbefca5b9aec0b47237 100644
 --- a/components/fcm/android/BUILD.gn
 +++ b/components/fcm/android/BUILD.gn
 @@ -11,9 +11,6 @@ generate_jni("jni_headers") {
@@ -12,7 +14,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
      "//base:base_java",
      "//build/android:build_java",
      "//third_party/androidx:androidx_annotation_annotation_java",
-@@ -34,9 +31,6 @@ robolectric_library("components_fcm_juni
+@@ -34,9 +31,6 @@ robolectric_library("components_fcm_junit_tests") {
    ]
    deps = [
      ":fcm_java",
@@ -22,6 +24,8 @@ author: bearinmindcat <bearincrypto@gmail.com>
      "//base:base_java",
      "//base:base_junit_test_support",
      "//third_party/jni_zero:jni_zero_java",
+diff --git a/components/fcm/android/java/src/org/chromium/components/fcm/FcmManager.java b/components/fcm/android/java/src/org/chromium/components/fcm/FcmManager.java
+index 3470f30dfd710877c878b6b940e2de02612dd82e..5736d17094675226da009a6e2b8b83d672589b3a 100644
 --- a/components/fcm/android/java/src/org/chromium/components/fcm/FcmManager.java
 +++ b/components/fcm/android/java/src/org/chromium/components/fcm/FcmManager.java
 @@ -10,13 +10,8 @@ import android.text.TextUtils;
@@ -38,7 +42,7 @@ author: bearinmindcat <bearincrypto@gmail.com>
  import org.chromium.base.ResettersForTesting;
  import org.chromium.base.ThreadUtils;
  import org.chromium.build.annotations.NullMarked;
-@@ -31,20 +26,13 @@ import org.chromium.build.annotations.Nu
+@@ -31,20 +26,13 @@ import org.chromium.build.annotations.Nullable;
   */
  @NullMarked
  public class FcmManager {
@@ -139,12 +143,15 @@ author: bearinmindcat <bearincrypto@gmail.com>
 +        callback.onResult(false);
      }
  }
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 418a4b47c41cafe10f1c47b0a040b127f999a791..db4d55456581f65c91a98856ebc4235c8a4317a7 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -156,24 +156,6 @@ if (!limit_android_deps) {
+@@ -155,24 +155,6 @@ if (!limit_android_deps) {
+     }
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (!defined(playcore_app_update_target)) {
 -    android_aar_prebuilt("com_google_android_play_app_update_java") {
 -      aar_path = "cipd/libs/com_google_android_play_app_update/app-update.aar"
@@ -162,13 +169,14 @@ author: bearinmindcat <bearincrypto@gmail.com>
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    android_aar_prebuilt("com_google_ar_impress_java") {
      aar_path = "cipd/libs/com_google_ar_impress/impress.aar"
-     info_path =
+diff --git a/third_party/android_deps/overrides.gni b/third_party/android_deps/overrides.gni
+index 56347413c57683d395d1dcb37dc121ed292e9a7b..5751043d87130ceb1d43bb214e841a0df5d14f7d 100644
 --- a/third_party/android_deps/overrides.gni
 +++ b/third_party/android_deps/overrides.gni
-@@ -121,10 +121,6 @@ template("define_override_android_deps_t
+@@ -121,10 +121,6 @@ template("define_override_android_deps_targets") {
        preferred_dep = true
        if (defined(playcore_app_update_target)) {
          deps = [ playcore_app_update_target ]

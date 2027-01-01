@@ -45,9 +45,11 @@ date: Thu, 26 Nov 2026
   third_party/cardboard/BUILD.gn                     |   2 -
   36 files changed, 14 insertions(+), 324 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 75d832154779dd6d3775f4a07297a471c261f719..0e5060d5767042d9a97c1ff159aa92aac06460f3 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -321,9 +321,6 @@ if (_is_default_toolchain) {
+@@ -297,9 +297,6 @@ if (_is_default_toolchain) {
        ":screenshot_provider_java",
        ":usage_stats_proto_java",
        ":xr_java",
@@ -57,6 +59,8 @@ date: Thu, 26 Nov 2026
        "//base:content_uri_utils_java",
        "//base:flagged_apis_java",
        "//base:process_launcher_java",
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/PlayServicesVersionInfo.java b/chrome/android/java/src/org/chromium/chrome/browser/PlayServicesVersionInfo.java
+index 9f66e0ab8bc04f2740261903037bc05106ef6bd0..80b93c89cb485a9900df9642b70cb4a61d644f0d 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/PlayServicesVersionInfo.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/PlayServicesVersionInfo.java
 @@ -5,12 +5,9 @@
@@ -94,9 +98,11 @@ date: Thu, 26 Nov 2026
 +        return 0;
      }
  }
+diff --git a/chrome/android/javatests/BUILD.gn b/chrome/android/javatests/BUILD.gn
+index e318270f04d97ab8091e929e6ecbe53c389f5e83..79f9a91c2b8e38c88dd99f86fe48de2b725aa6fe 100644
 --- a/chrome/android/javatests/BUILD.gn
 +++ b/chrome/android/javatests/BUILD.gn
-@@ -53,9 +53,6 @@ android_library("chrome_test_java_helper
+@@ -53,9 +53,6 @@ android_library("chrome_test_java_helper") {
    ]
  
    public_deps = [
@@ -106,9 +112,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_java_test_support_uncommon",
+diff --git a/chrome/android/junit/BUILD.gn b/chrome/android/junit/BUILD.gn
+index e871c54771eab20e0e93e48b6fcde817732de621..f130dcbe0d51030149a417639fdefd3ad9910072 100644
 --- a/chrome/android/junit/BUILD.gn
 +++ b/chrome/android/junit/BUILD.gn
-@@ -47,9 +47,6 @@ if (is_android) {
+@@ -48,9 +48,6 @@ if (is_android) {
      ]
  
      public_deps = [
@@ -118,6 +126,8 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_java_test_support_uncommon",
+diff --git a/chrome/browser/language/android/BUILD.gn b/chrome/browser/language/android/BUILD.gn
+index 0f9ad09c71458d3454450ab8345ae81d79dca345..982105d5e7d9810b20ca622da45e6fbcab534580 100644
 --- a/chrome/browser/language/android/BUILD.gn
 +++ b/chrome/browser/language/android/BUILD.gn
 @@ -13,7 +13,6 @@ android_library("base_module_java") {
@@ -128,6 +138,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//chrome/browser/lifetime/android:java",
+diff --git a/chrome/browser/omaha/android/BUILD.gn b/chrome/browser/omaha/android/BUILD.gn
+index 8ae81e54c60b7e3660abc101a6774f4ba0f1bd02..32fc298b244ed89c17584db536d8863338ab0b7e 100644
 --- a/chrome/browser/omaha/android/BUILD.gn
 +++ b/chrome/browser/omaha/android/BUILD.gn
 @@ -33,8 +33,6 @@ android_library("java") {
@@ -139,6 +151,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_shared_preferences_java",
      "//base:service_loader_java",
+diff --git a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
+index 6d273b9b186de07160e24ef825379a35e12e093e..fbb49ecea7f6c9329d1456b53086a60a341c4d89 100644
 --- a/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
 +++ b/chrome/browser/omaha/android/java/src/org/chromium/chrome/browser/omaha/UpdateStatusProvider.java
 @@ -16,8 +16,6 @@ import android.text.TextUtils;
@@ -159,6 +173,8 @@ date: Thu, 26 Nov 2026
                  status.updateState =
                          allowedToUpdate ? UpdateState.UPDATE_AVAILABLE : UpdateState.NONE;
  
+diff --git a/chrome/browser/password_manager/android/BUILD.gn b/chrome/browser/password_manager/android/BUILD.gn
+index cecd76c612737fbd04ad3faa62388f343aeeff36..3a64a4114b4e928fcce60c072c0db18df8b465b5 100644
 --- a/chrome/browser/password_manager/android/BUILD.gn
 +++ b/chrome/browser/password_manager/android/BUILD.gn
 @@ -118,8 +118,6 @@ android_library("java") {
@@ -170,7 +186,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//chrome/browser/device_reauth/android:java",
-@@ -222,7 +220,6 @@ android_library("utils_java") {
+@@ -223,7 +221,6 @@ android_library("utils_java") {
  
    deps = [
      ":java_resources",
@@ -178,7 +194,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:resetters_java",
      "//base:tasks_java",
-@@ -296,8 +293,6 @@ robolectric_binary("password_manager_jun
+@@ -297,8 +294,6 @@ robolectric_binary("password_manager_junit_tests") {
      ":test_support_java",
      ":unified_password_manager_proto_java",
      ":utils_java",
@@ -187,6 +203,8 @@ date: Thu, 26 Nov 2026
      "add_username_dialog:junit",
      "bottom_sheet:junit",
      "grouped_affiliations:junit",
+diff --git a/chrome/browser/ui/android/app_rating/BUILD.gn b/chrome/browser/ui/android/app_rating/BUILD.gn
+index 360b2484318e390dec9dee0749a5d448229334ac..3c689b28541564ebeeec7f8632f589068a43a806 100644
 --- a/chrome/browser/ui/android/app_rating/BUILD.gn
 +++ b/chrome/browser/ui/android/app_rating/BUILD.gn
 @@ -13,8 +13,6 @@ if (enable_chrome_android_internal) {
@@ -206,9 +224,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//third_party/androidx:androidx_annotation_annotation_java",
+diff --git a/chrome/browser/ui/android/omnibox/BUILD.gn b/chrome/browser/ui/android/omnibox/BUILD.gn
+index 82f828bfd94e1525033af3e957ae7296d05bcc54..d26281450a382ebf2f5c2381c9d7231d42df07d7 100644
 --- a/chrome/browser/ui/android/omnibox/BUILD.gn
 +++ b/chrome/browser/ui/android/omnibox/BUILD.gn
-@@ -233,7 +233,6 @@ android_library("java") {
+@@ -239,7 +239,6 @@ android_library("java") {
  
    deps = [
      ":java_resources",
@@ -216,7 +236,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:content_uri_utils_java",
      "//base:service_loader_java",
-@@ -676,7 +675,6 @@ robolectric_library("junit") {
+@@ -694,7 +693,6 @@ robolectric_library("junit") {
    deps = [
      ":java",
      ":java_resources",
@@ -224,6 +244,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/chrome/browser/webauthn/android/BUILD.gn b/chrome/browser/webauthn/android/BUILD.gn
+index af8f0ecb25a99a4b0158cbce8edff582eca47c85..1587811c1da72d28140f2738e4dea32f991b8976 100644
 --- a/chrome/browser/webauthn/android/BUILD.gn
 +++ b/chrome/browser/webauthn/android/BUILD.gn
 @@ -16,7 +16,6 @@ android_library("java") {
@@ -234,6 +256,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//chrome/android:chrome_app_java_resources",
+diff --git a/chrome/browser/webid/BUILD.gn b/chrome/browser/webid/BUILD.gn
+index 13c5d45bc53960c909a4e5dc6ef30147060e09fc..645dde955a6fabbfc0470fb90f4b83be0b5081eb 100644
 --- a/chrome/browser/webid/BUILD.gn
 +++ b/chrome/browser/webid/BUILD.gn
 @@ -19,8 +19,6 @@ if (is_android) {
@@ -253,9 +277,11 @@ date: Thu, 26 Nov 2026
        "//base:base_junit_test_support",
        "//base:promise_java",
        "//content/public/android:content_java",
+diff --git a/chrome/test/android/BUILD.gn b/chrome/test/android/BUILD.gn
+index 256c39778cc05dc2b750aabc218e56bdb07e2d99..a22f71ed4163a4263d774938db67602b2f72fe5c 100644
 --- a/chrome/test/android/BUILD.gn
 +++ b/chrome/test/android/BUILD.gn
-@@ -410,8 +410,6 @@ android_library("chrome_java_integration
+@@ -423,8 +423,6 @@ android_library("chrome_java_integration_test_support") {
  
    deps = [
      ":chrome_java_test_support_common",
@@ -264,9 +290,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:holder_java",
+diff --git a/components/externalauth/android/BUILD.gn b/components/externalauth/android/BUILD.gn
+index 6f562c97624a723c20d4682b94768311f4c5c128..87ae98c405ae1214913827b7a0fbdab4eb90a5ca 100644
 --- a/components/externalauth/android/BUILD.gn
 +++ b/components/externalauth/android/BUILD.gn
-@@ -6,8 +6,6 @@ import("//build/config/android/rules.gni
+@@ -6,8 +6,6 @@ import("//build/config/android/rules.gni")
  
  android_library("java") {
    deps = [
@@ -283,6 +311,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/components/externalauth/android/java/src/org/chromium/components/externalauth/ExternalAuthUtils.java b/components/externalauth/android/java/src/org/chromium/components/externalauth/ExternalAuthUtils.java
+index bb934c1ca7fecae6ddc2a22ec615a8d6c8fb6eac..0ebe40d263962aa0392572e88fece0f31d3e93d6 100644
 --- a/components/externalauth/android/java/src/org/chromium/components/externalauth/ExternalAuthUtils.java
 +++ b/components/externalauth/android/java/src/org/chromium/components/externalauth/ExternalAuthUtils.java
 @@ -17,9 +17,6 @@ import android.text.TextUtils;
@@ -332,6 +362,8 @@ date: Thu, 26 Nov 2026
      }
  
      /**
+diff --git a/components/externalauth/android/java/src/org/chromium/components/externalauth/UserRecoverableErrorHandler.java b/components/externalauth/android/java/src/org/chromium/components/externalauth/UserRecoverableErrorHandler.java
+index 396ce1327679771b2e04399479f325592ad288a1..fb867109283a00180c7bf8dc914c351f1040669f 100644
 --- a/components/externalauth/android/java/src/org/chromium/components/externalauth/UserRecoverableErrorHandler.java
 +++ b/components/externalauth/android/java/src/org/chromium/components/externalauth/UserRecoverableErrorHandler.java
 @@ -9,8 +9,6 @@ import android.app.Dialog;
@@ -343,7 +375,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.ThreadUtils;
  import org.chromium.base.metrics.RecordUserAction;
  import org.chromium.build.annotations.NullMarked;
-@@ -91,7 +89,6 @@ public abstract class UserRecoverableErr
+@@ -91,7 +89,6 @@ public abstract class UserRecoverableErrorHandler {
              if (!sNotificationShown.getAndSet(true)) {
                  return;
              }
@@ -351,7 +383,7 @@ date: Thu, 26 Nov 2026
          }
      }
  
-@@ -179,17 +176,10 @@ public abstract class UserRecoverableErr
+@@ -179,17 +176,10 @@ public abstract class UserRecoverableErrorHandler {
              }
              Dialog dialog = mDialog;
              if (dialog == null) {
@@ -370,6 +402,8 @@ date: Thu, 26 Nov 2026
                  dialog.setCancelable(mCancelable);
                  dialog.show();
                  RecordUserAction.record("Signin_Android_GmsUserRecoverableDialogShown");
+diff --git a/components/media_router/browser/android/BUILD.gn b/components/media_router/browser/android/BUILD.gn
+index c084a06ee9f0e7a2e6ca1018c9c09dbbcc1eb5dc..4b7ed10a7ca4eb233c88eb938789d9aaba90fc34 100644
 --- a/components/media_router/browser/android/BUILD.gn
 +++ b/components/media_router/browser/android/BUILD.gn
 @@ -10,8 +10,6 @@ android_library("java") {
@@ -381,7 +415,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//components/browser_ui/media/android:java",
-@@ -140,8 +138,6 @@ robolectric_library("junit") {
+@@ -132,8 +130,6 @@ robolectric_library("junit") {
    deps = [
      ":java",
      ":test_support_java",
@@ -390,6 +424,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/components/media_router/browser/android/java/src/org/chromium/components/media_router/BrowserMediaRouter.java b/components/media_router/browser/android/java/src/org/chromium/components/media_router/BrowserMediaRouter.java
+index 4e0b42f3c9f7bd20a9478865cd445702ea56fbca..21b35eae3d492316f6fc3e8d8e8f4b6425500f09 100644
 --- a/components/media_router/browser/android/java/src/org/chromium/components/media_router/BrowserMediaRouter.java
 +++ b/components/media_router/browser/android/java/src/org/chromium/components/media_router/BrowserMediaRouter.java
 @@ -13,9 +13,6 @@ import android.os.Build;
@@ -402,34 +438,41 @@ date: Thu, 26 Nov 2026
  import org.jni_zero.CalledByNative;
  import org.jni_zero.JNINamespace;
  import org.jni_zero.JniType;
-@@ -62,23 +59,7 @@ public class BrowserMediaRouter implemen
-             new MediaRouteProvider.Factory() {
-                 @Override
-                 public void addProviders(MediaRouteManager manager) {
--                    int googleApiAvailabilityResult =
--                            GoogleApiAvailability.getInstance()
--                                    .isGooglePlayServicesAvailable(
--                                            ContextUtils.getApplicationContext(),
--                                            MIN_GOOGLE_PLAY_SERVICES_APK_VERSION);
--                    if (googleApiAvailabilityResult != ConnectionResult.SUCCESS) {
--                        GoogleApiAvailability.getInstance()
--                                .showErrorNotification(
--                                        ContextUtils.getApplicationContext(),
--                                        googleApiAvailabilityResult);
--                        return;
--                    }
--                    MediaRouteProvider cafProvider = CafMediaRouteProvider.create(manager);
--                    manager.addMediaRouteProvider(cafProvider);
--                    MediaRouteProvider remotingProvider =
--                            CafRemotingMediaRouteProvider.create(manager);
--                    manager.addMediaRouteProvider(remotingProvider);
-+                    return;
-                 }
-             };
+@@ -28,8 +25,6 @@ import org.chromium.base.StrictModeContext;
+ import org.chromium.base.SysUtils;
+ import org.chromium.build.annotations.NullMarked;
+ import org.chromium.build.annotations.Nullable;
+-import org.chromium.components.media_router.caf.CafMediaRouteProvider;
+-import org.chromium.components.media_router.caf.remoting.CafRemotingMediaRouteProvider;
+ import org.chromium.content_public.browser.WebContents;
  
+ import java.util.ArrayList;
+@@ -265,19 +260,7 @@ public class BrowserMediaRouter implements MediaRouteManager {
+     @CalledByNative
+     public static BrowserMediaRouter create(long nativeMediaRouterAndroidBridge) {
+         BrowserMediaRouter router = new BrowserMediaRouter(nativeMediaRouterAndroidBridge);
+-        int googleApiAvailabilityResult =
+-                GoogleApiAvailability.getInstance()
+-                        .isGooglePlayServicesAvailable(
+-                                ContextUtils.getApplicationContext(),
+-                                MIN_GOOGLE_PLAY_SERVICES_APK_VERSION);
+-        if (googleApiAvailabilityResult != ConnectionResult.SUCCESS) {
+-            GoogleApiAvailability.getInstance()
+-                    .showErrorNotification(
+-                            ContextUtils.getApplicationContext(), googleApiAvailabilityResult);
+-            return router;
+-        }
+-        router.addMediaRouteProvider(CafMediaRouteProvider.create(router));
+-        router.addMediaRouteProvider(CafRemotingMediaRouteProvider.create(router));
++        // No providers: casting needs Google Play services.
+         return router;
+     }
+ 
+diff --git a/components/module_installer/android/BUILD.gn b/components/module_installer/android/BUILD.gn
+index 4dbbd04d7d7999c2842ecfd82b18e818f1445a34..a3deaf0b5c722b1d7430608929bf65ecac226e9a 100644
 --- a/components/module_installer/android/BUILD.gn
 +++ b/components/module_installer/android/BUILD.gn
-@@ -26,7 +26,6 @@ android_library("module_installer_java")
+@@ -26,7 +26,6 @@ android_library("module_installer_java") {
    ]
  
    deps = [
@@ -437,7 +480,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//components/crash/android:java",
      "//third_party/android_deps:playcore_java",
-@@ -47,7 +46,6 @@ robolectric_binary("module_installer_jun
+@@ -47,7 +46,6 @@ robolectric_binary("module_installer_junit_tests") {
    ]
    deps = [
      ":module_installer_java",
@@ -445,6 +488,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/components/one_time_tokens/android/backend/common/BUILD.gn b/components/one_time_tokens/android/backend/common/BUILD.gn
+index 9f40de98151bf0bb8166d3459ce5d68dbaf1e013..76fd995c48ffe8b14afd06fa08f13766fdde90d9 100644
 --- a/components/one_time_tokens/android/backend/common/BUILD.gn
 +++ b/components/one_time_tokens/android/backend/common/BUILD.gn
 @@ -11,7 +11,6 @@ android_library("java") {
@@ -463,6 +508,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/components/one_time_tokens/android/backend/sms/BUILD.gn b/components/one_time_tokens/android/backend/sms/BUILD.gn
+index 6a3b52313aa2d5e52b9ce440a2150ae71841eaa3..98a354699b6cee1be88a334903695c501adf0468 100644
 --- a/components/one_time_tokens/android/backend/sms/BUILD.gn
 +++ b/components/one_time_tokens/android/backend/sms/BUILD.gn
 @@ -48,7 +48,6 @@ android_library("java") {
@@ -473,7 +520,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//build/android:build_java",
      "//components/one_time_tokens/android/backend/common:java",
-@@ -73,7 +72,6 @@ robolectric_binary("one_time_tokens_juni
+@@ -73,7 +72,6 @@ robolectric_binary("one_time_tokens_junit_tests") {
    deps = [
      ":java",
      ":sms_otp_fetching_interface_java",
@@ -481,7 +528,7 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
-@@ -85,7 +83,6 @@ robolectric_binary("one_time_tokens_juni
+@@ -85,7 +83,6 @@ robolectric_binary("one_time_tokens_junit_tests") {
  
  android_library("sms_otp_fetching_interface_java") {
    deps = [
@@ -489,9 +536,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:service_loader_java",
    ]
+diff --git a/components/signin/public/android/BUILD.gn b/components/signin/public/android/BUILD.gn
+index 081ae8297b988dab8d4d189b84de6bf64d71fd13..1abce2fda9ce72cd9d0017a345fd78554c6a7348 100644
 --- a/components/signin/public/android/BUILD.gn
 +++ b/components/signin/public/android/BUILD.gn
-@@ -3,7 +3,6 @@ import("//third_party/jni_zero/jni_zero.
+@@ -3,7 +3,6 @@ import("//third_party/jni_zero/jni_zero.gni")
  
  android_library("java") {
    deps = [
@@ -499,6 +548,8 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:service_loader_java",
      "//build/android:build_java",
+diff --git a/components/webauthn/android/BUILD.gn b/components/webauthn/android/BUILD.gn
+index 978f764bfb63c33d47967418382214f20b22f34e..3c0d55f9a6271aaba9fa3c93f8aa6d4fec587927 100644
 --- a/components/webauthn/android/BUILD.gn
 +++ b/components/webauthn/android/BUILD.gn
 @@ -75,10 +75,6 @@ android_library("java") {
@@ -512,15 +563,18 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:service_loader_java",
      "//base:tristate_java",
-@@ -231,8 +227,6 @@ robolectric_library("junit") {
+@@ -231,9 +227,6 @@ robolectric_library("junit") {
    deps = [
      ":java",
      ":test_support_java",
+-    "$google_play_services_package:google_play_services_basement_java",
 -    "$google_play_services_package:google_play_services_identity_credentials_java",
 -    "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
      "//base:base_java_test_support",
      "//base:base_junit_test_support",
+diff --git a/content/public/android/BUILD.gn b/content/public/android/BUILD.gn
+index f45bd181b5f021ee9f0cf82850fe6168e9eed63e..2e8c4cb54a4070414b1ad5ca6da1a3a5303f8db8 100644
 --- a/content/public/android/BUILD.gn
 +++ b/content/public/android/BUILD.gn
 @@ -163,9 +163,6 @@ android_library("content_full_java") {
@@ -533,9 +587,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java",
      "//base:flagged_apis_java",
      "//base:process_launcher_java",
+diff --git a/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java b/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
+index ca838a4549d5a29a513f39e79f39911c818aaf7e..d7f1b7cea85fb1f84f78c537034b79c0307545ee 100644
 --- a/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
 +++ b/content/public/android/java/src/org/chromium/content/browser/sms/SmsProviderGms.java
-@@ -6,9 +6,6 @@ package org.chromium.content.browser.sms
+@@ -6,9 +6,6 @@ package org.chromium.content.browser.sms;
  
  import androidx.annotation.VisibleForTesting;
  
@@ -559,9 +615,11 @@ date: Thu, 26 Nov 2026
          return new SmsProviderGms(smsProviderGmsAndroid, backend, isVerificationBackendAvailable);
      }
  
+diff --git a/content/test/BUILD.gn b/content/test/BUILD.gn
+index 2c90b76753321e5740238b433c2af2d5768c9594..e2389de02ac424df5645c7ba2c9bae7aa0d3d2a2 100644
 --- a/content/test/BUILD.gn
 +++ b/content/test/BUILD.gn
-@@ -3921,9 +3921,6 @@ if (is_android) {
+@@ -3931,9 +3931,6 @@ if (is_android) {
      testonly = true
      sources = content_java_sources_needing_jni
      deps = [
@@ -571,6 +629,8 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//content/public/android:content_java",
        "//third_party/jni_zero:jni_zero_java",
+diff --git a/device/BUILD.gn b/device/BUILD.gn
+index 98faed397430256672889fc3e798779b5a9e3b9a..a005f4d72b536506de30c563c1acebb5d383f8fc 100644
 --- a/device/BUILD.gn
 +++ b/device/BUILD.gn
 @@ -524,8 +524,6 @@ if (is_android) {
@@ -582,9 +642,11 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_junit_test_support",
+diff --git a/services/BUILD.gn b/services/BUILD.gn
+index f73e53c93ab7cd1d7e6de28f411e9f124ea1cfbf..ad1f0c2bafa9388d5c019b40f5d1b710175fcfc2 100644
 --- a/services/BUILD.gn
 +++ b/services/BUILD.gn
-@@ -201,9 +201,6 @@ if (is_android) {
+@@ -203,9 +203,6 @@ if (is_android) {
        "shape_detection/android/junit/src/org/chromium/shape_detection/BitmapUtilsTest.java",
      ]
      deps = [
@@ -594,7 +656,7 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//base:base_junit_test_support",
-@@ -243,8 +240,6 @@ if (is_android) {
+@@ -248,8 +245,6 @@ if (is_android) {
        "shape_detection/android/javatests/src/org/chromium/shape_detection/TextDetectionImplTest.java",
      ]
      deps = [
@@ -603,6 +665,8 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//base:base_java_test_support",
        "//mojo/public/java:base_java",
+diff --git a/services/device/geolocation/BUILD.gn b/services/device/geolocation/BUILD.gn
+index e46a5286d099634ee22a223cec873d36a8ec5787..228ea8c1f5049b3bb2c626a9eff7d77cd31bddec 100644
 --- a/services/device/geolocation/BUILD.gn
 +++ b/services/device/geolocation/BUILD.gn
 @@ -161,9 +161,6 @@ if (is_android) {
@@ -615,6 +679,8 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//build/android:build_java",
        "//components/location/android:location_java",
+diff --git a/services/shape_detection/BUILD.gn b/services/shape_detection/BUILD.gn
+index 2944f2bbc76e633f9c3dc08b84e8ef1b062486d4..d7d35b64366b287f3ade7f1c5fdc4c531c341785 100644
 --- a/services/shape_detection/BUILD.gn
 +++ b/services/shape_detection/BUILD.gn
 @@ -128,8 +128,6 @@ if (is_android) {
@@ -626,9 +692,11 @@ date: Thu, 26 Nov 2026
        "//base:base_java",
        "//mojo/public/java:base_java",
        "//mojo/public/java:bindings_java",
+diff --git a/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionProviderImpl.java b/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionProviderImpl.java
+index bfa0c88679ff912c92cacba929dff61617f9c997..8e394d71fc36e8cda5167492d87f711db946b7ce 100644
 --- a/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionProviderImpl.java
 +++ b/services/shape_detection/android/java/src/org/chromium/shape_detection/BarcodeDetectionProviderImpl.java
-@@ -7,8 +7,6 @@ import org.chromium.build.annotations.Nu
+@@ -7,8 +7,6 @@ import org.chromium.build.annotations.NullMarked;
  
  import android.content.Context;
  
@@ -637,7 +705,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.base.ContextUtils;
  import org.chromium.base.Log;
  import org.chromium.base.PackageUtils;
-@@ -64,22 +62,7 @@ public class BarcodeDetectionProviderImp
+@@ -64,22 +62,7 @@ public class BarcodeDetectionProviderImpl implements BarcodeDetectionProvider {
      public void onConnectionError(MojoException e) {}
  
      public static @Nullable BarcodeDetectionProvider create() {
@@ -662,12 +730,15 @@ date: Thu, 26 Nov 2026
 +        return null;
      }
  }
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 4531fdcf0d88038cb23cd9d94e58b3a436cebd94..acd41036edea55be370c83597aa108203db8377e 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -117,87 +117,6 @@ if (!limit_android_deps) {
+@@ -116,87 +116,6 @@ if (!limit_android_deps) {
+         [ "local_modifications/accessibility_test_framework.pcfg" ]
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_base_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_base/play-services-base.aar"
@@ -748,10 +819,9 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    if (!defined(material_design_target)) {
      android_aar_prebuilt("com_google_android_material_material_java") {
-       aar_path = "cipd/libs/com_google_android_material_material/material.aar"
 @@ -266,8 +185,6 @@ if (!limit_android_deps) {
        visibility = [ "//third_party/android_deps:*" ]
        deps = [
@@ -798,9 +868,10 @@ date: Thu, 26 Nov 2026
          "//third_party/android_deps:kotlin_stdlib_java",
        ]
 @@ -901,49 +810,6 @@ if (!limit_android_deps) {
+     testonly = true
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_cloud_messaging_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_cloud_messaging/play-services-cloud-messaging.aar"
@@ -843,11 +914,10 @@ date: Thu, 26 Nov 2026
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    android_aar_prebuilt("com_google_android_play_core_common_java") {
      aar_path = "cipd/libs/com_google_android_play_core_common/core-common.aar"
-     info_path = "committed/libs/com_google_android_play_core_common/com_google_android_play_core_common.info"
-@@ -1033,7 +899,6 @@ if (!limit_android_deps) {
+@@ -1034,7 +900,6 @@ if (!limit_android_deps) {
          "//third_party/androidx:*",
        ]
        deps = [
@@ -855,7 +925,7 @@ date: Thu, 26 Nov 2026
        ]
      }
    }
-@@ -1053,7 +918,6 @@ if (!limit_android_deps) {
+@@ -1054,7 +919,6 @@ if (!limit_android_deps) {
          "//third_party/androidx:*",
        ]
        deps = [
@@ -864,9 +934,10 @@ date: Thu, 26 Nov 2026
      }
    }
 @@ -1645,27 +1509,6 @@ if (!limit_android_deps) {
+     deps = [ ":org_jetbrains_kotlinx_kotlinx_coroutines_core_jvm_java" ]
    }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
 -  java_prebuilt("org_jetbrains_kotlinx_kotlinx_coroutines_play_services_java") {
 -    jar_path = "cipd/libs/org_jetbrains_kotlinx_kotlinx_coroutines_play_services/kotlinx-coroutines-play-services.jar"
 -    output_name = "org_jetbrains_kotlinx_kotlinx_coroutines_play_services"
@@ -887,10 +958,11 @@ date: Thu, 26 Nov 2026
 -    ]
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
    java_group("org_jetbrains_kotlinx_kotlinx_coroutines_test_java") {
      # To remove visibility constraint, add this dependency to
-     # //third_party/android_deps/build.gradle.template
+diff --git a/third_party/android_deps/local_modifications/preconditions/javatests/BUILD.gn b/third_party/android_deps/local_modifications/preconditions/javatests/BUILD.gn
+index 5512e5e48745b0385d862241fbf00e3b37c65aaa..f9b2d3d21cb56c45ef1a8b98b0c0803b9aab0fda 100644
 --- a/third_party/android_deps/local_modifications/preconditions/javatests/BUILD.gn
 +++ b/third_party/android_deps/local_modifications/preconditions/javatests/BUILD.gn
 @@ -8,7 +8,6 @@ android_library("javatests") {
@@ -901,9 +973,11 @@ date: Thu, 26 Nov 2026
      "//base:base_java_test_support",
      "//base/test:test_support_java",
      "//build/android:build_java",
+diff --git a/third_party/android_deps/overrides.gni b/third_party/android_deps/overrides.gni
+index c105da178762dc471458e9ffcec23bfac68cedc9..f96eb667cd689c2161fbc53db2fa148a30333578 100644
 --- a/third_party/android_deps/overrides.gni
 +++ b/third_party/android_deps/overrides.gni
-@@ -105,8 +105,6 @@ template("define_override_android_deps_t
+@@ -105,8 +105,6 @@ template("define_override_android_deps_targets") {
          sources =
              [ "util/org/chromium/gms/ChromiumPlayServicesAvailability.java" ]
          deps = [
@@ -912,6 +986,8 @@ date: Thu, 26 Nov 2026
            "//base:resetters_java",
          ]
        }
+diff --git a/third_party/android_deps/util/org/chromium/gms/ChromiumPlayServicesAvailability.java b/third_party/android_deps/util/org/chromium/gms/ChromiumPlayServicesAvailability.java
+index 17eaa4a96ec9f28e035839897506752729efe8e0..4cc1fe64dfba2d32e0b5650a9a674a9ee08ea15c 100644
 --- a/third_party/android_deps/util/org/chromium/gms/ChromiumPlayServicesAvailability.java
 +++ b/third_party/android_deps/util/org/chromium/gms/ChromiumPlayServicesAvailability.java
 @@ -5,9 +5,6 @@ package org.chromium.gms;
@@ -924,7 +1000,7 @@ date: Thu, 26 Nov 2026
  import org.chromium.build.annotations.NullMarked;
  import org.chromium.build.annotations.Nullable;
  import org.chromium.base.ResettersForTesting;
-@@ -45,9 +42,7 @@ public final class ChromiumPlayServicesA
+@@ -45,9 +42,7 @@ public final class ChromiumPlayServicesAvailability {
          if (sIsAvailableForTesting != null) {
              return sIsAvailableForTesting;
          }
@@ -935,7 +1011,7 @@ date: Thu, 26 Nov 2026
      }
  
      /**
-@@ -66,9 +61,8 @@ public final class ChromiumPlayServicesA
+@@ -66,9 +61,8 @@ public final class ChromiumPlayServicesAvailability {
       */
      public static int getGooglePlayServicesConnectionResult(final Context context) {
          if (sIsAvailableForTesting != null) {
@@ -947,6 +1023,8 @@ date: Thu, 26 Nov 2026
 +        return 1; // SERVICE_MISSING
      }
  }
+diff --git a/third_party/cardboard/BUILD.gn b/third_party/cardboard/BUILD.gn
+index 3fbef502f0c199436459788426e9d140b92764df..c3eb09329b58cd4e393dda799020ec86ab125c99 100644
 --- a/third_party/cardboard/BUILD.gn
 +++ b/third_party/cardboard/BUILD.gn
 @@ -51,8 +51,6 @@ android_library("cardboard_java") {

@@ -13,9 +13,11 @@ The snippets are already disabled in native codes, this will disable it on Java 
   third_party/android_deps/autorolled/BUILD.gn | 19 -------------------
   4 files changed, 23 deletions(-)
 
+diff --git a/chrome/android/BUILD.gn b/chrome/android/BUILD.gn
+index 31655cd27510814d640298abf29b6cd18017cfc0..87801a3c196ee5ad6a6c790750be4cb44f22043b 100644
 --- a/chrome/android/BUILD.gn
 +++ b/chrome/android/BUILD.gn
-@@ -326,7 +326,6 @@ if (_is_default_toolchain) {
+@@ -302,7 +302,6 @@ if (_is_default_toolchain) {
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_cast_framework_java",
        "$google_play_services_package:google_play_services_cast_java",
@@ -23,7 +25,7 @@ The snippets are already disabled in native codes, this will disable it on Java 
        "$google_play_services_package:google_play_services_iid_java",
        "$google_play_services_package:google_play_services_tasks_java",
        "$google_play_services_package:google_play_services_vision_common_java",
-@@ -2054,7 +2053,6 @@ if (_is_default_toolchain) {
+@@ -2052,7 +2051,6 @@ if (_is_default_toolchain) {
      ]
      deps = [
        ":chrome_java",
@@ -31,9 +33,11 @@ The snippets are already disabled in native codes, this will disable it on Java 
        "//base:base_java",
        "//base:base_java_test_support",
        "//build/android:build_java",
+diff --git a/chrome/android/javatests/BUILD.gn b/chrome/android/javatests/BUILD.gn
+index b8029d8a2916f3ed02bde022944d1c264cb5e893..2f2d3eb77aecd77499139bd5cfd23996f9a3dac5 100644
 --- a/chrome/android/javatests/BUILD.gn
 +++ b/chrome/android/javatests/BUILD.gn
-@@ -57,7 +57,6 @@ android_library("chrome_test_java_helper
+@@ -57,7 +57,6 @@ android_library("chrome_test_java_helper") {
      "$google_play_services_package:google_play_services_basement_java",
      "$google_play_services_package:google_play_services_cast_framework_java",
      "$google_play_services_package:google_play_services_cast_java",
@@ -41,9 +45,11 @@ The snippets are already disabled in native codes, this will disable it on Java 
      "$google_play_services_package:google_play_services_iid_java",
      "$google_play_services_package:google_play_services_tasks_java",
      "//base:base_java",
+diff --git a/chrome/android/junit/BUILD.gn b/chrome/android/junit/BUILD.gn
+index dfb1f2f8456010291d1180cab632d939f15494d1..2cb9ada44330424605d03b17e7300a67ffaba088 100644
 --- a/chrome/android/junit/BUILD.gn
 +++ b/chrome/android/junit/BUILD.gn
-@@ -51,7 +51,6 @@ if (is_android) {
+@@ -52,7 +52,6 @@ if (is_android) {
        "$google_play_services_package:google_play_services_basement_java",
        "$google_play_services_package:google_play_services_cast_framework_java",
        "$google_play_services_package:google_play_services_cast_java",
@@ -51,12 +57,16 @@ The snippets are already disabled in native codes, this will disable it on Java 
        "$google_play_services_package:google_play_services_tasks_java",
        "//base:base_java",
        "//base:base_java_test_support",
+diff --git a/third_party/android_deps/BUILD.gn b/third_party/android_deps/BUILD.gn
+index 519cbb49d8f2399db053dbe595ae0ccfbe3aa035..dea9f566647c1e65f8e66cfab06ebc8af9d06e6b 100644
 --- a/third_party/android_deps/BUILD.gn
 +++ b/third_party/android_deps/BUILD.gn
-@@ -287,24 +287,6 @@ if (!limit_android_deps) {
+@@ -285,24 +285,6 @@ if (!limit_android_deps) {
+     }
+   }
  
-   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
-   if (google_play_services_package == "//third_party/android_deps") {
+-  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+-  if (google_play_services_package == "//third_party/android_deps") {
 -    android_aar_prebuilt("google_play_services_gcm_java") {
 -      aar_path = "cipd/libs/com_google_android_gms_play_services_gcm/play-services-gcm.aar"
 -      info_path = "committed/libs/com_google_android_gms_play_services_gcm/com_google_android_gms_play_services_gcm.info"
@@ -73,8 +83,6 @@ The snippets are already disabled in native codes, this will disable it on Java 
 -    }
 -  }
 -
--  # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
--  if (google_play_services_package == "//third_party/android_deps") {
+   # This is generated, do not edit. Update BuildConfigGenerator.groovy instead.
+   if (google_play_services_package == "//third_party/android_deps") {
      android_aar_prebuilt("google_play_services_identity_credentials_java") {
-       aar_path = "cipd/libs/com_google_android_gms_play_services_identity_credentials/play-services-identity-credentials.aar"
-       info_path = "committed/libs/com_google_android_gms_play_services_identity_credentials/com_google_android_gms_play_services_identity_credentials.info"

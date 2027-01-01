@@ -3,9 +3,11 @@ author: Wengling Chen <feiyu2817@gmail.com>
 author: bearinmindcat <bearincrypto@gmail.com>
 date: Tue, 22 Jul 2026
 ---
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
+index 6d46989363385228fc1f46008d043466216d6a86..2bb05e7febc2b9034a94fc31d86879b60fe39e94 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
-@@ -2100,7 +2100,7 @@ public class TabbedRootUiCoordinator ext
+@@ -2207,7 +2207,7 @@ public class TabbedRootUiCoordinator extends RootUiCoordinator {
                      }
                  };
  
