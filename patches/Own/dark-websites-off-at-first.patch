@@ -1,0 +1,29 @@
+description: Leave websites as they are until the dark theme for them is switched on, and word the note about ads so that it is also true where they are allowed.
+
+---
+diff --git a/components/browser_ui/strings/android/site_settings.grdp b/components/browser_ui/strings/android/site_settings.grdp
+index ac65bb03644fdf0ca99e3f2cefc932864f5e6f24..24f1c6058e3c3fe013b19a37233ed3cdb0826c10 100644
+--- a/components/browser_ui/strings/android/site_settings.grdp
++++ b/components/browser_ui/strings/android/site_settings.grdp
+@@ -419,7 +419,7 @@
+   <!-- Ads -->
+ 
+   <message name="IDS_INTRUSIVE_ADS_INFORMATION" desc="The extra information at the top of the Site Details page when the site tends to show intrusive ads">
+-    Ads and trackers are blocked on this site
++    Ads and trackers are blocked unless you allow them for this site
+   </message>
+   <message name="IDS_WEBSITE_SETTINGS_CATEGORY_ADS_BLOCKED_LIST" desc="Summary text explaining that the Ads permission is set to block ads on some sites. To be shown in the list of permission categories.">
+     Blocked
+diff --git a/components/content_settings/core/common/features.cc b/components/content_settings/core/common/features.cc
+index 58f16e6fa500f61c96d03665399e7e2fe7c7a699..71c9e6af8bd72c6dc1e7c9df41892c7770e08047 100644
+--- a/components/content_settings/core/common/features.cc
++++ b/components/content_settings/core/common/features.cc
+@@ -14,7 +14,7 @@ namespace content_settings {
+ BASE_FEATURE(kDarkenWebsitesCheckboxInThemesSetting,
+              base::FEATURE_ENABLED_BY_DEFAULT);
+ constexpr base::FeatureParam<bool> kDarkenWebsitesCheckboxOptOut{
+-    &kDarkenWebsitesCheckboxInThemesSetting, "opt_out", true};
++    &kDarkenWebsitesCheckboxInThemesSetting, "opt_out", false};
+ #endif  // BUILDFLAG(IS_ANDROID)
+ 
+ namespace features {

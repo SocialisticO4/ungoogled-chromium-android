@@ -28,7 +28,8 @@ Open tabs, saved passwords, history and site logins on the phone are lost with t
   left of the address, then Permissions, Ads. For all sites: Settings, Site settings, Ads and trackers.
   Ads that a site serves like its own content, such as those in YouTube videos, need an extension like uBlock Origin.
 * **Video calls work.** Sites see only the address that they see anyway, not the ones in your home network.
-* **Dark websites:** Settings, Theme, "Darken websites". It can be turned off for single sites in the menu.
+* **Dark websites:** Settings, Theme, "Apply dark theme to sites, when possible". It is off until you tick it, and can
+  be turned off for single sites in the menu.
 * **Videos keep playing in the background** once `chrome://flags/#background-video-playback` is enabled.
 
 **What does not work:** signing in to a Google account in the browser, Google sync, and casting, because every
