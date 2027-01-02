@@ -55,6 +55,7 @@ apksigner verify --print-certs ChromePublic_arm64.apk   # must match signer.sha2
 5. **Publish** signs the APKs, checks package, version and certificate, and that the version code is higher than the last one, and creates the release. Only this job can see
    the signing key.
 
+If GitHub loses a machine in the middle of a build, `retry.yml` lets the unfinished part run again, up to three times.
 If a change cannot be moved automatically or a build fails, the last release stays and an issue labelled
 `needs-attention` says what stopped. This mostly happens when a new major version rewrites code we change. To fix it, run
 `tools/port.py start`, resolve the conflict in the Chromium checkout, `git add`, then `tools/port.py continue` and `export`.
