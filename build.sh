@@ -403,6 +403,7 @@ if [ "${NINJA_JOBS:-0}" -eq 0 ]; then
     NINJA_JOBS=$(nproc)
 fi
 
+ninja_start=$SECONDS
 ninja_build() {
   _dir="$1"
   shift
@@ -412,9 +413,11 @@ ninja_build() {
     "$ninja_bin" ${NINJA_JOBS:+-j ${NINJA_JOBS}} -C "$_dir" "$@"
     return
   fi
-  _rc=0
-  timeout -k 5m -s INT "$NINJA_TIMEOUT" \
-    "$ninja_bin" ${NINJA_JOBS:+-j ${NINJA_JOBS}} -C "$_dir" "$@" || _rc=$?
+  # All calls share one budget.
+  _left=$(( ${NINJA_TIMEOUT%s} - SECONDS + ninja_start ))
+  _rc=124
+  [ "$_left" -le 60 ] || { _rc=0; timeout -k 5m -s INT "${_left}s" \
+    "$ninja_bin" ${NINJA_JOBS:+-j ${NINJA_JOBS}} -C "$_dir" "$@" || _rc=$?; }
   if [ "$_rc" = 124 ] || [ "$_rc" = 137 ]; then
     echo "ninja reached the ${NINJA_TIMEOUT} budget with work remaining"
     echo "status=running" >> "${GITHUB_OUTPUT:-/dev/null}"
@@ -437,6 +440,9 @@ if [[ "$TARGET" != "all" ]]; then
       ninja_build "${output_folder}" "${TARGET_EXPANDED}" chrome_public_apk
     fi
   else
+    # Linking and the optimizer for the Java code need most of the memory each. Side by side they bring a
+    # machine with 16 GB down, so link first.
+    if [ "${TARGET_EXPANDED}" = chrome_public_apk ]; then ninja_build "${output_folder}" libchrome.so; fi
     ninja_build "${output_folder}" "${TARGET_EXPANDED}"
   fi
   if [[ "$TARGET" == "trichrome_chrome_bundle_target" ]] || [[ "$TARGET" == "chrome_modern_target" ]] || [[ "$TARGET" == "trichrome_chrome_apk_target" ]] || [[ "$TARGET" == "trichrome_webview_target" ]]; then
