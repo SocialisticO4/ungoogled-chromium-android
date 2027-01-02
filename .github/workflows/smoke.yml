@@ -1,0 +1,38 @@
+name: Try on an emulator
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run whose unsigned 64-bit APK to try (blank = latest release)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          mkdir apk
+          if [ -n "$RUN" ]; then gh run download "$RUN" -n unsigned-arm64 -D apk
+          else gh release download -p ChromePublic_arm64.apk -D apk; fi
+          tools/smoke.sh apk/ChromePublic_arm64.apk smoke
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smoke
+          path: smoke/
+          retention-days: 7
