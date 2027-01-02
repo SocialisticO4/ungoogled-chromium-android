@@ -136,9 +136,19 @@ jobs:
       ref: ${{ needs.port.outputs.sha || github.sha }}
       resume_run: ${{ inputs.resume_run }}
 
-  publish:
+  try:
     needs: [plan, port, build]
-    if: ${{ !cancelled() && (needs.build.result == 'success' || (inputs.built_run && needs.plan.result == 'success')) && (github.event_name == 'schedule' || inputs.publish) }}
+    if: ${{ !cancelled() && (needs.build.result == 'success' || (inputs.built_run && needs.plan.result == 'success')) }}
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/smoke.yml
+    with:
+      run_id: ${{ inputs.built_run || github.run_id }}
+
+  publish:
+    needs: [plan, port, build, try]
+    if: ${{ !cancelled() && needs.try.result == 'success' && (github.event_name == 'schedule' || inputs.publish) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: release
@@ -205,8 +215,8 @@ jobs:
           tools/attention.sh clear
 
   report:
-    needs: [plan, port, build, publish]
-    if: ${{ !cancelled() && (needs.build.result == 'failure' || needs.publish.result == 'failure') }}
+    needs: [plan, port, build, try, publish]
+    if: ${{ !cancelled() && (needs.build.result == 'failure' || needs.try.result == 'failure' || needs.publish.result == 'failure') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -216,5 +226,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           KEY: ${{ needs.port.outputs.key_build || needs.plan.outputs.key_build }}
-          STEP: ${{ needs.build.result == 'failure' && 'build' || 'publishing' }}
+          STEP: ${{ needs.build.result == 'failure' && 'build' || needs.try.result == 'failure' && 'test in Android' || 'publishing' }}
         run: tools/attention.sh fail "$KEY" "the $STEP failed"

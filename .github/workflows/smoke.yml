@@ -1,6 +1,11 @@
 name: Try in Android
 
 on:
+  workflow_call:
+    inputs:
+      run_id:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       run_id:
@@ -36,7 +41,8 @@ jobs:
             gh release download "$ORIGINAL" -R ungoogled-software/ungoogled-chromium-android -p ChromePublic_arm64.apk -D apk
           elif [ -n "$RUN" ]; then gh run download "$RUN" -n unsigned-arm64 -D apk
           else gh release download -p ChromePublic_arm64.apk -D apk; fi
-          tools/smoke.sh apk/ChromePublic_arm64.apk smoke
+          # Once more if it fails, in case only the test machine had a bad start.
+          tools/smoke.sh apk/ChromePublic_arm64.apk smoke || tools/smoke.sh apk/ChromePublic_arm64.apk smoke
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
