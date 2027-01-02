@@ -6,6 +6,7 @@ apk=$1 out=$2 pkg=org.ungoogled.chromium.stable
 mkdir -p "$out"
 echo "largest files:"; unzip -lv "$apk" | sort -k3 -rn | awk 'NR<=25'
 image='system-images;android-34;google_apis;x86_64'
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
