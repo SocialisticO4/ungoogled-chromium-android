@@ -48,7 +48,9 @@ apksigner verify --print-certs ChromePublic_arm64.apk   # must match signer.sha2
 1. **Plan** compares the newest ungoogled-chromium tag with `.build_config`, and `.build_config` with `latest.json`.
 2. **Port** moves `patches/` to the new version with three-way merges (`tools/port.py`) and commits the result.
 3. **Build** compiles each architecture. That takes longer than one job may run, so up to eight jobs hand the tree on.
-4. **Try** installs the 64-bit APK in Android 14 on an ARM machine, opens a few pages and looks for crashes.
+4. **Try** puts the last release on Android 14 on an ARM machine, updates it to the new build, and checks that cookies, site
+   data and open tabs are still there, that ads are blocked and other files are not, that calls, an extension and
+   background video work, and that nothing crashed. It does this for the 64-bit and the 32-bit APK (`tools/smoke`).
 5. **Publish** signs the APKs, checks package, version and certificate, and creates the release. Only this job can see
    the signing key.
 
