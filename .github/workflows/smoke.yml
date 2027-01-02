@@ -1,5 +1,7 @@
 name: Try in Android
 
+# Updates the last release to the new build on Android 14, and checks the new build. See tools/smoke/smoke.sh.
+
 on:
   workflow_call:
     inputs:
@@ -9,11 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: 'Run whose unsigned 64-bit APK to try (blank = latest release)'
-        type: string
-        default: ''
-      original:
-        description: 'Try this release of ungoogled-software instead, to compare'
+        description: 'Run whose unsigned APKs to try (blank = latest release)'
         type: string
         default: ''
 
@@ -27,25 +25,38 @@ defaults:
 
 jobs:
   smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            image: redroid/redroid:14.0.0_64only-latest
+          - arch: arm
+            image: redroid/redroid:14.0.0-latest
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y apksigner ffmpeg imagemagick socat python3-websocket default-jre-headless > /dev/null
       - env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.run_id }}
-          ORIGINAL: ${{ inputs.original }}
+          ARCH: ${{ matrix.arch }}
+          ANDROID_IMAGE: ${{ matrix.image }}
         run: |
-          mkdir apk
-          if [ -n "$ORIGINAL" ]; then
-            gh release download "$ORIGINAL" -R ungoogled-software/ungoogled-chromium-android -p ChromePublic_arm64.apk -D apk
-          elif [ -n "$RUN" ]; then gh run download "$RUN" -n unsigned-arm64 -D apk
-          else gh release download -p ChromePublic_arm64.apk -D apk; fi
+          if [ "$ARCH" = arm ] && ! lscpu | grep -q '32-bit'; then
+            echo "::warning::This machine can't run 32-bit apps, so the 32-bit APK was not tried"; exit 0
+          fi
+          apk=ChromePublic_$ARCH.apk
+          gh release download -p "$apk" -D old
+          if [ -n "$RUN" ]; then gh run download "$RUN" -n "unsigned-$ARCH" -D new; else cp -r old new; fi
           # Once more if it fails, in case only the test machine had a bad start.
-          tools/smoke.sh apk/ChromePublic_arm64.apk smoke || tools/smoke.sh apk/ChromePublic_arm64.apk smoke
+          tools/smoke/smoke.sh "old/$apk" "new/$apk" smoke || tools/smoke/smoke.sh "old/$apk" "new/$apk" smoke
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: smoke
+          name: smoke-${{ matrix.arch }}
           path: smoke/
           retention-days: 7
