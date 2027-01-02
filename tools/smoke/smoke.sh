@@ -79,6 +79,7 @@ check data
 check tabs
 check rtc
 sleep 20
+sh "cd /data/data/$pkg/app_chrome && find . -path '*ubresource*' -type f -exec ls -la {} +" || true
 check ads
 picture -ads
 show https://en.wikipedia.org/wiki/Android_version_history 20

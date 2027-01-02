@@ -65,6 +65,9 @@ def rtc():
 def ads():
     page = Page(SITE)
     page.call('Network.enable')
+    # The page was opened while the browser was still reading the rules for the first time.
+    page.call('Page.reload')
+    time.sleep(8)
     got = page.js('''(async () => {
       const load = src => new Promise(ok => { const s = document.createElement("script"); s.src = src;
         s.onload = () => ok("loaded"); s.onerror = () => ok("blocked"); document.head.append(s); });
