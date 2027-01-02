@@ -1,0 +1,481 @@
+description: Block ads and trackers on all sites with Chromium's own subresource filter. The rules are made from EasyList and EasyPrivacy by tools/ad_rules.py. The switch is the site setting for ads.
+
+---
+diff --git a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_main.cc
+index 34607f29dfacdc941786c9186a408b8e9157b491..6251213abb38ec0705a1f7acfbb81787de819220 100644
+--- a/chrome/browser/chrome_browser_main.cc
++++ b/chrome/browser/chrome_browser_main.cc
+@@ -100,6 +100,7 @@
+ #include "components/embedder_support/origin_trials/origin_trials_settings_storage.h"
+ #include "components/heap_profiling/in_process/heap_profiler_controller.h"
+ #include "components/keyed_service/content/browser_context_dependency_manager.h"
++#include "components/grit/components_resources.h"
+ #include "components/language/content/browser/geo_language_provider.h"
+ #include "components/language/core/browser/language_usage_metrics.h"
+ #include "components/language/core/browser/pref_names.h"
+@@ -120,6 +121,8 @@
+ #include "components/spellcheck/spellcheck_buildflags.h"
+ #include "components/startup_metric_utils/browser/startup_metric_utils.h"
+ #include "components/startup_metric_utils/common/startup_metric_utils.h"
++#include "components/subresource_filter/content/browser/ruleset_service.h"
++#include "components/subresource_filter/core/browser/ruleset_version.h"
+ #include "components/translate/core/browser/translate_metrics_logger_impl.h"
+ #include "components/variations/service/variations_service.h"
+ #include "components/variations/synthetic_trials_active_group_id_provider.h"
+@@ -144,6 +147,7 @@
+ #include "third_party/blink/public/common/origin_trials/origin_trials_settings_provider.h"
+ #include "third_party/perfetto/include/perfetto/tracing/track.h"
+ #include "ui/base/l10n/l10n_util.h"
++#include "ui/base/resource/resource_bundle.h"
+ #include "ui/color/color_provider_manager.h"
+ #include "ui/gl/gl_switches.h"
+ 
+@@ -1751,7 +1755,16 @@ void ChromeBrowserMainParts::PreBrowserStart() {
+   // immediately after its construction, provided that the rules are already
+   // available at no cost in an indexed format. This enables activating
+   // subresource filtering, if needed, also for page loads on start-up.
+-  g_browser_process->subresource_filter_ruleset_service();
++  if (auto* ruleset_service =
++          g_browser_process->subresource_filter_ruleset_service()) {
++    // The rules come with the browser. They are indexed once after an update.
++    subresource_filter::UnindexedRulesetInfo ruleset_info;
++    ruleset_info.content_version =
++        ui::ResourceBundle::GetSharedInstance().LoadDataResourceString(
++            IDR_AD_BLOCKING_RULES_VERSION);
++    ruleset_info.resource_id = IDR_AD_BLOCKING_RULES;
++    ruleset_service->IndexAndStoreAndPublishRulesetIfNeeded(ruleset_info);
++  }
+ 
+ #if BUILDFLAG(IS_WIN)
+   StartupLaunchManager::From(g_browser_process)->CommitLaunchOnStartupState();
+diff --git a/components/browser_ui/strings/android/site_settings.grdp b/components/browser_ui/strings/android/site_settings.grdp
+index 7b8b6a388ca4d3633d0d12587314e41ccd6f5887..ac65bb03644fdf0ca99e3f2cefc932864f5e6f24 100644
+--- a/components/browser_ui/strings/android/site_settings.grdp
++++ b/components/browser_ui/strings/android/site_settings.grdp
+@@ -419,25 +419,25 @@
+   <!-- Ads -->
+ 
+   <message name="IDS_INTRUSIVE_ADS_INFORMATION" desc="The extra information at the top of the Site Details page when the site tends to show intrusive ads">
+-    This site shows intrusive or misleading ads
++    Ads and trackers are blocked on this site
+   </message>
+   <message name="IDS_WEBSITE_SETTINGS_CATEGORY_ADS_BLOCKED_LIST" desc="Summary text explaining that the Ads permission is set to block ads on some sites. To be shown in the list of permission categories.">
+-    Blocked on some sites
++    Blocked
+   </message>
+   <message name="IDS_SITE_SETTINGS_PAGE_INTRUSIVE_ADS_LABEL" desc="We're renaming the existing 'Ads' setting (visit chrome://settings/content and click 'Additional content settings'). We need to rename this setting because we're introducing 3 new ad settings on the new 'Ad privacy' page. This string is the name of a setting. Here, it serves as the label of a button that opens the 'Intrusive ads' page.">
+-    Intrusive ads
++    Ads and trackers
+   </message>
+   <message name="IDS_SITE_SETTINGS_PAGE_INTRUSIVE_ALLOWED_SUB_LABEL" desc="1 of 2 states for the 'Intrusive ads' setting.">
+-    Any site you visit can show any ad to you
++    Sites can show ads and use trackers
+   </message>
+   <message name="IDS_SITE_SETTINGS_PAGE_INTRUSIVE_BLOCKED_SUB_LABEL" desc="2 of 2 states for the 'intrusive ads' setting.">
+-    Ads are blocked on sites known to show intrusive or misleading ads
++    Ads and trackers are blocked on all sites
+   </message>
+   <message name="IDS_SITE_SETTINGS_PAGE_INTRUSIVE_ADS_A11Y" desc="The screen reader announcement describing a toggle with two states to either allow all ads or to block intrusive ads. It is important to keep this string as two full sentences terminated by a period.">
+-    When on, sites can show any ad to you. When off, sites can’t show intrusive or misleading ads.
++    When on, sites can show ads and use trackers. When off, ads and trackers are blocked on all sites.
+   </message>
+   <message name="IDS_WEBSITE_SETTINGS_ADS_PAGE_DESCRIPTION" desc="Description of intrusive ads content setting.">
+-    Sites usually show ads so that they can provide content or services free of charge. But, some sites are known to show intrusive or misleading ads.
++    Ads and trackers are blocked with the EasyList and EasyPrivacy lists. If a site does not work, add it as an exception here, or allow ads for it in the page info.
+   </message>
+ 
+   <!-- Anti-abuse -->
+diff --git a/components/resources/ad_blocking_resources.grdp b/components/resources/ad_blocking_resources.grdp
+new file mode 100644
+index 0000000000000000000000000000000000000000..7fd25f931adcfcc39b3ffa80e068737ae652243c
+--- /dev/null
++++ b/components/resources/ad_blocking_resources.grdp
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<grit-part>
++  <include name="IDR_AD_BLOCKING_RULES" file="../../third_party/subresource-filter-ruleset/data/UnindexedRules" type="BINDATA" compress="gzip" />
++  <include name="IDR_AD_BLOCKING_RULES_VERSION" file="../../third_party/subresource-filter-ruleset/data/RulesVersion" type="BINDATA" />
++</grit-part>
+diff --git a/components/resources/components_resources.grd b/components/resources/components_resources.grd
+index 32b1197c05b71b284f6af56ed4063d8cf9fb82eb..4edccd287e725506a4218ec8479cddafd51e1e01 100644
+--- a/components/resources/components_resources.grd
++++ b/components/resources/components_resources.grd
+@@ -14,6 +14,7 @@ dev_ui_components_resources.grd.
+   <release seq="1">
+     <includes>
+       <part file="about_ui_resources.grdp" />
++      <part file="ad_blocking_resources.grdp" />
+       <part file="commerce_resources.grdp" />
+       <part file="neterror_resources.grdp" />
+       <part file="notifications_global_cache_list.grdp" />
+diff --git a/components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.cc b/components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.cc
+index 839575284340deb4f7e963bd8aa45058e03e95b7..67dcdbcb04df541a65ea41b403a823037d2f22b9 100644
+--- a/components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.cc
++++ b/components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.cc
+@@ -582,7 +582,9 @@ void ContentSubresourceFilterThrottleManager::
+   CHECK(!navigation_handle.IsSameDocument());
+   CHECK(!ShouldInheritActivation(navigation_handle.GetURL()));
+ 
+-  if (IsInSubresourceFilterRoot(&navigation_handle) && database_manager_) {
++  // Without Safe Browsing there is no database, and the filter runs on all
++  // sites.
++  if (IsInSubresourceFilterRoot(&navigation_handle)) {
+     registry.AddThrottle(std::make_unique<SafeBrowsingPageActivationThrottle>(
+         registry, profile_interaction_manager_.get(), database_manager_));
+   }
+diff --git a/components/subresource_filter/content/browser/profile_interaction_manager.cc b/components/subresource_filter/content/browser/profile_interaction_manager.cc
+index 63e1b6c386490a418d39c8bbe92ebac9de250820..d8a0192f0430ebef62ae1a4f9ab20527b4e6e8f1 100644
+--- a/components/subresource_filter/content/browser/profile_interaction_manager.cc
++++ b/components/subresource_filter/content/browser/profile_interaction_manager.cc
+@@ -68,28 +68,7 @@ void ProfileInteractionManager::OnAdsViolationTriggered(
+     return;
+   }
+ 
+-  // If the feature is disabled, simulate ads interventions as if we were
+-  // enforcing on ads: do not record new interventions if we would be enforcing
+-  // an intervention on ads already.
+-  //
+-  // TODO(crbug.com/40721691): Add support for enabling ads interventions
+-  // separately for different ads violations.
+-  const GURL& url = rfh->GetLastCommittedURL();
+-  std::optional<AdsInterventionManager::LastAdsIntervention> last_intervention =
+-      profile_context_->ads_intervention_manager()->GetLastAdsIntervention(url);
+-  // TODO(crbug.com/40721691): If a host triggers multiple times on a single
+-  // navigate and the durations don't match, we'll use the last duration rather
+-  // than the longest. The metadata should probably store the activation with
+-  // the longest duration.
+-  if (last_intervention && last_intervention->duration_since <
+-                               AdsInterventionManager::GetInterventionDuration(
+-                                   last_intervention->ads_violation)) {
+-    return;
+-  }
+-
+-  profile_context_->ads_intervention_manager()
+-      ->TriggerAdsInterventionForUrlOnSubsequentLoads(url, triggered_violation);
+-
++  // The filter is on for every site already, so nothing is stored about this one.
+   ads_violation_triggered_for_last_committed_navigation_ = true;
+ }
+ 
+@@ -109,13 +88,8 @@ mojom::ActivationLevel ProfileInteractionManager::OnPageActivationComputed(
+     *decision = ActivationDecision::ACTIVATED;
+   }
+ 
++  // The filter runs on every site, so nothing is stored about the visited ones.
+   const GURL& url(navigation_handle->GetURL());
+-  if (url.SchemeIsHTTPOrHTTPS()) {
+-    profile_context_->settings_manager()->SetSiteMetadataBasedOnActivation(
+-        url, effective_activation_level == mojom::ActivationLevel::kEnabled,
+-        SubresourceFilterContentSettingsManager::ActivationSource::
+-            kSafeBrowsing);
+-  }
+ 
+   if (profile_context_->settings_manager()->GetSitePermission(url) ==
+       CONTENT_SETTING_ALLOW) {
+diff --git a/components/subresource_filter/content/browser/safe_browsing_page_activation_throttle.cc b/components/subresource_filter/content/browser/safe_browsing_page_activation_throttle.cc
+index e8fd814dcf6515a8160addda995dfafdec0dce96..cf3d42aee73fe0e830bba2c818cff68c59ea5a95 100644
+--- a/components/subresource_filter/content/browser/safe_browsing_page_activation_throttle.cc
++++ b/components/subresource_filter/content/browser/safe_browsing_page_activation_throttle.cc
+@@ -91,10 +91,12 @@ SafeBrowsingPageActivationThrottle::SafeBrowsingPageActivationThrottle(
+     : NavigationThrottle(registry),
+       database_client_(nullptr),
+       delegate_(delegate) {
+-  database_client_.reset(new SubresourceFilterSafeBrowsingClient(
+-      std::move(database_manager), this,
+-      base::SingleThreadTaskRunner::GetCurrentDefault(),
+-      delegate_ ? delegate_->GetV5GetHashProtocolManager() : nullptr));
++  if (database_manager) {
++    database_client_.reset(new SubresourceFilterSafeBrowsingClient(
++        std::move(database_manager), this,
++        base::SingleThreadTaskRunner::GetCurrentDefault(),
++        delegate_ ? delegate_->GetV5GetHashProtocolManager() : nullptr));
++  }
+ 
+   CHECK(IsInSubresourceFilterRoot(&registry.GetNavigationHandle()));
+   CheckCurrentUrl();
+@@ -165,9 +167,15 @@ SafeBrowsingPageActivationThrottle::ConfigResult::ConfigResult(
+ SafeBrowsingPageActivationThrottle::ConfigResult::~ConfigResult() = default;
+ 
+ void SafeBrowsingPageActivationThrottle::CheckCurrentUrl() {
+-  CHECK(database_client_);
+   check_results_.emplace_back();
+   size_t id = check_results_.size() - 1;
++  if (!database_client_) {
++    // Nothing to ask: the page is on no list.
++    check_results_.back().request_id = id;
++    check_results_.back().start_time = base::TimeTicks::Now();
++    check_results_.back().finished = true;
++    return;
++  }
+   database_client_->CheckUrl(navigation_handle()->GetURL(), id,
+                              base::TimeTicks::Now());
+ }
+diff --git a/components/subresource_filter/content/browser/subresource_filter_content_settings_manager.cc b/components/subresource_filter/content/browser/subresource_filter_content_settings_manager.cc
+index 436bc657d6ec7a45cf991e3a11c6ce67fd9150c0..71dd1e22752090c0b8f1895ad3dd24a751e8745a 100644
+--- a/components/subresource_filter/content/browser/subresource_filter_content_settings_manager.cc
++++ b/components/subresource_filter/content/browser/subresource_filter_content_settings_manager.cc
+@@ -87,24 +87,9 @@ void SubresourceFilterContentSettingsManager::OnDidShowUI(const GURL& url) {
+ 
+ bool SubresourceFilterContentSettingsManager::ShouldShowUIForSite(
+     const GURL& url) const {
+-  if (!should_use_smart_ui()) {
+-    return true;
+-  }
+-
+-  std::optional<base::DictValue> dict = GetSiteMetadata(url);
+-  if (!dict) {
+-    return true;
+-  }
+-
+-  if (std::optional<double> last_shown_time =
+-          dict->FindDouble(kInfobarLastShownTimeKey)) {
+-    base::Time last_shown =
+-        base::Time::FromSecondsSinceUnixEpoch(*last_shown_time);
+-    if (clock_->Now() - last_shown < kDelayBeforeShowingInfobarAgain) {
+-      return false;
+-    }
+-  }
+-  return true;
++  // Ads are blocked on every site. Saying so on each of them would be a
++  // nuisance; the switch is in the page info and in the site settings.
++  return false;
+ }
+ 
+ void SubresourceFilterContentSettingsManager::SetSiteMetadataBasedOnActivation(
+@@ -248,21 +233,8 @@ bool SubresourceFilterContentSettingsManager::ShouldDeleteDataWithNoActivation(
+ 
+ bool SubresourceFilterContentSettingsManager::GetSiteActivationFromMetadata(
+     const GURL& url) {
+-  std::optional<base::DictValue> dict = GetSiteMetadata(url);
+-
+-  // If there is no dict, this is metadata V1, absence of metadata
+-  // implies no activation.
+-  if (!dict) {
+-    return false;
+-  }
+-
+-  std::optional<bool> site_activation_status = dict->FindBool(kActivatedKey);
+-
+-  // If there is no explicit site activation status, it is metadata V1:
+-  // use the presence of metadata as indicative of the site activation.
+-  // Otherwise it is metadata V2, we return the activation stored in
+-  // kActivatedKey.
+-  return !site_activation_status || *site_activation_status;
++  // The filter runs on every site.
++  return url.SchemeIsHTTPOrHTTPS();
+ }
+ 
+ void SubresourceFilterContentSettingsManager::ClearSiteMetadata(
+diff --git a/components/subresource_filter/content/renderer/subresource_filter_agent.cc b/components/subresource_filter/content/renderer/subresource_filter_agent.cc
+index fd8479fe6ccd739ecf5e1c20e23fc6a3a93b7a9b..cefa8a7e32ee2d19290b2b80e8f82969bbeab276 100644
+--- a/components/subresource_filter/content/renderer/subresource_filter_agent.cc
++++ b/components/subresource_filter/content/renderer/subresource_filter_agent.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "components/subresource_filter/content/renderer/subresource_filter_agent.h"
+ 
++#include <algorithm>
+ #include <utility>
+ 
+ #include "base/check.h"
+@@ -11,11 +12,15 @@
+ #include "base/functional/bind.h"
+ #include "base/memory/ref_counted.h"
+ #include "base/metrics/histogram_macros.h"
++#include "base/strings/strcat.h"
++#include "base/strings/string_split.h"
++#include "base/strings/string_util.h"
+ #include "base/time/time.h"
+ #include "components/subresource_filter/content/common/utils.h"
+ #include "components/subresource_filter/content/renderer/unverified_ruleset_dealer.h"
+ #include "components/subresource_filter/content/renderer/web_document_subresource_filter_impl.h"
+ #include "components/subresource_filter/core/common/document_subresource_filter.h"
++#include "components/subresource_filter/core/common/indexed_ruleset.h"
+ #include "components/subresource_filter/core/common/memory_mapped_ruleset.h"
+ #include "components/subresource_filter/core/common/scoped_timers.h"
+ #include "components/subresource_filter/core/common/time_measurements.h"
+@@ -26,9 +31,13 @@
+ #include "third_party/blink/public/common/associated_interfaces/associated_interface_registry.h"
+ #include "third_party/blink/public/common/features.h"
+ #include "third_party/blink/public/common/frame/frame_ad_evidence.h"
++#include "third_party/blink/public/platform/web_string.h"
+ #include "third_party/blink/public/platform/web_worker_fetch_context.h"
++#include "third_party/blink/public/web/web_css_origin.h"
+ #include "third_party/blink/public/web/web_document.h"
+ #include "third_party/blink/public/web/web_document_loader.h"
++#include "third_party/blink/public/web/web_element.h"
++#include "third_party/blink/public/web/web_element_collection.h"
+ #include "third_party/blink/public/web/web_local_frame.h"
+ #include "url/url_constants.h"
+ 
+@@ -299,7 +308,93 @@ void SubresourceFilterAgent::SetAdEvidenceForInitialEmptySubframe() {
+   }
+ }
+ 
++// The ruleset has this selector for the sites with a "generichide" exception.
++constexpr std::string_view kNoGenericHidingSelector = "#no-generic-hiding";
++
++bool SubresourceFilterAgent::CanHideElements() {
++  return filter_for_last_created_document_ &&
++         filter_for_last_created_document_->activation_state()
++                 .activation_level == mojom::ActivationLevel::kEnabled &&
++         !filter_for_last_created_document_->activation_state()
++              .filtering_disabled_for_document;
++}
++
++void SubresourceFilterAgent::HideElementsOfThisSite() {
++  if (!CanHideElements()) {
++    return;
++  }
++  std::vector<std::string_view> selectors;
++  filter_for_last_created_document_->GetDomainSelectors(selectors);
++  can_hide_by_class_and_id_ =
++      !std::ranges::contains(selectors, kNoGenericHidingSelector);
++  InsertHidingStyleSheet(selectors);
++}
++
++void SubresourceFilterAgent::HideElementsByClassAndId() {
++  if (!CanHideElements() || !can_hide_by_class_and_id_) {
++    return;
++  }
++
++  std::vector<std::string_view> selectors;
++  const blink::WebString class_attribute = blink::WebString::FromUtf8("class");
++  blink::WebElementCollection elements =
++      render_frame()->GetWebFrame()->GetDocument().All();
++  for (blink::WebElement element = elements.FirstItem(); !element.IsNull();
++       element = elements.NextItem()) {
++    const std::string id = element.GetIdAttribute().Utf8();
++    if (!id.empty() && names_checked_for_hiding_.insert("#" + id).second) {
++      const uint32_t hash = GetStyleRuleHash(id);
++      if (filter_for_last_created_document_->MaybeHasStyleRule(hash)) {
++        filter_for_last_created_document_->GetSelectorsById(id, hash,
++                                                            selectors);
++      }
++    }
++    const std::string classes = element.GetAttribute(class_attribute).Utf8();
++    for (const std::string& name :
++         base::SplitString(classes, base::kWhitespaceASCII,
++                           base::KEEP_WHITESPACE, base::SPLIT_WANT_NONEMPTY)) {
++      if (!names_checked_for_hiding_.insert("." + name).second) {
++        continue;
++      }
++      const uint32_t hash = GetStyleRuleHash(name);
++      if (filter_for_last_created_document_->MaybeHasStyleRule(hash)) {
++        filter_for_last_created_document_->GetSelectorsByClass(name, hash,
++                                                               selectors);
++      }
++    }
++  }
++  InsertHidingStyleSheet(selectors);
++}
++
++void SubresourceFilterAgent::InsertHidingStyleSheet(
++    const std::vector<std::string_view>& selectors) {
++  if (selectors.empty()) {
++    return;
++  }
++  // One rule for each selector, because one that Blink can't parse would void
++  // the others in its rule.
++  std::string style_sheet;
++  for (std::string_view selector : selectors) {
++    base::StrAppend(&style_sheet,
++                    {selector, "{display:none!important}\n"});
++  }
++  render_frame()->GetWebFrame()->GetDocument().InsertStyleSheet(
++      blink::WebString::FromUtf8(style_sheet), nullptr,
++      blink::WebCssOrigin::kUser);
++}
++
++void SubresourceFilterAgent::DidCreateDocumentElement() {
++  HideElementsOfThisSite();
++}
++
++void SubresourceFilterAgent::DidDispatchDOMContentLoadedEvent() {
++  HideElementsByClassAndId();
++}
++
+ void SubresourceFilterAgent::DidCreateNewDocument() {
++  names_checked_for_hiding_.clear();
++  can_hide_by_class_and_id_ = true;
++
+   // TODO(csharrison): Use WebURL and WebSecurityOrigin for efficiency here,
+   // which requires changes to the unit tests.
+   const GURL& url = GetDocumentURL();
+@@ -370,6 +465,9 @@ void SubresourceFilterAgent::DidFinishLoad() {
+   if (!filter_for_last_created_document_) {
+     return;
+   }
++  // Scripts may have added elements since the document was parsed.
++  HideElementsByClassAndId();
++
+   const auto& statistics =
+       filter_for_last_created_document_->filter().statistics();
+   SendDocumentLoadStatistics(statistics);
+diff --git a/components/subresource_filter/content/renderer/subresource_filter_agent.h b/components/subresource_filter/content/renderer/subresource_filter_agent.h
+index 22ab7037f8fd9ffae665c3dc8a6d2502e33cbebd..8758ee515b506089523a668ae21599b6de470608 100644
+--- a/components/subresource_filter/content/renderer/subresource_filter_agent.h
++++ b/components/subresource_filter/content/renderer/subresource_filter_agent.h
+@@ -6,6 +6,10 @@
+ #define COMPONENTS_SUBRESOURCE_FILTER_CONTENT_RENDERER_SUBRESOURCE_FILTER_AGENT_H_
+ 
+ #include <memory>
++#include <set>
++#include <string>
++#include <string_view>
++#include <vector>
+ 
+ #include "base/memory/raw_ptr.h"
+ #include "base/memory/weak_ptr.h"
+@@ -128,9 +132,21 @@ class SubresourceFilterAgent
+   void OnSubresourceFilterAgentRequest(
+       mojo::PendingAssociatedReceiver<mojom::SubresourceFilterAgent> receiver);
+ 
++  // Whether the filter of the current document hides elements too.
++  bool CanHideElements();
++
++  // Hides the elements that the ruleset has selectors for: first those with
++  // rules for this site, then those with rules for the classes and ids that are
++  // on the page.
++  void HideElementsOfThisSite();
++  void HideElementsByClassAndId();
++  void InsertHidingStyleSheet(const std::vector<std::string_view>& selectors);
++
+   // content::RenderFrameObserver:
+   void OnDestruct() override;
+   void DidCreateNewDocument() override;
++  void DidCreateDocumentElement() override;
++  void DidDispatchDOMContentLoadedEvent() override;
+   void DidFailProvisionalLoad() override;
+   void DidFinishLoad() override;
+   void WillCreateWorkerFetchContext(blink::WebWorkerFetchContext*) override;
+@@ -150,6 +166,13 @@ class SubresourceFilterAgent
+ 
+   base::WeakPtr<WebDocumentSubresourceFilterImpl>
+       filter_for_last_created_document_;
++
++  // False on sites where the rules for all sites must not hide elements.
++  bool can_hide_by_class_and_id_ = true;
++
++  // The ".class" and "#id" names of the document that were looked up already.
++  std::set<std::string> names_checked_for_hiding_;
++
+   base::WeakPtrFactory<SubresourceFilterAgent> weak_ptr_factory_{this};
+ };
+ 
+diff --git a/components/subresource_filter/core/browser/subresource_filter_features.cc b/components/subresource_filter/core/browser/subresource_filter_features.cc
+index 888b6549b864a5e2c0d552204fcab350a1763026..32245a8670eecdfe2c67d0b4f48e0ca0aa320418 100644
+--- a/components/subresource_filter/core/browser/subresource_filter_features.cc
++++ b/components/subresource_filter/core/browser/subresource_filter_features.cc
+@@ -290,9 +290,9 @@ Configuration Configuration::MakePresetForLiveRunOnPhishingSites() {
+ 
+ // static
+ Configuration Configuration::MakePresetForPerformanceTestingDryRunOnAllSites() {
+-  Configuration config(mojom::ActivationLevel::kDryRun,
++  // Not a dry run: this is what blocks ads and trackers on all sites.
++  Configuration config(mojom::ActivationLevel::kEnabled,
+                        ActivationScope::ALL_SITES);
+-  config.activation_options.performance_measurement_rate = 0.01;
+   config.activation_conditions.priority = 500;
+   return config;
+ }

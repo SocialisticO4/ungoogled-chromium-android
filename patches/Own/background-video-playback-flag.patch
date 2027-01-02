@@ -1,0 +1,121 @@
+description: Add a flag to keep videos playing in the background.
+
+---
+diff --git a/chrome/browser/ungoogled_flag_entries.h b/chrome/browser/ungoogled_flag_entries.h
+index 4ba4561d37c265aaa58b7c7dd00cc34b9a7f8b7f..db7818a83464dbec41405448104c54558e1eb81b 100644
+--- a/chrome/browser/ungoogled_flag_entries.h
++++ b/chrome/browser/ungoogled_flag_entries.h
+@@ -4,6 +4,10 @@
+ 
+ #ifndef CHROME_BROWSER_UNGOOGLED_FLAG_ENTRIES_H_
+ #define CHROME_BROWSER_UNGOOGLED_FLAG_ENTRIES_H_
++    {"background-video-playback",
++     "Background video playback",
++     "Videos with sound go on playing when you leave the tab or the browser. Websites are not told that you left. ungoogled-chromium-android flag.",
++     kOsAndroid, FEATURE_VALUE_TYPE(media::kBackgroundVideoPlayback)},
+     {"disable-peerconnection",
+      "Disable WebRTC peerconnection",
+      "Prevent JavaScript from creating RTCPeerConnection object. ungoogled-chromium-android flag.",
+diff --git a/media/base/media_switches.cc b/media/base/media_switches.cc
+index 5fbe1b832d9374d5aaeebd53d900aad47ee9fa10..d895ca4ec284b2c4f9f93940914d99cc123d11e6 100644
+--- a/media/base/media_switches.cc
++++ b/media/base/media_switches.cc
+@@ -943,6 +943,11 @@ BASE_FEATURE(kRenderMutedAudio, base::FEATURE_ENABLED_BY_DEFAULT);
+ // though it has long been enabled by default.
+ BASE_FEATURE(kResolutionBasedDecoderPriority, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
++// Lets videos with sound go on playing when the tab or the browser is in the
++// background, and does not tell the page that it is hidden.
++// ungoogled-chromium-android flag.
++BASE_FEATURE(kBackgroundVideoPlayback, base::FEATURE_DISABLED_BY_DEFAULT);
++
+ // Let videos be resumed via remote controls (for example, the notification)
+ // when in background.
+ BASE_FEATURE(kResumeBackgroundVideo,
+diff --git a/media/base/media_switches.h b/media/base/media_switches.h
+index 655f9da597eff87ae92919c2aefaacbb2a2d19a1..ae126319d324cccbaee01f47e18357e48df9c8ae 100644
+--- a/media/base/media_switches.h
++++ b/media/base/media_switches.h
+@@ -282,6 +282,7 @@ MEDIA_EXPORT BASE_DECLARE_FEATURE(kRecordMediaEngagementScores);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kRecordWebAudioEngagement);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kRenderMutedAudio);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kResolutionBasedDecoderPriority);
++MEDIA_EXPORT BASE_DECLARE_FEATURE(kBackgroundVideoPlayback);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kResumeBackgroundVideo);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kRevokeMediaSourceObjectURLOnAttach);
+ MEDIA_EXPORT BASE_DECLARE_FEATURE(kSodaXnnpackDelegate);
+diff --git a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/renderer/core/dom/document.cc
+index 8fb54ca33ca77643ded7856b57694c5643b9f749..4e74679005b65ffbd83cd313204e075f843b02d0 100644
+--- a/third_party/blink/renderer/core/dom/document.cc
++++ b/third_party/blink/renderer/core/dom/document.cc
+@@ -54,6 +54,7 @@
+ #include "mojo/public/cpp/bindings/pending_remote.h"
+ #include "mojo/public/cpp/bindings/remote.h"
+ #include "mojo/public/mojom/base/text_direction.mojom-blink.h"
++#include "media/base/media_switches.h"
+ #include "net/base/schemeful_site.h"
+ #include "services/metrics/public/cpp/delegating_ukm_recorder.h"
+ #include "services/metrics/public/cpp/metrics_utils.h"
+@@ -2371,6 +2372,18 @@ bool Document::IsPrefetchOnly() const {
+   return no_state_prefetch_client && no_state_prefetch_client->IsPrefetchOnly();
+ }
+ 
++namespace {
++
++// With background playback, pages are not told that they are hidden, because
++// many pause their videos then.
++bool KeepsPageVisibleInBackground(const Document& document) {
++  return !document.IsPrerendering() && !document.IsPrefetchOnly() &&
++         document.GetFrame() && document.GetFrame()->GetPage() &&
++         base::FeatureList::IsEnabled(media::kBackgroundVideoPlayback);
++}
++
++}  // namespace
++
+ V8VisibilityState Document::visibilityState() const {
+   if (hidden()) {
+     return V8VisibilityState(V8VisibilityState::Enum::kHidden);
+@@ -2388,6 +2401,10 @@ bool Document::prerendering() const {
+ }
+ 
+ bool Document::hidden() const {
++  if (load_event_progress_ < kUnloadVisibilityChangeInProgress &&
++      KeepsPageVisibleInBackground(*this)) {
++    return false;
++  }
+   return !IsPageVisible();
+ }
+ 
+@@ -2407,10 +2424,12 @@ void Document::DidChangeVisibilityState() {
+     // tab and update the visibility state.
+     return;
+   }
+-  DispatchEvent(*Event::CreateBubble(event_type_names::kVisibilitychange));
+-  // Also send out the deprecated version until it can be removed.
+-  DispatchEvent(
+-      *Event::CreateBubble(event_type_names::kWebkitvisibilitychange));
++  if (!KeepsPageVisibleInBackground(*this)) {
++    DispatchEvent(*Event::CreateBubble(event_type_names::kVisibilitychange));
++    // Also send out the deprecated version until it can be removed.
++    DispatchEvent(
++        *Event::CreateBubble(event_type_names::kWebkitvisibilitychange));
++  }
+ 
+   if (IsPageVisible())
+     GetDocumentAnimations().MarkAnimationsCompositorPending();
+diff --git a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/third_party/blink/renderer/platform/media/web_media_player_impl.cc
+index eb6d6f364d2fc4fb3df8190a85b97be2193c89a6..85f051026504998fa48941a87702f6d24c79f0bd 100644
+--- a/third_party/blink/renderer/platform/media/web_media_player_impl.cc
++++ b/third_party/blink/renderer/platform/media/web_media_player_impl.cc
+@@ -3749,6 +3749,11 @@ bool WebMediaPlayerImpl::ShouldPausePlaybackWhenHidden() const {
+   if (is_flinging_)
+     return false;
+ 
++  if (preserve_audio &&
++      base::FeatureList::IsEnabled(media::kBackgroundVideoPlayback)) {
++    return false;
++  }
++
+   // If suspending background video, pause any video that's not unlocked to play
+   // in the background.
+   if (is_background_suspend_enabled) {

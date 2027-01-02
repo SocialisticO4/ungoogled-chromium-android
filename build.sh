@@ -185,7 +185,17 @@ function prepare_repos {
   python3 src/build/linux/sysroot_scripts/install-sysroot.py --arch=amd64
   python3 src/build/linux/sysroot_scripts/install-sysroot.py --arch=i386
   python3 src/v8/tools/builtins-pgo/download_profiles.py download --depot-tools "$(pwd -P)/depot_tools" --check-v8-revision --quiet || return $?
-  cp misc/UnindexedRules src/third_party/subresource-filter-ruleset/data
+  write_ad_rules
+}
+
+# The newest block lists, or the ones in this repository if they can't be downloaded.
+write_ad_rules() {
+  local rules=src/third_party/subresource-filter-ruleset/data
+  mkdir -p "$rules"
+  python3 tools/ad_rules.py "$rules" && return 0
+  echo "WARNING: no new block lists, taking the stored ones"
+  gunzip -c misc/UnindexedRules.gz > "$rules/UnindexedRules"
+  sha256sum "$rules/UnindexedRules" | head -c 16 > "$rules/RulesVersion"
 }
 
 function reverse_change {
@@ -211,7 +221,9 @@ build_fingerprint() {
 catch_up() {
   local old added patch
   old=$(awk '/^commit /{print $2; exit}' "$stamp_file")
-  git diff --quiet "$old" HEAD -- .build_config .gclient android_flags.gn android_flags.release.gn pruning_2.list domain_sub_2.list \
+  settings() { git show "$1:.build_config" | grep -v '^ungoogled_chromium_android_revision='; }
+  [ "$(settings "$old")" = "$(settings HEAD)" ] || { echo "FATAL: the version changed since $old, start a clean build"; return 1; }
+  git diff --quiet "$old" HEAD -- .gclient android_flags.gn android_flags.release.gn pruning_2.list domain_sub_2.list \
     || { echo "FATAL: settings changed since $old, start a clean build"; return 1; }
   [ -z "$(git diff --name-only --diff-filter=a "$old" HEAD -- patches ':!patches/series')" ] \
     || { echo "FATAL: existing patches changed since $old, start a clean build"; return 1; }
@@ -224,6 +236,7 @@ catch_up() {
     echo "adding $patch"
     patch -p1 --ignore-whitespace --forward --no-backup-if-mismatch -d src -i "$PWD/patches/$patch" || return 1
   done
+  [ -f src/third_party/subresource-filter-ruleset/data/RulesVersion ] || write_ad_rules
   sed -i "s/^commit .*/commit     $(git rev-parse HEAD)/; s/^fingerprint .*/fingerprint $(build_fingerprint | sha256sum | cut -d' ' -f1)/" "$stamp_file"
 }
 

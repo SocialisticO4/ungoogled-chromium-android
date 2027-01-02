@@ -1,5 +1,6 @@
 import unittest
 
+import ad_rules
 import bump
 import plan
 import port
@@ -52,6 +53,63 @@ class Port(unittest.TestCase):
         head, parts = port.sections(text)
         self.assertEqual(head + ''.join(p[2] for p in parts), text)
         self.assertEqual([p[0] for p in parts], ['x.cc', 'y'])
+
+
+class AdRules(unittest.TestCase):
+    def fields(self, line):
+        """The top fields of a rule for requests, as {number: [values]}."""
+        raw, out = ad_rules.url_rule(line)[0], {}
+
+        def varint():
+            nonlocal raw
+            value = shift = 0
+            while True:
+                byte, raw = raw[0], raw[1:]
+                value |= (byte & 127) << shift
+                shift += 7
+                if byte < 128:
+                    return value
+        while raw:
+            key = varint()
+            value = varint()
+            if key & 7 == 2:
+                value, raw = raw[:value], raw[value:]
+            out.setdefault(key >> 3, []).append(value)
+        return out
+
+    def test_host_rule(self):
+        got = self.fields('||ads.example^$third-party')
+        self.assertEqual(got, {1: [1], 2: [2], 3: [ad_rules.ALL_TYPES], 6: [2], 7: [3], 8: [1],
+                               10: [b'ads.example^']})
+
+    def test_types_and_sites(self):
+        got = self.fields('@@/Ad.js$script,~image,domain=a.example|~b.a.example')
+        self.assertEqual((got[1], got[3], got[10]), ([2], [2], [b'/ad.js']))
+        self.assertEqual(got[5], [b'\n\x0bb.a.example\x10\x01', b'\n\ta.example'])
+        self.assertEqual(self.fields('|http://x.example/$~script')[3], [ad_rules.ALL_TYPES & ~2])
+
+    def test_what_chromium_cannot_do_is_left_out(self):
+        for line in ('/ad[0-9]+/$script', '||a.example^$popup', '||a.example^$redirect=x',
+                     '||a.example^$domain=b.*', '@@||a.example^$domain=~b.*', '*$script', '/^ads/'):
+            with self.assertRaises(ad_rules.Unsupported, msg=line):
+                ad_rules.url_rule(line)
+
+    def test_site_without_generic_hiding(self):
+        self.assertEqual(ad_rules.url_rule('@@||a.example^$generichide'), (None, 'a.example'))
+
+    def test_selectors(self):
+        self.assertEqual(ad_rules.split_selector('.a, div:not(.b, .c) > #d'), ['.a', 'div:not(.b, .c) > #d'])
+        self.assertEqual(ad_rules.anchor('div:not(.b) > #d[title=".x"]'), ('#', 'd'))
+        self.assertEqual(ad_rules.anchor('.sm\\:ad .top'), ('.', 'top'))
+        self.assertIsNone(ad_rules.anchor('a[href^="https://x.example"]'))
+
+    def test_exceptions(self):
+        out, counts = ad_rules.convert(['||a.example^\n||a.example^$badfilter\n||b.example^\n##.x\n'
+                                        '##.y\n#@#.y\n~c.example##.z\nd.example##.x,.w'])
+        self.assertEqual(counts['requests'], 1)
+        # .z exception, .w and .x on d.example, then .x and .z everywhere
+        self.assertEqual(counts['hiding'], 5)
+        self.assertNotIn(b'.y', out)
 
 
 if __name__ == '__main__':

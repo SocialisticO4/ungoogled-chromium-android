@@ -21,6 +21,16 @@ checksums and signing certificate.
 different. Export your bookmarks (menu, Bookmarks), uninstall the old copy, install this one, import the bookmarks.
 Open tabs, saved passwords, history and site logins on the phone are lost with the old copy. This is needed once.
 
+**What this build adds:**
+
+* **Ads and trackers are blocked** on all sites, without an extension. The rules are
+  [EasyList and EasyPrivacy](https://easylist.to/), taken fresh for every build. To turn it off for one site, tap the icon
+  left of the address, then Permissions, Ads. For all sites: Settings, Site settings, Ads and trackers.
+  Ads that a site serves like its own content, such as those in YouTube videos, need an extension like uBlock Origin.
+* **Video calls work.** Sites see only the address that they see anyway, not the ones in your home network.
+* **Dark websites:** Settings, Theme, "Darken websites". It can be turned off for single sites in the menu.
+* **Videos keep playing in the background** once `chrome://flags/#background-video-playback` is enabled.
+
 **What does not work:** signing in to a Google account in the browser, Google sync, and casting, because every
 Google service is removed.
 
@@ -85,7 +95,10 @@ In descending order of significance (i.e. most important objective first):
 * Android specific enhancements:
    * Add flag to always send `save-data` in header
    * Add flag to clear browsing data on exit
-   * Add flag to disable WebRTC. This flag is enabled by default.
+   * Add flag to disable WebRTC. This build leaves WebRTC on and hides local addresses.
+   * Add flag to keep videos playing in the background
+   * Block ads and trackers on all sites with Chromium's own subresource filter
+   * Show the switch for dark websites
    * Rename the package to `org.ungoogled.chromium.stable`, so it can be installed alongside Chrome
 * Borrowed from Bromite:
    * Always incognito mode

@@ -105,5 +105,9 @@ Own/disable-gemini-by-default.patch
 src-fix/fix-content-analysis-delegate-android-158.patch
 src-fix/fix-gms-dangling-deps-159.patch
 src-fix/fix-drop-without-content-analysis-159.patch
+Own/block-ads-and-trackers.patch
+Own/enable-video-calls.patch
+Own/dark-websites-switch.patch
+Own/background-video-playback-flag.patch
 
 #Other/debug-fix.patch

@@ -1,3 +1,9 @@
+# 159.0.8154.112-2
+* Ads and trackers are blocked on all sites, with EasyList and EasyPrivacy. Switch: Settings, Site settings, Ads and trackers
+* Video calls work: WebRTC is on, without showing sites the addresses in your home network
+* New switch for dark websites: Settings, Theme
+* New flag to keep videos playing in the background: chrome://flags/#background-video-playback
+
 # 159.0.8154.112-1
 * Upstream update
 * Releases are now built, signed and published by GitHub Actions

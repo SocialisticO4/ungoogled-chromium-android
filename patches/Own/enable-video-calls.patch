@@ -1,0 +1,29 @@
+description: Let video calls work. WebRTC is on, and shows sites only the address that they see anyway.
+
+---
+diff --git a/chrome/browser/ui/browser_ui_prefs.cc b/chrome/browser/ui/browser_ui_prefs.cc
+index 42a5109c0a95d60018437ca11c427af01671e14b..090230755c28d75af94dab3f4f61144ec6b44cb0 100644
+--- a/chrome/browser/ui/browser_ui_prefs.cc
++++ b/chrome/browser/ui/browser_ui_prefs.cc
+@@ -158,7 +158,7 @@ void RegisterBrowserUserPrefs(user_prefs::PrefRegistrySyncable* registry) {
+                                 false);
+ #endif
+   registry->RegisterStringPref(prefs::kWebRTCIPHandlingPolicy,
+-                               blink::kWebRTCIPHandlingDisableNonProxiedUdp);
++                               blink::kWebRTCIPHandlingDefaultPublicInterfaceOnly);
+   registry->RegisterListPref(prefs::kWebRTCIPHandlingUrl, base::ListValue());
+   registry->RegisterBooleanPref(prefs::kWebRTCPostQuantumKeyAgreement, false);
+   registry->RegisterStringPref(prefs::kWebRTCUDPPortRange, std::string());
+diff --git a/third_party/blink/common/features.cc b/third_party/blink/common/features.cc
+index ddf4441fd46e4a7292e322cea3961a7b3f962bf5..8c7ae301a177e5026ce5a7869cda31ec539f40fc 100644
+--- a/third_party/blink/common/features.cc
++++ b/third_party/blink/common/features.cc
+@@ -617,7 +617,7 @@ BASE_FEATURE(kDevToolsImprovedNetworkError, base::FEATURE_DISABLED_BY_DEFAULT);
+ BASE_FEATURE(kDevToolsAdsPanel, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
+ // Disable PeerConnection creations. ungoogled-chromium-android flag.
+-BASE_FEATURE(kDisablePeerConnection, base::FEATURE_ENABLED_BY_DEFAULT);
++BASE_FEATURE(kDisablePeerConnection, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ BASE_FEATURE(kDisableArrayBufferSizeLimitsForTesting,
+              base::FEATURE_DISABLED_BY_DEFAULT);
