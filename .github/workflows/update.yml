@@ -15,6 +15,10 @@ on:
         description: 'Run id of a failed build to go on from (kept for three days)'
         type: string
         default: ''
+      built_run:
+        description: 'Run id of a finished build to publish without building again'
+        type: string
+        default: ''
       publish:
         description: 'Publish the result'
         type: boolean
@@ -61,7 +65,7 @@ jobs:
 
   port:
     needs: plan
-    if: needs.plan.outputs.port == 'true'
+    if: needs.plan.outputs.port == 'true' && !inputs.built_run
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -118,7 +122,7 @@ jobs:
 
   build:
     needs: [plan, port]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.port.result == 'success' || needs.plan.outputs.build == 'true') }}
+    if: ${{ !cancelled() && !inputs.built_run && needs.plan.result == 'success' && (needs.port.result == 'success' || needs.plan.outputs.build == 'true') }}
     strategy:
       fail-fast: false
       matrix:
@@ -134,11 +138,12 @@ jobs:
 
   publish:
     needs: [plan, port, build]
-    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name == 'schedule' || inputs.publish) }}
+    if: ${{ !cancelled() && (needs.build.result == 'success' || (inputs.built_run && needs.plan.result == 'success')) && (github.event_name == 'schedule' || inputs.publish) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: release
     permissions:
+      actions: read
       contents: write
       issues: write
       id-token: write
@@ -152,6 +157,8 @@ jobs:
           pattern: unsigned-*
           path: unsigned
           merge-multiple: true
+          run-id: ${{ inputs.built_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Sign and check
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
