@@ -7,8 +7,10 @@ set -euo pipefail
 apk=$1 out=$2 pkg=org.ungoogled.chromium.stable
 mkdir -p "$out"
 sudo apt-get -qq update
-sudo apt-get -qq install -y adb "linux-modules-extra-$(uname -r)" > /dev/null
-sudo modprobe binder_linux devices=binder,hwbinder,vndbinder
+sudo apt-get -qq install -y adb > /dev/null
+modinfo binder_linux > /dev/null 2>&1 || sudo apt-get -qq install -y "linux-modules-extra-$(uname -r)" > /dev/null || true
+sudo modprobe binder_linux devices=binder,hwbinder,vndbinder \
+  || { echo "FATAL: no binder"; grep -i binder "/boot/config-$(uname -r)" /proc/filesystems; exit 1; }
 docker run -d --name android --privileged -p 5555:5555 redroid/redroid:14.0.0_64only-latest \
   androidboot.redroid_width=1080 androidboot.redroid_height=2340 androidboot.redroid_dpi=420 \
   androidboot.redroid_gpu_mode=guest > /dev/null
