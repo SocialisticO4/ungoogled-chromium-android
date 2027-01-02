@@ -2,7 +2,7 @@
 # smoke.sh APK OUT: start the browser on an emulator that translates ARM code, open pages, take pictures.
 # Fails if the browser does not install, crashes, or is not on screen at the end.
 set -euo pipefail
-apk=$1 out=$2 pkg=org.ungoogled.chromium
+apk=$1 out=$2 pkg=org.ungoogled.chromium.stable
 mkdir -p "$out"
 image='system-images;android-34;google_apis;x86_64'
 sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
@@ -18,6 +18,7 @@ echo "ABIs: $("$adb" shell getprop ro.product.cpu.abilist)"
 "$adb" shell settings put global hide_error_dialogs 0
 "$adb" install -r "$apk"
 "$adb" shell pm grant $pkg android.permission.POST_NOTIFICATIONS || true
+echo "largest files:"; unzip -lv "$apk" | sort -k3 -rn | head -25
 "$adb" logcat -c
 n=0
 show() { # show URL SECONDS

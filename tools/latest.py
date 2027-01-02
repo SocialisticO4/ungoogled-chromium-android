@@ -15,5 +15,5 @@ for apk in sorted(folder.glob('ChromePublic_*.apk')):
         digest = hashlib.file_digest(handle, 'sha256').hexdigest()
     abi = {'arm64': 'arm64-v8a', 'arm': 'armeabi-v7a'}[apk.stem.split('_')[1]]
     files[abi] = {'name': apk.name, 'url': f'{base}/{apk.name}', 'size': apk.stat().st_size, 'sha256': digest}
-print(json.dumps({'tag': tag, 'version': tag.rsplit('-', 1)[0], 'package': 'org.ungoogled.chromium', 'minSdk': 29,
+print(json.dumps({'tag': tag, 'version': tag.rsplit('-', 1)[0], 'package': 'org.ungoogled.chromium.stable', 'minSdk': 29,
                   'signer': (ROOT / 'signer.sha256').read_text().strip(), 'files': files}, indent=2))

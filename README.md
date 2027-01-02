@@ -85,7 +85,7 @@ In descending order of significance (i.e. most important objective first):
    * Add flag to always send `save-data` in header
    * Add flag to clear browsing data on exit
    * Add flag to disable WebRTC. This flag is enabled by default.
-   * Rename the package to `org.ungoogled.chromium`, so it can be installed alongside Chrome
+   * Rename the package to `org.ungoogled.chromium.stable`, so it can be installed alongside Chrome
 * Borrowed from Bromite:
    * Always incognito mode
    * Disable DRM media preprovisioning which leaks connections
