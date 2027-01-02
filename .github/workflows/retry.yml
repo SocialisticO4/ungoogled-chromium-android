@@ -1,7 +1,7 @@
 name: Go on after a lost machine
 
 # GitHub's machines sometimes vanish in the middle of a long build. What is finished stays; only the rest runs again,
-# up to three times. A build that failed for a reason of its own is left alone.
+# up to three times. A build that failed for a reason of its own is left alone; tools/lost.sh tells them apart.
 
 on:
   workflow_run:
