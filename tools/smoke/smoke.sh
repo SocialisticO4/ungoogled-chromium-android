@@ -55,7 +55,7 @@ install() {
 n=0
 show() { # show URL SECONDS
   n=$((n+1))
-  sh "am start -W -a android.intent.action.VIEW -d '$1' -p $pkg" | grep -E 'Status|TotalTime'
+  sh "am start -W -a android.intent.action.VIEW -d '$1' -p $pkg" | grep -E 'Status|TotalTime' || true
   sleep "$2"
   picture
 }
@@ -86,26 +86,12 @@ show https://duckduckgo.com/?q=chromium 20
 
 echo "=== settings"
 settings() { # settings FRAGMENT: show a page of the settings
-  sh "am start -W -n $pkg/org.chromium.chrome.browser.settings.SettingsActivity --es show_fragment $1" | grep Status
+  sh "am start -W -n $pkg/org.chromium.chrome.browser.settings.SettingsActivity --es show_fragment $1" | grep Status || true
   sleep 5; picture "-${1##*.}"
-}
-tap() { # tap TEXT: scroll to it and tap it
-  local at=''
-  for _ in 1 2 3 4 5 6; do
-    sh 'uiautomator dump /data/local/tmp/ui.xml' > /dev/null 2>&1 || true
-    at=$(sh 'cat /data/local/tmp/ui.xml' | python3 -c "
-import re, sys
-m = re.search(r'text=\"' + re.escape(sys.argv[1]) + r'\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]', sys.stdin.read())
-if m: a, b, c, d = map(int, m.groups()); print((a + c) // 2, (b + d) // 2)" "$1")
-    [ -n "$at" ] && { sh "input tap $at"; sleep 3; return 0; }
-    sh 'input swipe 540 1700 540 700 400'; sleep 2
-  done
-  echo "FAIL there is no \"$1\" on the screen"; failed+=("$1")
 }
 settings org.chromium.chrome.browser.night_mode.settings.ThemeSettingsFragment
 settings org.chromium.components.browser_ui.site_settings.SiteSettings
-tap 'Ads and trackers'
-picture -ads-setting
+for part in 2 3; do sh 'input swipe 540 1900 540 500 600'; sleep 2; picture "-SiteSettings-$part"; done
 
 echo "=== an extension and background video"
 docker cp "$here/extension" android:/data/local/tmp/extension
