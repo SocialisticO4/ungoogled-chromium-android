@@ -47,7 +47,8 @@ def tabs():
 def rtc():
     got = Page(SITE).js('''(async () => {
       if (!window.RTCPeerConnection) return { error: "no RTCPeerConnection" };
-      let a, b; try { a = new RTCPeerConnection(); b = new RTCPeerConnection(); } catch (e) { return { error: String(e) }; }
+      const how = { iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }] };
+      let a, b; try { a = new RTCPeerConnection(how); b = new RTCPeerConnection(how); } catch (e) { return { error: String(e) }; }
       const seen = [];
       a.onicecandidate = e => { if (e.candidate) { seen.push(e.candidate.candidate); b.addIceCandidate(e.candidate); } };
       b.onicecandidate = e => { if (e.candidate) a.addIceCandidate(e.candidate); };
@@ -59,7 +60,12 @@ def rtc():
       return { got, seen };
     })()''')
     print(got)
-    need(not got.get('error'), 'a connection for calls can be made')
+    # The two ends sit behind the same router here, which may not pass a message from one to the other.
+    # What a call needs is an address the other side can reach; what it must not show is one in the home network.
+    kinds = [c.split(' typ ')[1].split()[0] for c in got.get('seen', [])]
+    need('srflx' in kinds, 'a site finds a way to this browser for a call')
+    need('host' not in kinds and not any(' raddr ' + net in c for c in got['seen'] for net in ('10.', '172.', '192.168.')),
+         'it does not see the address in the home network')
 
 
 def ads():

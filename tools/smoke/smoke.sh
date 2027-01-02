@@ -92,7 +92,7 @@ settings() { # settings FRAGMENT: show a page of the settings
 }
 settings org.chromium.chrome.browser.night_mode.settings.ThemeSettingsFragment
 settings org.chromium.components.browser_ui.site_settings.SiteSettings
-for part in 2 3; do sh 'input swipe 540 1900 540 500 600'; sleep 2; picture "-SiteSettings-$part"; done
+for part in 2 3 4 5; do sh 'input swipe 540 1900 540 400 400'; sleep 2; picture "-SiteSettings-$part"; done
 
 echo "=== an extension and background video"
 docker cp "$here/extension" android:/data/local/tmp/extension
