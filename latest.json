@@ -1,0 +1,21 @@
+{
+  "tag": "159.0.8154.112-1",
+  "version": "159.0.8154.112",
+  "package": "org.ungoogled.chromium.stable",
+  "minSdk": 29,
+  "signer": "4f9e7c5b0dc55d0c3fb718e2c25ff1b7badc96a3b0da8f4e2716380e96f21852",
+  "files": {
+    "armeabi-v7a": {
+      "name": "ChromePublic_arm.apk",
+      "url": "https://github.com/SocialisticO4/ungoogled-chromium-android/releases/download/159.0.8154.112-1/ChromePublic_arm.apk",
+      "size": 205472062,
+      "sha256": "1c0ed5216ded7226bcb8089a0374da107d0ac29437ff0fbe6377787520fb9ad0"
+    },
+    "arm64-v8a": {
+      "name": "ChromePublic_arm64.apk",
+      "url": "https://github.com/SocialisticO4/ungoogled-chromium-android/releases/download/159.0.8154.112-1/ChromePublic_arm64.apk",
+      "size": 376062775,
+      "sha256": "2acdbd7d87339f433f14c8e02c34fecde688bed38d5486d944c2375ade0b84b0"
+    }
+  }
+}
