@@ -34,9 +34,8 @@ show() { # show URL SECONDS
 }
 rc=0
 { show https://example.com/ 30 && show https://en.wikipedia.org/wiki/Android_version_history 20 \
-  && show 'data:text/html,<title>js</title><h1 id=x>no script</h1><script>x.textContent="script "+(6*7)</script>' 8; } || rc=1
+  && show https://duckduckgo.com/?q=chromium 20; } || rc=1
 sh 'logcat -d' > "$out/logcat.txt"
-sh 'uiautomator dump /data/local/tmp/ui.xml > /dev/null; cat /data/local/tmp/ui.xml' > "$out/ui.xml" || true
 if grep -E "FATAL EXCEPTION|Fatal signal|ANR in $pkg" -A25 "$out/logcat.txt" | grep -q "$pkg"; then
   echo "FATAL: crash in the log"; rc=1
   grep -E 'F DEBUG|F libc|AndroidRuntime|F chromium|E chromium' "$out/logcat.txt" | head -90
@@ -44,5 +43,10 @@ fi
 sh 'dumpsys activity activities' | grep -m3 -E 'ResumedActivity' | tee "$out/front.txt"
 grep -q "$pkg" "$out/front.txt" || { echo "FATAL: not on screen"; rc=1; }
 sh "dumpsys package $pkg" | grep -E 'versionName|versionCode|primaryCpuAbi'
-echo "text on screen:"; grep -oE '(text|content-desc)="[^"]+"' "$out/ui.xml" | sort -u | head -40 || true
+# Small copies in the log, so that the pictures can be looked at without downloading the artifact.
+if command -v convert > /dev/null || sudo apt-get -qq install -y imagemagick > /dev/null 2>&1; then
+  for f in "$out"/*.png; do
+    echo "picture $(basename "$f") $(convert "$f" -resize 400x -quality 60 jpg:- | base64 -w0)"
+  done
+fi
 exit $rc
