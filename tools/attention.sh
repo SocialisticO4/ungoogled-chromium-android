@@ -11,6 +11,7 @@ run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 case "$1" in
   body) printf '%s\n' "$body" ;;
   fail)
+    if grep -qF "($run)" <<< "$body"; then echo "this run is already in the issue"; exit 0; fi
     body=$(printf '%s\n\n- %s: %s ([run](%s))\n<!-- failed %s -->\n' \
       "${body:-The automatic update stopped. The last published version stays available. This closes by itself once a new version is out.}" \
       "$(date -u +%F)" "$3" "$run" "$2")

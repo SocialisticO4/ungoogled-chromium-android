@@ -219,6 +219,8 @@ jobs:
     if: ${{ !cancelled() && (needs.build.result == 'failure' || needs.try.result == 'failure' || needs.publish.result == 'failure') }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
+      checks: read
       contents: read
       issues: write
     steps:
@@ -227,4 +229,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           KEY: ${{ needs.port.outputs.key_build || needs.plan.outputs.key_build }}
           STEP: ${{ needs.build.result == 'failure' && 'build' || needs.try.result == 'failure' && 'test in Android' || 'publishing' }}
-        run: tools/attention.sh fail "$KEY" "the $STEP failed"
+        # A run that only lost a machine goes on by itself (retry.yml), and needs nobody.
+        run: tools/lost.sh "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" || tools/attention.sh fail "$KEY" "the $STEP failed"
