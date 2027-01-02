@@ -31,8 +31,10 @@ jobs:
         include:
           - arch: arm64
             image: redroid/redroid:14.0.0_64only-latest
-          - arch: arm
-            image: redroid/redroid:14.0.0-latest
+          # Not every ARM machine GitHub hands out can run 32-bit apps, so ask for three.
+          - {arch: arm, image: 'redroid/redroid:14.0.0-latest', machine: 1}
+          - {arch: arm, image: 'redroid/redroid:14.0.0-latest', machine: 2}
+          - {arch: arm, image: 'redroid/redroid:14.0.0-latest', machine: 3}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     steps:
@@ -46,6 +48,7 @@ jobs:
           ARCH: ${{ matrix.arch }}
           ANDROID_IMAGE: ${{ matrix.image }}
         run: |
+          lscpu | grep -E 'Model name|op-mode'
           if [ "$ARCH" = arm ] && ! lscpu | grep -q '32-bit'; then
             echo "::warning::This machine can't run 32-bit apps, so the 32-bit APK was not tried"; exit 0
           fi
@@ -57,6 +60,6 @@ jobs:
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: smoke-${{ matrix.arch }}
+          name: smoke-${{ matrix.arch }}${{ matrix.machine }}
           path: smoke/
           retention-days: 7
