@@ -1,0 +1,23 @@
+description: accept drops directly, ungoogled-chromium removes the enterprise scan behind HandleOnPerformingDrop
+---
+diff --git a/chrome/browser/ui/android/tab_contents/chrome_web_contents_view_delegate_android.cc b/chrome/browser/ui/android/tab_contents/chrome_web_contents_view_delegate_android.cc
+index 0b272d5fca..c2afe996e6 100644
+--- a/chrome/browser/ui/android/tab_contents/chrome_web_contents_view_delegate_android.cc
++++ b/chrome/browser/ui/android/tab_contents/chrome_web_contents_view_delegate_android.cc
+@@ -13,7 +13,6 @@
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/search_engines/template_url_service_factory.h"
+ #include "chrome/browser/ui/android/context_menu_helper.h"
+-#include "chrome/browser/ui/tab_contents/chrome_web_contents_view_handle_drop.h"
+ #include "components/search_engines/template_url_service.h"
+ #include "components/web_distiller/core/url_constants.h"
+ #include "components/web_distiller/core/web_distiller_features.h"
+@@ -130,7 +129,7 @@ void ChromeWebContentsViewDelegateAndroid::DismissContextMenu() {
+ void ChromeWebContentsViewDelegateAndroid::OnPerformingDrop(
+     const content::DropData& drop_data,
+     DropCompletionCallback callback) {
+-  HandleOnPerformingDrop(web_contents_, drop_data, std::move(callback));
++  std::move(callback).Run(drop_data);
+ }
+ 
+ std::unique_ptr<content::WebContentsViewDelegate> CreateWebContentsViewDelegate(
