@@ -289,8 +289,15 @@ For a more customized building process, see building instructions from [the orig
 
 ## Extensions
 
-Chromium extensions can be installed from a `.crx` file with developer mode on. Support is experimental: many extensions were written
-for a desktop window and some do not work on a phone.
+Extensions are installed from a `.crx` file:
+
+1. Download the `.crx` file. A tap on a link to one only saves it.
+2. Open `chrome://extensions`, turn on "Developer mode" and tap "load .crx". Android may ask about the camera, which this
+   does not need. Choose the file.
+3. The extension arrives switched off. Turn its switch on and tap "Re-enable".
+
+Support is experimental: many extensions were written for a desktop window and some do not work on a phone. uBlock Origin 1.78.2
+was tried this way on Android 14: it blocks requests and hides ads, also after a restart.
 
 ## Credits
 
