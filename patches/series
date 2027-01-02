@@ -110,5 +110,6 @@ Own/enable-video-calls.patch
 Own/dark-websites-switch.patch
 Own/background-video-playback-flag.patch
 Own/dark-websites-off-at-first.patch
+Own/count-builds-in-version-code.patch
 
 #Other/debug-fix.patch

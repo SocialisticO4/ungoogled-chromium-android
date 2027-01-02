@@ -1,0 +1,28 @@
+description: Give every build of one Chromium version a higher version code.
+
+---
+diff --git a/build/util/android_chrome_version.py b/build/util/android_chrome_version.py
+index 3dde8dffb3a8b7dc42f42d1b45eee18690b9e7ea..3c60c1d8dc02748cf241537c1a0347c3a94b2e2a 100755
+--- a/build/util/android_chrome_version.py
++++ b/build/util/android_chrome_version.py
+@@ -48,6 +48,11 @@ For example:
+ import argparse
+ from collections import namedtuple
+ 
++# Which build of this Chromium version this is, 1 to 10. build.sh fills it in. It takes the place of the package
++# digit in the version code of the app, so that Android and updaters see a second build as newer than the first,
++# and the next Chromium version as newer than both.
++_BUILD = 1
++
+ # Package name version bits.
+ _PACKAGE_NAMES = {
+     'CHROME': 0,
+@@ -393,6 +398,8 @@ def GenerateVersionCodes(build_number, patch_number, arch):
+             continue
+         abi_part = abi_to_digit_mask[mfg][abis]
+         package_part = _PACKAGE_NAMES[package]
++        if package == 'CHROME':
++            package_part = (_BUILD - 1) * 10
+ 
+         version_code_name = apk + '_VERSION_CODE'
+         version_code_val = base_version_code + package_part + abi_part

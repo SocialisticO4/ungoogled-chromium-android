@@ -216,6 +216,14 @@ build_fingerprint() {
       android_flags.debug.gn 2>/dev/null | sha256sum | cut -d' ' -f1
 }
 
+# Tell Chromium which build of this version it is, for the version code. There is room for ten.
+number_build() {
+  local file=src/build/util/android_chrome_version.py n=$ungoogled_chromium_android_revision
+  [[ "$n" =~ ^([1-9]|10)$ ]] || { echo "FATAL: the version code has room for builds 1 to 10 of one Chromium version, not $n"; return 1; }
+  sed -i "s/^_BUILD = .*/_BUILD = $n/" "$file"
+  grep -qx "_BUILD = $n" "$file" || { echo "FATAL: no place for the build number in $file"; return 1; }
+}
+
 # Bring a tree that was built with fewer patches up to date, so that a build that failed can go on after a fix.
 # Only patches added at the end of the series can be put on top; anything else needs a clean build.
 catch_up() {
@@ -237,6 +245,8 @@ catch_up() {
     patch -p1 --ignore-whitespace --forward --no-backup-if-mismatch -d src -i "$PWD/patches/$patch" || return 1
   done
   [ -f src/third_party/subresource-filter-ruleset/data/RulesVersion ] || write_ad_rules
+  number_build || return 1
+  ( cd src && buildtools/linux64/gn gen "${output_folder}" --fail-on-unused-args ) || return 1
   sed -i "s/^commit .*/commit     $(git rev-parse HEAD)/; s/^fingerprint .*/fingerprint $(build_fingerprint | sha256sum | cut -d' ' -f1)/" "$stamp_file"
 }
 
@@ -320,6 +330,7 @@ if [ "$RESUME" != y ]; then
   # Additional Source Patches
   ## Extra fixes for Chromium source
   python3 ungoogled-chromium/utils/patches.py apply src patches
+  number_build || exit 1
   ## Second pruning list
   pruning_list_2="pruning_2.list"
   python3 ungoogled-chromium/utils/prune_binaries.py src ${pruning_list_2} --keep-contingent-paths || true

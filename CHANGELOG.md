@@ -1,3 +1,7 @@
+# 159.0.8154.112-3
+* Every build now has a higher version code than the one before, so that apps that compare it offer the update. Builds 1 and 2 shared one
+* Otherwise the same as 159.0.8154.112-2
+
 # 159.0.8154.112-2
 * Ads and trackers are blocked on all sites, with EasyList and EasyPrivacy. Switch: Settings, Site settings, Ads and trackers
 * Video calls work: WebRTC is on, without showing sites the addresses in your home network

@@ -2,12 +2,22 @@ import unittest
 
 import ad_rules
 import bump
+import latest
 import plan
 import port
 
 CONF = {'chromium_version': '159.0.8154.112', 'ungoogled_chromium_version': '159.0.8154.112',
         'ungoogled_chromium_revision': '1', 'ungoogled_chromium_android_revision': '2'}
 NOW = (159, 0, 8154, 112, 1)
+
+
+class Latest(unittest.TestCase):
+    def test_only_higher_version_codes_are_published(self):
+        before = {'arm64-v8a': {'versionCode': 815411204}, 'armeabi-v7a': {'versionCode': 815411200}}
+        new = lambda a, b: {'arm64-v8a': {'versionCode': a}, 'armeabi-v7a': {'versionCode': b}}
+        self.assertEqual(latest.not_newer(before, new(815411204, 815411210)), ['arm64-v8a'])
+        self.assertEqual(latest.not_newer(before, new(815411214, 815411210)), [])
+        self.assertEqual(latest.not_newer({}, new(1, 1)), [])
 
 
 class Plan(unittest.TestCase):

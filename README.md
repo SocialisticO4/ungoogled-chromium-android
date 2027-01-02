@@ -52,7 +52,7 @@ apksigner verify --print-certs ChromePublic_arm64.apk   # must match signer.sha2
 4. **Try** puts the last release on Android 14 on an ARM machine, updates it to the new build, and checks that cookies, site
    data and open tabs are still there, that ads are blocked and other files are not, that calls, an extension and
    background video work, and that nothing crashed. It does this for the 64-bit and the 32-bit APK (`tools/smoke`).
-5. **Publish** signs the APKs, checks package, version and certificate, and creates the release. Only this job can see
+5. **Publish** signs the APKs, checks package, version and certificate, and that the version code is higher than the last one, and creates the release. Only this job can see
    the signing key.
 
 If a change cannot be moved automatically or a build fails, the last release stays and an issue labelled
