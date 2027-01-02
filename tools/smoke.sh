@@ -13,7 +13,7 @@ sudo modprobe binder_linux devices=binder,hwbinder,vndbinder \
   || { echo "FATAL: no binder"; grep -i binder "/boot/config-$(uname -r)" /proc/filesystems; exit 1; }
 docker run -d --name android --privileged -p 5555:5555 redroid/redroid:14.0.0_64only-latest \
   androidboot.redroid_width=1080 androidboot.redroid_height=2340 androidboot.redroid_dpi=420 \
-  androidboot.redroid_gpu_mode=guest > /dev/null
+  androidboot.redroid_gpu_mode=guest androidboot.use_memfd=true > /dev/null
 trap 'docker logs android > "$out/container.log" 2>&1 || true; docker rm -f android > /dev/null' EXIT
 ready=''
 for _ in $(seq 60); do
@@ -21,7 +21,8 @@ for _ in $(seq 60); do
   [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d '\r')" = 1 ] && { ready=1; break; }
   sleep 3
 done
-[ -n "$ready" ] || { echo "FATAL: Android did not start"; docker ps -a; sudo dmesg | tail -20; exit 1; }
+[ -n "$ready" ] || { echo "FATAL: Android did not start"; 
+  docker exec android logcat -d | grep -E 'FATAL|F libc|F DEBUG|AndroidRuntime|E Zygote|memfd|ashmem' | head -60; exit 1; }
 echo "Android $(adb shell getprop ro.build.version.release), $(adb shell getprop ro.product.cpu.abilist)"
 adb install -r "$apk"
 adb shell pm grant $pkg android.permission.POST_NOTIFICATIONS || true
