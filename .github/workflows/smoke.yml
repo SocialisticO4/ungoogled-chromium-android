@@ -7,6 +7,10 @@ on:
         description: 'Run whose unsigned 64-bit APK to try (blank = latest release)'
         type: string
         default: ''
+      original:
+        description: 'Try this release of ungoogled-software instead, to compare'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -25,9 +29,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.run_id }}
+          ORIGINAL: ${{ inputs.original }}
         run: |
           mkdir apk
-          if [ -n "$RUN" ]; then gh run download "$RUN" -n unsigned-arm64 -D apk
+          if [ -n "$ORIGINAL" ]; then
+            gh release download "$ORIGINAL" -R ungoogled-software/ungoogled-chromium-android -p ChromePublic_arm64.apk -D apk
+          elif [ -n "$RUN" ]; then gh run download "$RUN" -n unsigned-arm64 -D apk
           else gh release download -p ChromePublic_arm64.apk -D apk; fi
           tools/smoke.sh apk/ChromePublic_arm64.apk smoke
       - if: ${{ !cancelled() }}

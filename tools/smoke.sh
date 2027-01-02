@@ -38,7 +38,8 @@ rc=0
   && show chrome://extensions 15; } || rc=1
 "$adb" logcat -d > "$out/logcat.txt"
 if grep -E "FATAL EXCEPTION|Fatal signal|ANR in $pkg" -A25 "$out/logcat.txt" | grep -q "$pkg"; then
-  echo "FATAL: crash in the log"; grep -E "FATAL EXCEPTION|Fatal signal" -A25 "$out/logcat.txt" | head -60; rc=1
+  echo "FATAL: crash in the log"; rc=1
+  grep -E 'F DEBUG|F libc|AndroidRuntime|F chromium|E chromium' "$out/logcat.txt" | head -90
 fi
 "$adb" shell dumpsys activity activities | grep -m3 -E 'ResumedActivity' | tee "$out/front.txt"
 grep -q "$pkg" "$out/front.txt" || { echo "FATAL: not on screen"; rc=1; }
