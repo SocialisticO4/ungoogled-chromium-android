@@ -196,7 +196,7 @@ jobs:
           # A release that latest.json does not name is left over from a run that stopped half way.
           gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes 2>/dev/null || true
           tools/latest.py "$TAG" out > latest.json.new
-          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$sha" --title "$TAG" --latest --notes-file - <<EOF
+          cat > notes.md <<EOF
           Ungoogled Chromium for Android $TAG.
 
           \`ChromePublic_arm64.apk\` is for almost every phone; \`ChromePublic_arm.apk\` is for older 32-bit ones. Needs Android 10 or later.
@@ -204,6 +204,10 @@ jobs:
           Signing certificate (SHA-256): \`$(cat signer.sha256)\`
           Built from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$sha, see [the build log]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).
           EOF
+          release() { gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$1" --title "$TAG" --latest --notes-file notes.md; }
+          # If a workflow file changed on the branch during the build, GitHub lets a release point only at the newest commit.
+          git fetch -q origin "$GITHUB_REF_NAME"
+          release "$sha" || release "$(git rev-parse FETCH_HEAD)"
           git config user.name 'SocialisticO4'
           git config user.email '146003771+SocialisticO4@users.noreply.github.com'
           git fetch -q origin "$GITHUB_REF_NAME"
