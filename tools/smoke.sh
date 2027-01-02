@@ -4,21 +4,25 @@
 set -euo pipefail
 apk=$1 out=$2 pkg=org.ungoogled.chromium.stable
 mkdir -p "$out"
+echo "largest files:"; unzip -lv "$apk" | sort -k3 -rn | awk 'NR<=25'
 image='system-images;android-34;google_apis;x86_64'
 sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-yes | "$sdk/sdkmanager" --install emulator platform-tools "$image" > /dev/null || true
+yes | "$sdk/sdkmanager" --install emulator platform-tools "$image" | tail -3 || true
+df -h / | tail -1; ls -l /dev/kvm
 echo no | "$sdk/avdmanager" create avd -n smoke -k "$image" -d pixel_6 --force
 "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -cores 4 \
   -partition-size 6144 -gpu swiftshader_indirect > "$out/emulator.log" 2>&1 &
 adb=$ANDROID_HOME/platform-tools/adb
-timeout 600 "$adb" wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+sleep 20
+kill -0 $! 2>/dev/null || { echo "FATAL: the emulator did not start"; cat "$out/emulator.log"; exit 1; }
+timeout 400 "$adb" wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done' \
+  || { echo "FATAL: the emulator did not finish starting"; tail -40 "$out/emulator.log"; exit 1; }
 echo "ABIs: $("$adb" shell getprop ro.product.cpu.abilist)"
 "$adb" shell settings put global hide_error_dialogs 0
 "$adb" install -r "$apk"
 "$adb" shell pm grant $pkg android.permission.POST_NOTIFICATIONS || true
-echo "largest files:"; unzip -lv "$apk" | sort -k3 -rn | head -25
 "$adb" logcat -c
 n=0
 show() { # show URL SECONDS
